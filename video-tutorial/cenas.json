@@ -1,0 +1,941 @@
+{
+  "base": "http://localhost:4173",
+  "scenes": [
+    {
+      "name": "01-abertura",
+      "marks": [
+        {
+          "label": "abertura",
+          "ms": 312
+        },
+        {
+          "label": "passo-a-passo",
+          "ms": 3977
+        },
+        {
+          "label": "inicio",
+          "ms": 25440
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "screens": [
+        {
+          "label": "passo-a-passo",
+          "ms": 3973,
+          "buttons": [
+            "button: Meu perfil",
+            "button: Buscar pessoas",
+            "button: Ver só as fotos",
+            "button: Ver cartões com detalhes",
+            "button: Ver todas as pessoas desaparecidas",
+            "button: Ver detalhes de Fulano da Silva",
+            "button: Ver detalhes de Fulana de Souza",
+            "button: Ver detalhes de Beltrano Pereira",
+            "button: Ver detalhes de Ciclano Rocha",
+            "button: Ver detalhes de Ana Clara Mendes",
+            "button: Ver detalhes de Larissa Gomes",
+            "button: Ver detalhes de José Ribeiro",
+            "button: Ver detalhes de Maria do Rio",
+            "button: Todos",
+            "button: Crianças e adolescentes",
+            "button: Adultos",
+            "button: Idosos",
+            "button: Ver mais pessoas",
+            "button: Ver imagem de satélite",
+            "button: Esconder avisos de segurança",
+            "button: Adicionar aviso de segurança",
+            "button: Menu",
+            "button: Pedir ajuda",
+            "button: Cadastrar",
+            "button: Pular",
+            "radio: Português",
+            "radio: English",
+            "radio: Español",
+            "radio: Automático",
+            "button: Começar o passo a passo"
+          ]
+        },
+        {
+          "label": "inicio",
+          "ms": 25547,
+          "buttons": [
+            "button: Meu perfil",
+            "button: Buscar pessoas",
+            "button: Ver só as fotos",
+            "button: Ver cartões com detalhes",
+            "button: Ver todas as pessoas desaparecidas",
+            "button: Ver detalhes de Fulano da Silva",
+            "button: Ver detalhes de Fulana de Souza",
+            "button: Ver detalhes de Beltrano Pereira",
+            "button: Ver detalhes de Ciclano Rocha",
+            "button: Ver detalhes de Ana Clara Mendes",
+            "button: Ver detalhes de Larissa Gomes",
+            "button: Ver detalhes de José Ribeiro",
+            "button: Ver detalhes de Maria do Rio",
+            "button: Todos",
+            "button: Crianças e adolescentes",
+            "button: Adultos",
+            "button: Idosos",
+            "button: Ver mais pessoas",
+            "button: Ver imagem de satélite",
+            "button: Esconder avisos de segurança",
+            "button: Adicionar aviso de segurança",
+            "button: Menu",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        }
+      ],
+      "durationMs": 25635
+    },
+    {
+      "name": "02-inicio",
+      "marks": [
+        {
+          "label": "inicio",
+          "ms": 3798
+        },
+        {
+          "label": "filtro",
+          "ms": 6548
+        },
+        {
+          "label": "menu",
+          "ms": 11534
+        }
+      ],
+      "missing": [
+        "Pular | Começar a usar"
+      ],
+      "errors": [
+        "cena parou: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Fechar menu', exact: true }).first()\n    - locator resolved to <button tabindex=\"0\" role=\"button\" type=\""
+      ],
+      "screens": [
+        {
+          "label": "inicio",
+          "ms": 3902,
+          "buttons": [
+            "button: Meu perfil",
+            "button: Buscar pessoas",
+            "button: Ver só as fotos",
+            "button: Ver cartões com detalhes",
+            "button: Ver todas as pessoas desaparecidas",
+            "button: Ver detalhes de Fulano da Silva",
+            "button: Ver detalhes de Fulana de Souza",
+            "button: Ver detalhes de Beltrano Pereira",
+            "button: Ver detalhes de Ciclano Rocha",
+            "button: Ver detalhes de Ana Clara Mendes",
+            "button: Ver detalhes de Larissa Gomes",
+            "button: Ver detalhes de José Ribeiro",
+            "button: Ver detalhes de Maria do Rio",
+            "button: Todos",
+            "button: Crianças e adolescentes",
+            "button: Adultos",
+            "button: Idosos",
+            "button: Ver mais pessoas",
+            "button: Ver imagem de satélite",
+            "button: Esconder avisos de segurança",
+            "button: Adicionar aviso de segurança",
+            "button: Menu",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        },
+        {
+          "label": "filtro",
+          "ms": 6647,
+          "buttons": [
+            "button: Meu perfil",
+            "button: Buscar pessoas",
+            "button: Ver só as fotos",
+            "button: Ver cartões com detalhes",
+            "button: Ver todas as pessoas desaparecidas",
+            "button: Ver detalhes de Ana Clara Mendes",
+            "button: Ver detalhes de Larissa Gomes",
+            "button: Todos",
+            "button: Crianças e adolescentes",
+            "button: Adultos",
+            "button: Idosos",
+            "button: Ver mais pessoas",
+            "button: Ver imagem de satélite",
+            "button: Esconder avisos de segurança",
+            "button: Adicionar aviso de segurança",
+            "button: Menu",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        },
+        {
+          "label": "menu",
+          "ms": 11656,
+          "buttons": [
+            "button: Meu perfil",
+            "button: Buscar pessoas",
+            "button: Ver só as fotos",
+            "button: Ver cartões com detalhes",
+            "button: Ver todas as pessoas desaparecidas",
+            "button: Ver detalhes de Fulano da Silva",
+            "button: Ver detalhes de Fulana de Souza",
+            "button: Ver detalhes de Beltrano Pereira",
+            "button: Ver detalhes de Ciclano Rocha",
+            "button: Ver detalhes de Ana Clara Mendes",
+            "button: Ver detalhes de Larissa Gomes",
+            "button: Ver detalhes de José Ribeiro",
+            "button: Ver detalhes de Maria do Rio",
+            "button: Todos",
+            "button: Crianças e adolescentes",
+            "button: Adultos",
+            "button: Idosos",
+            "button: Ver mais pessoas",
+            "button: Ver imagem de satélite",
+            "button: Esconder avisos de segurança",
+            "button: Adicionar aviso de segurança",
+            "button: Menu",
+            "button: Pedir ajuda",
+            "button: Cadastrar",
+            "button: Fechar menu",
+            "button: Cadastrar uma pessoa",
+            "button: Pessoas desaparecidas",
+            "button: Ficha de identificação",
+            "button: Quero ajudar",
+            "button: Avisar sobre um lugar perigoso",
+            "button: Central de Apoio às Famílias",
+            "button: Chegada segura",
+            "button: Trajeto compartilhado",
+            "button: Chat com a Sofia (IA)",
+            "button: Grupo de apoio",
+            "button: Como usar o app",
+            "button: Ajuda e suporte",
+            "button: Nossos apoiadores",
+            "button: Sair"
+          ]
+        },
+        {
+          "label": "erro",
+          "ms": 42201,
+          "buttons": [
+            "button: Meu perfil",
+            "button: Buscar pessoas",
+            "button: Ver só as fotos",
+            "button: Ver cartões com detalhes",
+            "button: Ver todas as pessoas desaparecidas",
+            "button: Ver detalhes de Fulano da Silva",
+            "button: Ver detalhes de Fulana de Souza",
+            "button: Ver detalhes de Beltrano Pereira",
+            "button: Ver detalhes de Ciclano Rocha",
+            "button: Ver detalhes de Ana Clara Mendes",
+            "button: Ver detalhes de Larissa Gomes",
+            "button: Ver detalhes de José Ribeiro",
+            "button: Ver detalhes de Maria do Rio",
+            "button: Todos",
+            "button: Crianças e adolescentes",
+            "button: Adultos",
+            "button: Idosos",
+            "button: Ver mais pessoas",
+            "button: Ver imagem de satélite",
+            "button: Esconder avisos de segurança",
+            "button: Adicionar aviso de segurança",
+            "button: Menu",
+            "button: Pedir ajuda",
+            "button: Cadastrar",
+            "button: Fechar menu",
+            "button: Cadastrar uma pessoa",
+            "button: Pessoas desaparecidas",
+            "button: Ficha de identificação",
+            "button: Quero ajudar",
+            "button: Avisar sobre um lugar perigoso",
+            "button: Central de Apoio às Famílias",
+            "button: Chegada segura",
+            "button: Trajeto compartilhado",
+            "button: Chat com a Sofia (IA)",
+            "button: Grupo de apoio",
+            "button: Como usar o app",
+            "button: Ajuda e suporte",
+            "button: Nossos apoiadores",
+            "button: Sair"
+          ]
+        }
+      ],
+      "durationMs": 42260
+    },
+    {
+      "name": "03-caso",
+      "marks": [
+        {
+          "label": "caso",
+          "ms": 3758
+        },
+        {
+          "label": "rolagem",
+          "ms": 7776
+        },
+        {
+          "label": "fim",
+          "ms": 11694
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "screens": [
+        {
+          "label": "topo",
+          "ms": 3939,
+          "buttons": [
+            "button: Voltar",
+            "button: Linha do tempo do caso",
+            "button: Histórico de avistamentos",
+            "button: Divulgar este caso",
+            "button: Sugerir onde divulgar",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        },
+        {
+          "label": "meio",
+          "ms": 7849,
+          "buttons": [
+            "button: Histórico de avistamentos",
+            "button: Divulgar este caso",
+            "button: Sugerir onde divulgar",
+            "button: Cartaz com QR Code",
+            "button: Vi essa pessoa por perto",
+            "button: Pedir correção ou atualização",
+            "button: Denunciar este cadastro",
+            "button: Bloquear quem publicou",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        },
+        {
+          "label": "fim",
+          "ms": 11769,
+          "buttons": [
+            "button: Histórico de avistamentos",
+            "button: Divulgar este caso",
+            "button: Sugerir onde divulgar",
+            "button: Cartaz com QR Code",
+            "button: Vi essa pessoa por perto",
+            "button: Pedir correção ou atualização",
+            "button: Denunciar este cadastro",
+            "button: Bloquear quem publicou",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        }
+      ],
+      "durationMs": 12557
+    },
+    {
+      "name": "04-cartaz",
+      "marks": [
+        {
+          "label": "cartaz",
+          "ms": 3759
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "screens": [
+        {
+          "label": "cartaz",
+          "ms": 3882,
+          "buttons": [
+            "button: Voltar",
+            "button: Imprimir ou salvar em PDF",
+            "button: Compartilhar texto e link do caso",
+            "radio: Vertical (para imprimir)",
+            "radio: Quadrado (redes sociais)",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        },
+        {
+          "label": "cartaz-fim",
+          "ms": 7215,
+          "buttons": [
+            "button: Imprimir ou salvar em PDF",
+            "button: Compartilhar texto e link do caso",
+            "radio: Vertical (para imprimir)",
+            "radio: Quadrado (redes sociais)",
+            "switch: Idade",
+            "switch: Data em que foi vista",
+            "switch: Roupas e características",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        }
+      ],
+      "durationMs": 7646
+    },
+    {
+      "name": "05-relato",
+      "marks": [
+        {
+          "label": "formulario",
+          "ms": 6191
+        },
+        {
+          "label": "preenchido",
+          "ms": 14311
+        },
+        {
+          "label": "enviado",
+          "ms": 22855
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "screens": [
+        {
+          "label": "formulario",
+          "ms": 6311,
+          "buttons": [
+            "button: Linha do tempo do caso",
+            "button: Histórico de avistamentos",
+            "button: Divulgar este caso",
+            "button: Sugerir onde divulgar",
+            "button: Cartaz com QR Code",
+            "button: Vi essa pessoa por perto",
+            "input: Onde você viu?",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        },
+        {
+          "label": "preenchido",
+          "ms": 14416,
+          "buttons": [
+            "button: Usar minha localização",
+            "input: Ponto de referência",
+            "input: Data, obrigatório",
+            "input: Horário, obrigatório",
+            "checkbox: 󰄲 O horário é aproximado",
+            "textarea: O que você viu?, obrigatório",
+            "input: Roupa que a pessoa usava",
+            "input: Características visíveis",
+            "input: Para onde a pessoa seguia",
+            "button: Adicionar foto",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        },
+        {
+          "label": "enviado",
+          "ms": 22947,
+          "buttons": [
+            "button: Histórico de avistamentos",
+            "button: Divulgar este caso",
+            "button: Sugerir onde divulgar",
+            "button: Cartaz com QR Code",
+            "button: Vi essa pessoa por perto",
+            "button: Pedir correção ou atualização",
+            "button: Denunciar este cadastro",
+            "button: Bloquear quem publicou",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar",
+            "button: Fechar",
+            "button: Ver meus relatos",
+            "button: Voltar para o início"
+          ]
+        }
+      ],
+      "durationMs": 23278
+    },
+    {
+      "name": "06-cadastro",
+      "marks": [
+        {
+          "label": "cadastro",
+          "ms": 3761
+        },
+        {
+          "label": "preenchendo",
+          "ms": 5721
+        },
+        {
+          "label": "fim",
+          "ms": 15867
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "screens": [
+        {
+          "label": "topo",
+          "ms": 3863,
+          "buttons": [
+            "button: Voltar",
+            "input: Nome completo, obrigatório",
+            "input: Localidade, obrigatório",
+            "button: Marcar o local digitado",
+            "button: Estou nesse local agora",
+            "input: Cidade",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        },
+        {
+          "label": "parte-1",
+          "ms": 7737,
+          "buttons": [
+            "button: Estou nesse local agora",
+            "input: Cidade",
+            "input: Estado",
+            "input: País",
+            "input: Bairro",
+            "input: Telefone, obrigatório",
+            "button: Adicionar foto",
+            "input: Apelido",
+            "input: Idade, obrigatório",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        },
+        {
+          "label": "parte-2",
+          "ms": 9748,
+          "buttons": [
+            "input: Apelido",
+            "input: Idade, obrigatório",
+            "input: Altura",
+            "input: Roupas",
+            "input: Cabelo",
+            "input: Olhos",
+            "input: Tatuagem",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        },
+        {
+          "label": "parte-3",
+          "ms": 11771,
+          "buttons": [
+            "input: Olhos",
+            "input: Tatuagem",
+            "input: Acessórios",
+            "input: Data em que foi vista pela última vez",
+            "input: Número do boletim de ocorrência",
+            "checkbox: Declaro que as informações são verdadeiras, que tenho vínculo com a pessoa ou au",
+            "button: Cadastrar",
+            "button: Início",
+            "button: Pedir ajuda"
+          ]
+        },
+        {
+          "label": "parte-4",
+          "ms": 13826,
+          "buttons": [
+            "input: Acessórios",
+            "input: Data em que foi vista pela última vez",
+            "input: Número do boletim de ocorrência",
+            "checkbox: Declaro que as informações são verdadeiras, que tenho vínculo com a pessoa ou au",
+            "button: Cadastrar",
+            "button: Início",
+            "button: Pedir ajuda"
+          ]
+        },
+        {
+          "label": "parte-5",
+          "ms": 15861,
+          "buttons": [
+            "input: Acessórios",
+            "input: Data em que foi vista pela última vez",
+            "input: Número do boletim de ocorrência",
+            "checkbox: Declaro que as informações são verdadeiras, que tenho vínculo com a pessoa ou au",
+            "button: Cadastrar",
+            "button: Início",
+            "button: Pedir ajuda"
+          ]
+        }
+      ],
+      "durationMs": 16267
+    },
+    {
+      "name": "07-pedir-ajuda",
+      "marks": [
+        {
+          "label": "inicio",
+          "ms": 3806
+        },
+        {
+          "label": "folha",
+          "ms": 7750
+        }
+      ],
+      "missing": [
+        "Pular | Começar a usar"
+      ],
+      "errors": [],
+      "screens": [
+        {
+          "label": "folha",
+          "ms": 7902,
+          "buttons": [
+            "button: Meu perfil",
+            "button: Buscar pessoas",
+            "button: Ver só as fotos",
+            "button: Ver cartões com detalhes",
+            "button: Ver todas as pessoas desaparecidas",
+            "button: Ver detalhes de Fulano da Silva",
+            "button: Ver detalhes de Fulana de Souza",
+            "button: Ver detalhes de Beltrano Pereira",
+            "button: Ver detalhes de Ciclano Rocha",
+            "button: Ver detalhes de Ana Clara Mendes",
+            "button: Ver detalhes de Larissa Gomes",
+            "button: Ver detalhes de José Ribeiro",
+            "button: Ver detalhes de Maria do Rio",
+            "button: Todos",
+            "button: Crianças e adolescentes",
+            "button: Adultos",
+            "button: Idosos",
+            "button: Ver mais pessoas",
+            "button: Ver imagem de satélite",
+            "button: Esconder avisos de segurança",
+            "button: Adicionar aviso de segurança",
+            "button: Menu",
+            "button: Pedir ajuda",
+            "button: Cadastrar",
+            "button: Fechar",
+            "button: Acionar alerta de emergência. Contagem de 10 segundos, com opção de cancelar.",
+            "button: Ligar 190, Polícia Militar. Você ou alguém está em perigo agora.",
+            "button: Ligar 180, Central de Atendimento à Mulher. Violência contra a mulher. 24 horas,",
+            "button: Ligar 100, Disque Direitos Humanos. Violência ou risco contra criança ou adolesc",
+            "button: Ligar 192, SAMU",
+            "button: Ligar 193, Bombeiros",
+            "button: 󱣤 Compartilhar minha localização Mande onde você está por WhatsApp, SMS ou outr",
+            "button: 󰭐 Comunicar um desaparecimento Cadastre a pessoa no app. Faça também o boletim "
+          ]
+        }
+      ],
+      "durationMs": 10444
+    },
+    {
+      "name": "08-alerta",
+      "marks": [
+        {
+          "label": "contagem",
+          "ms": 1750
+        },
+        {
+          "label": "cancelado",
+          "ms": 8256
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "screens": [
+        {
+          "label": "contagem",
+          "ms": 1832,
+          "buttons": [
+            "button: Voltar",
+            "button: Cancelar alerta",
+            "button: Não esperar: abrir o telefone com o 190 agora"
+          ]
+        },
+        {
+          "label": "cancelado",
+          "ms": 8329,
+          "buttons": [
+            "button: Voltar",
+            "button: Acionar de novo",
+            "button: Voltar ao início"
+          ]
+        }
+      ],
+      "durationMs": 8738
+    },
+    {
+      "name": "09-sofia",
+      "marks": [
+        {
+          "label": "chat",
+          "ms": 6193
+        },
+        {
+          "label": "pergunta",
+          "ms": 36291
+        },
+        {
+          "label": "resposta",
+          "ms": 43291
+        }
+      ],
+      "missing": [
+        "digitar: Meu filho não voltou da escola (locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCa)",
+        "Enviar | Enviar mensagem"
+      ],
+      "errors": [],
+      "screens": [
+        {
+          "label": "chat",
+          "ms": 6278,
+          "buttons": [
+            "button: Voltar",
+            "button: Tema claro",
+            "button: Tema escuro",
+            "button: Verde acolhedor",
+            "button: Azul sereno",
+            "button: Lavanda suave",
+            "button: Areia quente",
+            "button: Começar a conversar"
+          ]
+        },
+        {
+          "label": "resposta",
+          "ms": 43363,
+          "buttons": [
+            "button: Voltar",
+            "button: Tema claro",
+            "button: Tema escuro",
+            "button: Verde acolhedor",
+            "button: Azul sereno",
+            "button: Lavanda suave",
+            "button: Areia quente",
+            "button: Começar a conversar"
+          ]
+        }
+      ],
+      "durationMs": 48458
+    },
+    {
+      "name": "10-central-apoio",
+      "marks": [
+        {
+          "label": "central",
+          "ms": 3758
+        },
+        {
+          "label": "mg",
+          "ms": 12266
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "screens": [
+        {
+          "label": "topo",
+          "ms": 3843,
+          "buttons": [
+            "button: Voltar",
+            "button: Cadastrar uma pessoa"
+          ]
+        },
+        {
+          "label": "meio",
+          "ms": 7762,
+          "buttons": [
+            "checkbox: Foto recente e nítida",
+            "checkbox: Roupas que a pessoa usava",
+            "checkbox: Altura, cabelo, olhos e sinais",
+            "checkbox: Último local e horário em que foi vista",
+            "checkbox: Celular e redes sociais da pessoa"
+          ]
+        },
+        {
+          "label": "mg",
+          "ms": 12342,
+          "buttons": [
+            "button: Abrir o site oficial"
+          ]
+        }
+      ],
+      "durationMs": 12825
+    },
+    {
+      "name": "11-chegada-segura",
+      "marks": [
+        {
+          "label": "chegada",
+          "ms": 3749
+        },
+        {
+          "label": "contagem",
+          "ms": 7322
+        },
+        {
+          "label": "fim",
+          "ms": 10831
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "screens": [
+        {
+          "label": "topo",
+          "ms": 3865,
+          "buttons": [
+            "button: Voltar",
+            "radio: Só me lembrar",
+            "radio: Compartilhar com contatos",
+            "input: Para onde você vai? (opcional)",
+            "radio: 15 min",
+            "radio: 30 min",
+            "radio: 45 min",
+            "radio: 60 min",
+            "radio: 90 min",
+            "button: Contatos de confiança",
+            "button: Começar"
+          ]
+        },
+        {
+          "label": "contagem",
+          "ms": 7417,
+          "buttons": [
+            "button: Voltar",
+            "button: Cheguei bem",
+            "button: Preciso de mais 15 minutos",
+            "button: Pedir ajuda",
+            "button: Encerrar"
+          ]
+        },
+        {
+          "label": "fim",
+          "ms": 10925,
+          "buttons": [
+            "button: Voltar",
+            "radio: Só me lembrar",
+            "radio: Compartilhar com contatos",
+            "input: Para onde você vai? (opcional)",
+            "radio: 15 min",
+            "radio: 30 min",
+            "radio: 45 min",
+            "radio: 60 min",
+            "radio: 90 min",
+            "button: Contatos de confiança",
+            "button: Começar"
+          ]
+        }
+      ],
+      "durationMs": 11415
+    },
+    {
+      "name": "12-configuracoes",
+      "marks": [
+        {
+          "label": "config",
+          "ms": 3753
+        },
+        {
+          "label": "fim",
+          "ms": 10929
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "screens": [
+        {
+          "label": "topo",
+          "ms": 3850,
+          "buttons": [
+            "button: Voltar",
+            "button: Maria (exemplo)",
+            "button: Sair da conta",
+            "button: Excluir minha conta",
+            "button: Alerta de emergência",
+            "button: Contatos de confiança",
+            "button: Compartilhar minha localização",
+            "button: Chegada segura",
+            "button: Compartilhar meu trajeto",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        },
+        {
+          "label": "meio",
+          "ms": 7399,
+          "buttons": [
+            "button: Como usamos seus dados",
+            "button: Política de privacidade",
+            "button: Dicas contra golpes",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        },
+        {
+          "label": "fim",
+          "ms": 10928,
+          "buttons": [
+            "radio: English",
+            "radio: Español",
+            "radio: Automático, Usa o idioma do navegador. Agora: Português.",
+            "radio: Automático",
+            "radio: Claro",
+            "radio: Escuro",
+            "button: Cores do chat da Sofia",
+            "button: Ver o passo a passo de novo",
+            "button: Ajuda e suporte",
+            "button: Sobre o Encontra-me",
+            "button: Regras de uso e privacidade",
+            "button: Início",
+            "button: Pedir ajuda",
+            "button: Cadastrar"
+          ]
+        }
+      ],
+      "durationMs": 11125
+    },
+    {
+      "name": "13-localizacao",
+      "marks": [
+        {
+          "label": "localizacao",
+          "ms": 3750
+        },
+        {
+          "label": "contatos",
+          "ms": 9760
+        }
+      ],
+      "missing": [],
+      "errors": [],
+      "screens": [
+        {
+          "label": "topo",
+          "ms": 3824,
+          "buttons": [
+            "button: Voltar",
+            "button: 󰑐 Atualizar localização",
+            "button: Escolher no celular",
+            "button: 󰠀 Cadastrar contatos de confiança"
+          ]
+        },
+        {
+          "label": "fim",
+          "ms": 6592,
+          "buttons": [
+            "button: Voltar",
+            "button: 󰑐 Atualizar localização",
+            "button: Escolher no celular",
+            "button: 󰠀 Cadastrar contatos de confiança"
+          ]
+        },
+        {
+          "label": "contatos",
+          "ms": 9850,
+          "buttons": [
+            "button: Voltar",
+            "input: Nome, obrigatório",
+            "input: Celular com DDD, obrigatório",
+            "button: Adicionar contato"
+          ]
+        }
+      ],
+      "durationMs": 10206
+    }
+  ]
+}
