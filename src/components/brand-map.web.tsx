@@ -429,6 +429,8 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
 
     let cancelled = false;
     const listeners: { remove: () => void }[] = [];
+    const markerEntries = markerEntriesRef.current;
+    const rippleEntries = rippleEntriesRef.current;
 
     loadGoogleMapsJs(apiKey)
       .then((gmaps) => {
@@ -504,11 +506,11 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
       tooltipRef.current = null;
       markersRef.current.forEach((marker) => marker.setMap(null));
       markersRef.current = [];
-      markerEntriesRef.current.clear();
+      markerEntries.clear();
       markerBrandRef.current = null;
       rippleOverlaysRef.current.forEach((overlay) => overlay.setMap(null));
       rippleOverlaysRef.current = [];
-      rippleEntriesRef.current.clear();
+      rippleEntries.clear();
       polylinesRef.current.forEach((line) => line.setMap(null));
       polylinesRef.current = [];
       userMarkerRef.current?.setMap(null);

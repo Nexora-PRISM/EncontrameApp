@@ -103,10 +103,10 @@ export function BrandButton({
 
   const pressIn = () => {
     if (isInactive) return;
-    scale.value = reduceMotion ? PRESSED_SCALE : withSpring(PRESSED_SCALE, SPRING);
+    scale.set(reduceMotion ? PRESSED_SCALE : withSpring(PRESSED_SCALE, SPRING));
   };
   const pressOut = () => {
-    scale.value = reduceMotion ? 1 : withSpring(1, SPRING);
+    scale.set(reduceMotion ? 1 : withSpring(1, SPRING));
   };
 
   const handlePress = () => {
