@@ -166,6 +166,10 @@ function apply(entry: MockGroup, payload: SaveGroupPayload) {
 }
 
 export const gruposMockRepository: GruposRepository = {
+  async available() {
+    return true;
+  },
+
   async search(filters) {
     await delay(250);
     const city = foldText(filters.city);

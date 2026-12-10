@@ -1,3 +1,5 @@
+import { isAxiosError } from 'axios';
+
 import { api } from '@/lib/axios';
 import { env } from '@/lib/env';
 import { isGroupCategory } from '@/lib/group-rules';
@@ -63,6 +65,20 @@ interface ApiGroupActivity {
 }
 
 export const gruposAxiosRepository: GruposRepository = {
+  async available() {
+    try {
+      await api.get('/Group/mine');
+      return true;
+    } catch (error) {
+      // API antiga: "mine" não é rota (400/404/405). Sem resposta, o React Query tenta de novo.
+      const status = isAxiosError(error) ? error.response?.status : undefined;
+      if (status != null && status >= 400 && status < 500 && status !== 401 && status !== 408 && status !== 429) {
+        return false;
+      }
+      throw error;
+    }
+  },
+
   async search(filters) {
     const params: Record<string, string> = {};
     if (filters.city?.trim()) params.city = filters.city.trim();

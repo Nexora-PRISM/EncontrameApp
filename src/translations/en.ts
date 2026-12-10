@@ -1732,4 +1732,10 @@ export const en: Readonly<Record<string, string>> = {
     'New support group',
   'Não foi possível carregar a lista.':
     'Couldn\'t load the list.',
+  'Os novos grupos de apoio estão sendo ativados.':
+    'The new support groups are being switched on.',
+  'Enquanto isso, a conversa do grupo Apoio continua aberta a quem tem conta.':
+    'Meanwhile, the Apoio group chat stays open to anyone with an account.',
+  'Abrir o grupo Apoio':
+    'Open the Apoio group',
 };

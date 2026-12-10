@@ -45,7 +45,9 @@ class RefreshRejectedError extends Error {
  */
 export const api = createAxios({
   baseURL: env.apiUrl,
-  timeout: 15000,
+  // A API dorme após 10 min sem uso e leva alguns segundos para acordar: com 15 s as primeiras
+  // chamadas caíam em "Não foi possível conectar".
+  timeout: 25000,
   headers: {
     'Content-Type': 'application/json',
   },

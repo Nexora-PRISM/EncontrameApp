@@ -219,6 +219,10 @@ Fluxo: **section → controller → service (React Query) → repository (mock |
   exige participar; entrada com aprovação opcional; publicações com comentários (um nível); denúncia de mensagem e do
   grupo; histórico só para quem modera; até 5 grupos abertos por conta. Nunca mostrar e-mail, telefone ou endereço
   de participante (só o nome). Contrato em `grupos.axios.repository.ts` (API `feature/grupos-e-moderacao`).
+  Os grupos novos só aparecem quando a API publicada já os tem (`useSupportGroupsAvailable`: `GET /Group/mine` = 200);
+  antes disso, o menu abre o grupo "Apoio" e `/grupos` explica que estão sendo ativados.
+- **API em Cloudflare Container**: dorme após 10 min sem uso e leva alguns segundos para acordar. O axios espera
+  até 25 s (refresh 30 s); não baixe esses prazos sem resolver o tempo de partida da API.
 - **Alerta de emergência** (`/alerta-emergencia`): contagem de 10 s com "Cancelar" sempre visível (pausa enquanto o
   sistema pergunta da localização); ao fim abre o discador com o 190 — o app não liga sozinho. O envio ao servidor
   (`POST /EmergencyAlert`) só existe com `EXPO_PUBLIC_ENABLE_EMERGENCY_ALERT` e conta conectada, e a tela só diz
