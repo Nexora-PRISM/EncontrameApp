@@ -1,6 +1,6 @@
 
 > encontrameapp@1.0.0 check
-> npm run typecheck && npm run lint && npm run i18n:check
+> npm run typecheck && npm run lint && npm run i18n:check && npm test
 
 
 > encontrameapp@1.0.0 typecheck
@@ -11,13 +11,35 @@
 > expo lint
 
 
-> encontrameapp@1.0.0 i18n:check
-> node scripts/check-i18n.js
+/home/runner/work/EncontrameApp/EncontrameApp/src/components/brand-button.tsx
+  106:5  error  Error: This value cannot be modified
 
-Textos no app: 1016
+This modifies a variable that React considers immutable.
 
-[en] 1016 traduções · faltam 0 · sem uso 0 · erros 0
+/home/runner/work/EncontrameApp/EncontrameApp/src/components/brand-button.tsx:106:5
+  104 |   const pressIn = () => {
+  105 |     if (isInactive) return;
+> 106 |     scale.value = reduceMotion ? PRESSED_SCALE : withSpring(PRESSED_SCALE, SPRING);
+      |     ^^^^^ `scale` cannot be modified
+  107 |   };
+  108 |   const pressOut = () => {
+  109 |     scale.value = reduceMotion ? 1 : withSpring(1, SPRING);  react-hooks/immutability
+  109:5  error  Error: This value cannot be modified
 
-[es] 1016 traduções · faltam 0 · sem uso 0 · erros 0
+This modifies a variable that React considers immutable.
 
-OK.
+/home/runner/work/EncontrameApp/EncontrameApp/src/components/brand-button.tsx:109:5
+  107 |   };
+  108 |   const pressOut = () => {
+> 109 |     scale.value = reduceMotion ? 1 : withSpring(1, SPRING);
+      |     ^^^^^ `scale` cannot be modified
+  110 |   };
+  111 |
+  112 |   const handlePress = () => {                                                                                                         react-hooks/immutability
+
+/home/runner/work/EncontrameApp/EncontrameApp/src/components/brand-map.web.tsx
+  507:24  warning  The ref value 'markerEntriesRef.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'markerEntriesRef.current' to a variable inside the effect, and use that variable in the cleanup function  react-hooks/exhaustive-deps
+  511:24  warning  The ref value 'rippleEntriesRef.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'rippleEntriesRef.current' to a variable inside the effect, and use that variable in the cleanup function  react-hooks/exhaustive-deps
+
+✖ 4 problems (2 errors, 2 warnings)
+
