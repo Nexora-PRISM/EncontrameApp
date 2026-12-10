@@ -29,115 +29,115 @@ TAP version 13
 # Subtest: relatos legítimos com palavras sensíveis passam
 ok 1 - relatos legítimos com palavras sensíveis passam
   ---
-  duration_ms: 10.73562
+  duration_ms: 11.288647
   type: 'test'
   ...
 # Subtest: pornografia bloqueia; com menores vira categoria própria
 ok 2 - pornografia bloqueia; com menores vira categoria própria
   ---
-  duration_ms: 0.538213
+  duration_ms: 0.58048
   type: 'test'
   ...
 # Subtest: ameaças e incentivo à violência bloqueiam
 ok 3 - ameaças e incentivo à violência bloqueiam
   ---
-  duration_ms: 0.190511
+  duration_ms: 0.195139
   type: 'test'
   ...
 # Subtest: incentivo à automutilação de outra pessoa bloqueia
 ok 4 - incentivo à automutilação de outra pessoa bloqueia
   ---
-  duration_ms: 0.210109
+  duration_ms: 0.153988
   type: 'test'
   ...
 # Subtest: quem fala do próprio risco recebe acolhimento, não bloqueio
 ok 5 - quem fala do próprio risco recebe acolhimento, não bloqueio
   ---
-  duration_ms: 0.9506
+  duration_ms: 0.881236
   type: 'test'
   ...
 # Subtest: ofensa: bloqueia na comunidade e pede revisão em relato
 ok 6 - ofensa: bloqueia na comunidade e pede revisão em relato
   ---
-  duration_ms: 0.194907
+  duration_ms: 0.168139
   type: 'test'
   ...
 # Subtest: disfarces comuns não passam
 ok 7 - disfarces comuns não passam
   ---
-  duration_ms: 0.313192
+  duration_ms: 0.295448
   type: 'test'
   ...
 # Subtest: dados pessoais pedem revisão só em espaço comunitário
 ok 8 - dados pessoais pedem revisão só em espaço comunitário
   ---
-  duration_ms: 0.243499
+  duration_ms: 0.204373
   type: 'test'
   ...
 # Subtest: papéis seguem a hierarquia da API
 ok 9 - papéis seguem a hierarquia da API
   ---
-  duration_ms: 1.473219
+  duration_ms: 1.503968
   type: 'test'
   ...
 # Subtest: remover exige papel acima do da pessoa
 ok 10 - remover exige papel acima do da pessoa
   ---
-  duration_ms: 0.157261
+  duration_ms: 0.151454
   type: 'test'
   ...
 # Subtest: quem lê e o que o botão principal mostra
 ok 11 - quem lê e o que o botão principal mostra
   ---
-  duration_ms: 0.18348
+  duration_ms: 0.172856
   type: 'test'
   ...
 # Subtest: categorias e comparação de cidade
 ok 12 - categorias e comparação de cidade
   ---
-  duration_ms: 0.260173
+  duration_ms: 0.290591
   type: 'test'
   ...
 # Subtest: iniciais ignoram parênteses e símbolos
 ok 13 - iniciais ignoram parênteses e símbolos
   ---
-  duration_ms: 2.627259
+  duration_ms: 2.720369
   type: 'test'
   ...
 # Subtest: classificação: relato, confirmado e divergente
 ok 14 - classificação: relato, confirmado e divergente
   ---
-  duration_ms: 0.688373
+  duration_ms: 0.733156
   type: 'test'
   ...
 # Subtest: limpeza tira coordenada inválida, vencido, derrubado e repetido
 ok 15 - limpeza tira coordenada inválida, vencido, derrubado e repetido
   ---
-  duration_ms: 0.675825
+  duration_ms: 0.731314
   type: 'test'
   ...
 # Subtest: dois avisos iguais no mesmo lugar viram um só (fica o mais confirmado)
 ok 16 - dois avisos iguais no mesmo lugar viram um só (fica o mais confirmado)
   ---
-  duration_ms: 0.21019
+  duration_ms: 0.214688
   type: 'test'
   ...
 # Subtest: aviso em outro lugar não é tratado como repetido
 ok 17 - aviso em outro lugar não é tratado como repetido
   ---
-  duration_ms: 0.200806
+  duration_ms: 0.166096
   type: 'test'
   ...
 # Subtest: aviso novo igual a até 60 m sugere confirmar o existente
 ok 18 - aviso novo igual a até 60 m sugere confirmar o existente
   ---
-  duration_ms: 0.182699
+  duration_ms: 0.185405
   type: 'test'
   ...
 # Subtest: centro de busca arredondado evita refazer a busca a cada arrasto
 ok 19 - centro de busca arredondado evita refazer a busca a cada arrasto
   ---
-  duration_ms: 0.116041
+  duration_ms: 0.119327
   type: 'test'
   ...
 1..19
@@ -148,4 +148,4 @@ ok 19 - centro de busca arredondado evita refazer a busca a cada arrasto
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 205.572289
+# duration_ms 199.798999
