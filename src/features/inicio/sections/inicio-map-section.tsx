@@ -414,6 +414,9 @@ function makeCardStyles(brand: BrandColors) {
       paddingHorizontal: 20,
       borderRadius: Radius.pill,
       backgroundColor: brand.navy,
+      /** Borda clarinha: no mapa escuro o marinho quase some sem ela. */
+      borderWidth: 1,
+      borderColor: hexToRgba(brand.onPrimary, 0.14),
       ...Elevation.raised(brand),
     },
     addNoteText: {

@@ -94,9 +94,9 @@ function makeStyles(brand: BrandColors, onChrome: boolean, chromeBackground: str
     chip: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 6,
+      gap: 4,
       height: 40,
-      paddingHorizontal: onChrome ? 12 : 14,
+      paddingHorizontal: onChrome ? 12 : 11,
       borderRadius: Radius.pill,
       borderWidth: onChrome ? 1.5 : 1,
       borderColor: onChrome ? brand.softBorder : brand.divider,
