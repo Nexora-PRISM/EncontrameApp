@@ -6,15 +6,15 @@
       "marks": [
         {
           "label": "abertura",
-          "ms": 312
+          "ms": 259
         },
         {
           "label": "passo-a-passo",
-          "ms": 3977
+          "ms": 3896
         },
         {
           "label": "inicio",
-          "ms": 25440
+          "ms": 25331
         }
       ],
       "missing": [],
@@ -22,7 +22,7 @@
       "screens": [
         {
           "label": "passo-a-passo",
-          "ms": 3973,
+          "ms": 3889,
           "buttons": [
             "button: Meu perfil",
             "button: Buscar pessoas",
@@ -58,7 +58,7 @@
         },
         {
           "label": "inicio",
-          "ms": 25547,
+          "ms": 25410,
           "buttons": [
             "button: Meu perfil",
             "button: Buscar pessoas",
@@ -87,34 +87,32 @@
           ]
         }
       ],
-      "durationMs": 25635
+      "durationMs": 25457
     },
     {
       "name": "02-inicio",
       "marks": [
         {
           "label": "inicio",
-          "ms": 3798
+          "ms": 3743
         },
         {
           "label": "filtro",
-          "ms": 6548
+          "ms": 6486
         },
         {
           "label": "menu",
-          "ms": 11534
+          "ms": 11455
         }
       ],
       "missing": [
         "Pular | Começar a usar"
       ],
-      "errors": [
-        "cena parou: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Fechar menu', exact: true }).first()\n    - locator resolved to <button tabindex=\"0\" role=\"button\" type=\""
-      ],
+      "errors": [],
       "screens": [
         {
           "label": "inicio",
-          "ms": 3902,
+          "ms": 3842,
           "buttons": [
             "button: Meu perfil",
             "button: Buscar pessoas",
@@ -144,7 +142,7 @@
         },
         {
           "label": "filtro",
-          "ms": 6647,
+          "ms": 6570,
           "buttons": [
             "button: Meu perfil",
             "button: Buscar pessoas",
@@ -168,52 +166,7 @@
         },
         {
           "label": "menu",
-          "ms": 11656,
-          "buttons": [
-            "button: Meu perfil",
-            "button: Buscar pessoas",
-            "button: Ver só as fotos",
-            "button: Ver cartões com detalhes",
-            "button: Ver todas as pessoas desaparecidas",
-            "button: Ver detalhes de Fulano da Silva",
-            "button: Ver detalhes de Fulana de Souza",
-            "button: Ver detalhes de Beltrano Pereira",
-            "button: Ver detalhes de Ciclano Rocha",
-            "button: Ver detalhes de Ana Clara Mendes",
-            "button: Ver detalhes de Larissa Gomes",
-            "button: Ver detalhes de José Ribeiro",
-            "button: Ver detalhes de Maria do Rio",
-            "button: Todos",
-            "button: Crianças e adolescentes",
-            "button: Adultos",
-            "button: Idosos",
-            "button: Ver mais pessoas",
-            "button: Ver imagem de satélite",
-            "button: Esconder avisos de segurança",
-            "button: Adicionar aviso de segurança",
-            "button: Menu",
-            "button: Pedir ajuda",
-            "button: Cadastrar",
-            "button: Fechar menu",
-            "button: Cadastrar uma pessoa",
-            "button: Pessoas desaparecidas",
-            "button: Ficha de identificação",
-            "button: Quero ajudar",
-            "button: Avisar sobre um lugar perigoso",
-            "button: Central de Apoio às Famílias",
-            "button: Chegada segura",
-            "button: Trajeto compartilhado",
-            "button: Chat com a Sofia (IA)",
-            "button: Grupo de apoio",
-            "button: Como usar o app",
-            "button: Ajuda e suporte",
-            "button: Nossos apoiadores",
-            "button: Sair"
-          ]
-        },
-        {
-          "label": "erro",
-          "ms": 42201,
+          "ms": 11579,
           "buttons": [
             "button: Meu perfil",
             "button: Buscar pessoas",
@@ -257,22 +210,22 @@
           ]
         }
       ],
-      "durationMs": 42260
+      "durationMs": 14116
     },
     {
       "name": "03-caso",
       "marks": [
         {
           "label": "caso",
-          "ms": 3758
+          "ms": 3714
         },
         {
           "label": "rolagem",
-          "ms": 7776
+          "ms": 7694
         },
         {
           "label": "fim",
-          "ms": 11694
+          "ms": 11589
         }
       ],
       "missing": [],
@@ -280,7 +233,7 @@
       "screens": [
         {
           "label": "topo",
-          "ms": 3939,
+          "ms": 3868,
           "buttons": [
             "button: Voltar",
             "button: Linha do tempo do caso",
@@ -294,7 +247,7 @@
         },
         {
           "label": "meio",
-          "ms": 7849,
+          "ms": 7756,
           "buttons": [
             "button: Histórico de avistamentos",
             "button: Divulgar este caso",
@@ -311,7 +264,7 @@
         },
         {
           "label": "fim",
-          "ms": 11769,
+          "ms": 11656,
           "buttons": [
             "button: Histórico de avistamentos",
             "button: Divulgar este caso",
@@ -327,14 +280,14 @@
           ]
         }
       ],
-      "durationMs": 12557
+      "durationMs": 12443
     },
     {
       "name": "04-cartaz",
       "marks": [
         {
           "label": "cartaz",
-          "ms": 3759
+          "ms": 3702
         }
       ],
       "missing": [],
@@ -342,7 +295,7 @@
       "screens": [
         {
           "label": "cartaz",
-          "ms": 3882,
+          "ms": 3786,
           "buttons": [
             "button: Voltar",
             "button: Imprimir ou salvar em PDF",
@@ -356,7 +309,7 @@
         },
         {
           "label": "cartaz-fim",
-          "ms": 7215,
+          "ms": 7088,
           "buttons": [
             "button: Imprimir ou salvar em PDF",
             "button: Compartilhar texto e link do caso",
@@ -371,22 +324,22 @@
           ]
         }
       ],
-      "durationMs": 7646
+      "durationMs": 7352
     },
     {
       "name": "05-relato",
       "marks": [
         {
           "label": "formulario",
-          "ms": 6191
+          "ms": 6141
         },
         {
           "label": "preenchido",
-          "ms": 14311
+          "ms": 14193
         },
         {
           "label": "enviado",
-          "ms": 22855
+          "ms": 22678
         }
       ],
       "missing": [],
@@ -394,7 +347,7 @@
       "screens": [
         {
           "label": "formulario",
-          "ms": 6311,
+          "ms": 6238,
           "buttons": [
             "button: Linha do tempo do caso",
             "button: Histórico de avistamentos",
@@ -410,7 +363,7 @@
         },
         {
           "label": "preenchido",
-          "ms": 14416,
+          "ms": 14284,
           "buttons": [
             "button: Usar minha localização",
             "input: Ponto de referência",
@@ -429,7 +382,7 @@
         },
         {
           "label": "enviado",
-          "ms": 22947,
+          "ms": 22747,
           "buttons": [
             "button: Histórico de avistamentos",
             "button: Divulgar este caso",
@@ -448,22 +401,22 @@
           ]
         }
       ],
-      "durationMs": 23278
+      "durationMs": 23153
     },
     {
       "name": "06-cadastro",
       "marks": [
         {
           "label": "cadastro",
-          "ms": 3761
+          "ms": 3709
         },
         {
           "label": "preenchendo",
-          "ms": 5721
+          "ms": 5650
         },
         {
           "label": "fim",
-          "ms": 15867
+          "ms": 15705
         }
       ],
       "missing": [],
@@ -471,7 +424,7 @@
       "screens": [
         {
           "label": "topo",
-          "ms": 3863,
+          "ms": 3807,
           "buttons": [
             "button: Voltar",
             "input: Nome completo, obrigatório",
@@ -486,7 +439,7 @@
         },
         {
           "label": "parte-1",
-          "ms": 7737,
+          "ms": 7641,
           "buttons": [
             "button: Estou nesse local agora",
             "input: Cidade",
@@ -504,7 +457,7 @@
         },
         {
           "label": "parte-2",
-          "ms": 9748,
+          "ms": 9649,
           "buttons": [
             "input: Apelido",
             "input: Idade, obrigatório",
@@ -520,7 +473,7 @@
         },
         {
           "label": "parte-3",
-          "ms": 11771,
+          "ms": 11659,
           "buttons": [
             "input: Olhos",
             "input: Tatuagem",
@@ -535,7 +488,7 @@
         },
         {
           "label": "parte-4",
-          "ms": 13826,
+          "ms": 13682,
           "buttons": [
             "input: Acessórios",
             "input: Data em que foi vista pela última vez",
@@ -548,7 +501,7 @@
         },
         {
           "label": "parte-5",
-          "ms": 15861,
+          "ms": 15704,
           "buttons": [
             "input: Acessórios",
             "input: Data em que foi vista pela última vez",
@@ -560,18 +513,18 @@
           ]
         }
       ],
-      "durationMs": 16267
+      "durationMs": 16017
     },
     {
       "name": "07-pedir-ajuda",
       "marks": [
         {
           "label": "inicio",
-          "ms": 3806
+          "ms": 3736
         },
         {
           "label": "folha",
-          "ms": 7750
+          "ms": 7689
         }
       ],
       "missing": [
@@ -581,7 +534,7 @@
       "screens": [
         {
           "label": "folha",
-          "ms": 7902,
+          "ms": 7777,
           "buttons": [
             "button: Meu perfil",
             "button: Buscar pessoas",
@@ -619,18 +572,18 @@
           ]
         }
       ],
-      "durationMs": 10444
+      "durationMs": 10315
     },
     {
       "name": "08-alerta",
       "marks": [
         {
           "label": "contagem",
-          "ms": 1750
+          "ms": 1706
         },
         {
           "label": "cancelado",
-          "ms": 8256
+          "ms": 8180
         }
       ],
       "missing": [],
@@ -638,7 +591,7 @@
       "screens": [
         {
           "label": "contagem",
-          "ms": 1832,
+          "ms": 1776,
           "buttons": [
             "button: Voltar",
             "button: Cancelar alerta",
@@ -647,7 +600,7 @@
         },
         {
           "label": "cancelado",
-          "ms": 8329,
+          "ms": 8241,
           "buttons": [
             "button: Voltar",
             "button: Acionar de novo",
@@ -655,71 +608,60 @@
           ]
         }
       ],
-      "durationMs": 8738
+      "durationMs": 8545
     },
     {
       "name": "09-sofia",
       "marks": [
         {
           "label": "chat",
-          "ms": 6193
+          "ms": 10048
         },
         {
           "label": "pergunta",
-          "ms": 36291
+          "ms": 40190
         },
         {
           "label": "resposta",
-          "ms": 43291
+          "ms": 47190
         }
       ],
       "missing": [
-        "digitar: Meu filho não voltou da escola (locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCa)",
+        "digitar: Meu filho não voltou da escola (locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiti)",
         "Enviar | Enviar mensagem"
       ],
       "errors": [],
       "screens": [
         {
           "label": "chat",
-          "ms": 6278,
+          "ms": 10136,
           "buttons": [
-            "button: Voltar",
-            "button: Tema claro",
-            "button: Tema escuro",
-            "button: Verde acolhedor",
-            "button: Azul sereno",
-            "button: Lavanda suave",
-            "button: Areia quente",
-            "button: Começar a conversar"
+            "button: Sobre a Sofia",
+            "textarea: Escreva o que está sentindo…",
+            "button: Entendi, continuar"
           ]
         },
         {
           "label": "resposta",
-          "ms": 43363,
+          "ms": 47279,
           "buttons": [
-            "button: Voltar",
-            "button: Tema claro",
-            "button: Tema escuro",
-            "button: Verde acolhedor",
-            "button: Azul sereno",
-            "button: Lavanda suave",
-            "button: Areia quente",
-            "button: Começar a conversar"
+            "button: Sobre a Sofia",
+            "textarea: Escreva o que está sentindo…"
           ]
         }
       ],
-      "durationMs": 48458
+      "durationMs": 49664
     },
     {
       "name": "10-central-apoio",
       "marks": [
         {
           "label": "central",
-          "ms": 3758
+          "ms": 3704
         },
         {
           "label": "mg",
-          "ms": 12266
+          "ms": 12176
         }
       ],
       "missing": [],
@@ -727,7 +669,7 @@
       "screens": [
         {
           "label": "topo",
-          "ms": 3843,
+          "ms": 3776,
           "buttons": [
             "button: Voltar",
             "button: Cadastrar uma pessoa"
@@ -735,7 +677,7 @@
         },
         {
           "label": "meio",
-          "ms": 7762,
+          "ms": 7678,
           "buttons": [
             "checkbox: Foto recente e nítida",
             "checkbox: Roupas que a pessoa usava",
@@ -746,28 +688,28 @@
         },
         {
           "label": "mg",
-          "ms": 12342,
+          "ms": 12242,
           "buttons": [
             "button: Abrir o site oficial"
           ]
         }
       ],
-      "durationMs": 12825
+      "durationMs": 12686
     },
     {
       "name": "11-chegada-segura",
       "marks": [
         {
           "label": "chegada",
-          "ms": 3749
+          "ms": 3703
         },
         {
           "label": "contagem",
-          "ms": 7322
+          "ms": 7243
         },
         {
           "label": "fim",
-          "ms": 10831
+          "ms": 10734
         }
       ],
       "missing": [],
@@ -775,7 +717,7 @@
       "screens": [
         {
           "label": "topo",
-          "ms": 3865,
+          "ms": 3798,
           "buttons": [
             "button: Voltar",
             "radio: Só me lembrar",
@@ -792,7 +734,7 @@
         },
         {
           "label": "contagem",
-          "ms": 7417,
+          "ms": 7325,
           "buttons": [
             "button: Voltar",
             "button: Cheguei bem",
@@ -803,7 +745,7 @@
         },
         {
           "label": "fim",
-          "ms": 10925,
+          "ms": 10812,
           "buttons": [
             "button: Voltar",
             "radio: Só me lembrar",
@@ -819,18 +761,18 @@
           ]
         }
       ],
-      "durationMs": 11415
+      "durationMs": 11170
     },
     {
       "name": "12-configuracoes",
       "marks": [
         {
           "label": "config",
-          "ms": 3753
+          "ms": 3707
         },
         {
           "label": "fim",
-          "ms": 10929
+          "ms": 10833
         }
       ],
       "missing": [],
@@ -838,7 +780,7 @@
       "screens": [
         {
           "label": "topo",
-          "ms": 3850,
+          "ms": 3784,
           "buttons": [
             "button: Voltar",
             "button: Maria (exemplo)",
@@ -856,7 +798,7 @@
         },
         {
           "label": "meio",
-          "ms": 7399,
+          "ms": 7326,
           "buttons": [
             "button: Como usamos seus dados",
             "button: Política de privacidade",
@@ -868,7 +810,7 @@
         },
         {
           "label": "fim",
-          "ms": 10928,
+          "ms": 10832,
           "buttons": [
             "radio: English",
             "radio: Español",
@@ -887,18 +829,18 @@
           ]
         }
       ],
-      "durationMs": 11125
+      "durationMs": 10940
     },
     {
       "name": "13-localizacao",
       "marks": [
         {
           "label": "localizacao",
-          "ms": 3750
+          "ms": 3722
         },
         {
           "label": "contatos",
-          "ms": 9760
+          "ms": 9636
         }
       ],
       "missing": [],
@@ -906,7 +848,7 @@
       "screens": [
         {
           "label": "topo",
-          "ms": 3824,
+          "ms": 3779,
           "buttons": [
             "button: Voltar",
             "button: 󰑐 Atualizar localização",
@@ -916,7 +858,7 @@
         },
         {
           "label": "fim",
-          "ms": 6592,
+          "ms": 6555,
           "buttons": [
             "button: Voltar",
             "button: 󰑐 Atualizar localização",
@@ -926,7 +868,7 @@
         },
         {
           "label": "contatos",
-          "ms": 9850,
+          "ms": 9728,
           "buttons": [
             "button: Voltar",
             "input: Nome, obrigatório",
@@ -935,7 +877,7 @@
           ]
         }
       ],
-      "durationMs": 10206
+      "durationMs": 9971
     }
   ]
 }
