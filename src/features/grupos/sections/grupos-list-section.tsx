@@ -78,6 +78,7 @@ export function GruposListSection({ controller: c }: { controller: GruposControl
                   key={option.value}
                   onPress={() => c.toggleCategory(option.value)}
                   accessibilityRole="button"
+                  accessibilityLabel={t(option.label)}
                   accessibilityState={{ selected }}
                   style={[styles.chip, selected && styles.chipSelected]}
                 >
