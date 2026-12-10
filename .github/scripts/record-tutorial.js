@@ -272,13 +272,16 @@ async function scene(browser, name, state, fn) {
       await h.wait(3500);
       await h.tap(['Continuar', 'Começar'], 2500);
       await h.tap(['Começar a conversar', 'Conversar com a Sofia'], 3000);
+      h.mark('aviso');
+      await h.wait(2500);
+      await h.tap(['Entendi, continuar', 'Entendi'], 2500);
       h.mark('chat');
       await h.snap('chat');
       const box = h.page.getByRole('textbox').last();
       await h.type(box, 'Meu filho não voltou da escola. O que eu faço agora?');
       if (!(await h.tap(['Enviar', 'Enviar mensagem'], 500))) await h.page.keyboard.press('Enter');
       h.mark('pergunta');
-      await h.wait(7000);
+      await h.wait(9000);
       h.mark('resposta');
       await h.snap('resposta');
       await h.scroll(600, 120, 400);
