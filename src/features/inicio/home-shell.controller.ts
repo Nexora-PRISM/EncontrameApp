@@ -11,6 +11,7 @@ import { signOut } from '@/lib/sign-out';
 import { isSofiaWelcomeComplete } from '@/lib/sofia-prefs';
 import { useSessionUser } from '@/lib/use-session-user';
 import { useUserLocation } from '@/lib/use-user-location';
+import { useSupportGroupsAvailable } from '@/services/grupos/grupos.service';
 import { useNearbyPeopleQuery } from '@/services/people/people.service';
 import type { Person } from '@/services/people/people.types';
 
@@ -33,6 +34,7 @@ export function useHomeShellController() {
   });
   const people = useMemo(() => peopleQuery.data ?? [], [peopleQuery.data]);
   const loggedIn = sessionUser != null;
+  const groupsAvailable = useSupportGroupsAvailable(loggedIn);
   const onHome = pathname === '/inicio';
 
   const waitingLocation = !locationDenied && userLocation == null;
@@ -112,7 +114,8 @@ export function useHomeShellController() {
     goToSettings: () => goTo(() => router.push('/configuracoes' as Href)),
     goToProfile: () => goTo(() => router.push('/perfil' as Href)),
     goToHelp: () => goTo(() => router.push('/ajuda' as Href)),
-    goToGroupChat: () => goTo(() => router.push('/grupos' as Href)),
+    goToGroupChat: () =>
+      goTo(() => router.push((groupsAvailable ? '/grupos' : '/grupo-chat') as Href)),
     // No Início só fecha o menu (antes empilhava outra cópia da tela).
     goToHomeFromMenu: onHome ? closeMenu : () => goTo(goHome),
     goToRegisterFromMenu: () => goTo(() => router.push('/cadastrar-pessoa')),

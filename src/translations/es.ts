@@ -1746,4 +1746,10 @@ export const es: Readonly<Record<string, string>> = {
     'Nuevo grupo de apoyo',
   'Não foi possível carregar a lista.':
     'No fue posible cargar la lista.',
+  'Os novos grupos de apoio estão sendo ativados.':
+    'Los nuevos grupos de apoyo se están activando.',
+  'Enquanto isso, a conversa do grupo Apoio continua aberta a quem tem conta.':
+    'Mientras tanto, la conversación del grupo Apoio sigue abierta a quien tiene cuenta.',
+  'Abrir o grupo Apoio':
+    'Abrir el grupo Apoio',
 };

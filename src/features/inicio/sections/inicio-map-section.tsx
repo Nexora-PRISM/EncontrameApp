@@ -6,15 +6,17 @@ import { GestureDetector } from 'react-native-gesture-handler';
 import { BrandMap, type BrandMapHandle, type MapPadding } from '@/components/brand-map';
 import { MapMyLocationFab } from '@/components/map-my-location-fab';
 import { Radius, type BrandColors } from '@/constants/brand';
+import { Elevation } from '@/constants/theme';
 import type { InicioController } from '@/features/inicio/inicio.controller';
 import { InicioCategoryFilters } from '@/features/inicio/sections/inicio-category-filters';
 import { InicioMapPreviewSection } from '@/features/inicio/sections/inicio-map-preview-section';
 import { useBrand } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
+import { hexToRgba } from '@/lib/map-style';
 
 type SheetGesture = ComponentProps<typeof GestureDetector>['gesture'];
 
-const CARD_RADIUS = 28;
+const CARD_RADIUS = 24;
 /** Quanto o mapa sobe por cima da faixa do topo (efeito de cartão). */
 export const MAP_CARD_OVERLAP = 18;
 
@@ -189,7 +191,7 @@ function ControlButton({
       hitSlop={4}
       style={({ pressed }) => [
         styles.control,
-        active && { backgroundColor: fill },
+        active && { backgroundColor: hexToRgba(fill, 0.2) },
         pressed && styles.pressed,
       ]}
       accessibilityRole="button"
@@ -199,7 +201,7 @@ function ControlButton({
       <MaterialCommunityIcons
         name={icon}
         size={24}
-        color={active ? (activeIconColor ?? brand.onPrimary) : brand.textDark}
+        color={active ? (activeIconColor ?? brand.blue) : brand.textDark}
       />
       {badge > 0 ? (
         <View style={styles.badge}>
@@ -256,7 +258,7 @@ function MapTools({
           }
           active={controller.showSafetyNotes}
           activeColor={brand.safetyNote}
-          activeIconColor={brand.onSafetyNote}
+          activeIconColor={brand.safetyNoteText}
           badge={controller.showSafetyNotes ? controller.safetyNotesCount : 0}
           onPress={controller.toggleSafetyNotes}
           brand={brand}
@@ -336,12 +338,10 @@ function makeCardStyles(brand: BrandColors) {
       justifyContent: 'center',
     },
     handle: {
-      width: 42,
+      width: 40,
       height: 4,
       borderRadius: 2,
-      backgroundColor: brand.onPrimary,
-      borderWidth: 1,
-      borderColor: brand.scrim,
+      backgroundColor: brand.mapStroke,
     },
     chipsScroller: {
       position: 'absolute',
@@ -353,17 +353,19 @@ function makeCardStyles(brand: BrandColors) {
     pressed: {
       opacity: 0.8,
     },
+    /** Satélite e avisos num só cartão, com borda fina e sombra discreta. */
     controls: {
       position: 'absolute',
       top: 86,
-      right: 10,
+      right: 12,
       zIndex: 3,
-      padding: 4,
-      gap: 4,
-      borderRadius: 30,
+      padding: 3,
+      gap: 3,
+      borderRadius: Radius.lg,
       backgroundColor: brand.surface,
       borderWidth: 1,
       borderColor: brand.divider,
+      ...Elevation.card(brand),
     },
     controlsDivider: {
       height: 1,
@@ -371,30 +373,30 @@ function makeCardStyles(brand: BrandColors) {
       backgroundColor: brand.divider,
     },
     control: {
-      width: 46,
-      height: 46,
-      borderRadius: 23,
+      width: 44,
+      height: 44,
+      borderRadius: Radius.md,
       alignItems: 'center',
       justifyContent: 'center',
     },
     badge: {
       position: 'absolute',
-      top: -2,
-      right: -2,
-      minWidth: 20,
-      height: 20,
-      paddingHorizontal: 5,
-      borderRadius: 10,
+      top: -3,
+      right: -3,
+      minWidth: 18,
+      height: 18,
+      paddingHorizontal: 4,
+      borderRadius: 9,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: brand.navy,
+      backgroundColor: brand.safetyNote,
       borderWidth: 2,
       borderColor: brand.surface,
     },
     badgeText: {
-      fontSize: 11,
+      fontSize: 10,
       fontWeight: '800',
-      color: brand.onPrimary,
+      color: brand.onSafetyNote,
     },
     addNoteAnchor: {
       position: 'absolute',
@@ -409,13 +411,14 @@ function makeCardStyles(brand: BrandColors) {
       alignItems: 'center',
       gap: 8,
       height: 48,
-      paddingHorizontal: 18,
+      paddingHorizontal: 20,
       borderRadius: Radius.pill,
       backgroundColor: brand.navy,
+      ...Elevation.raised(brand),
     },
     addNoteText: {
       fontSize: 15,
-      fontWeight: '800',
+      fontWeight: '700',
       color: brand.onPrimary,
     },
     emptyPill: {

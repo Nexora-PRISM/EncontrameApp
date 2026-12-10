@@ -268,11 +268,13 @@ function AlertAvatar({
         radius={AVATAR / 2}
       >
         <View style={[styles.avatar, { borderColor: statusColor }]}>
-          {person.photoUri ? (
-            <PersonPhoto uri={person.photoUri} style={styles.avatarImage} />
-          ) : (
-            <MaterialCommunityIcons name={categoryIcon(category)} size={28} color={brand.avatarIcon} />
-          )}
+          <View style={styles.avatarInner}>
+            {person.photoUri ? (
+              <PersonPhoto uri={person.photoUri} style={styles.avatarImage} />
+            ) : (
+              <MaterialCommunityIcons name={categoryIcon(category)} size={26} color={brand.avatarIcon} />
+            )}
+          </View>
         </View>
       </StatusRipple>
       <Text style={styles.avatarName} numberOfLines={1}>
@@ -443,17 +445,16 @@ function makeStyles(brand: BrandColors, ink: string, muted: string, glass: strin
       paddingHorizontal: PageGutter - 8,
     },
     accentBar: {
-      width: 4,
-      height: 18,
-      borderRadius: 2,
+      width: 6,
+      height: 6,
+      borderRadius: 3,
       backgroundColor: brand.orange,
     },
     title: {
       flex: 1,
-      fontSize: 15,
-      fontWeight: '800',
-      letterSpacing: 0.8,
-      textTransform: 'uppercase',
+      fontSize: 16,
+      fontWeight: '700',
+      letterSpacing: -0.1,
       color: ink,
     },
     toggle: {
@@ -479,8 +480,8 @@ function makeStyles(brand: BrandColors, ink: string, muted: string, glass: strin
       minHeight: 36,
     },
     seeAllText: {
-      fontSize: 15,
-      fontWeight: '700',
+      fontSize: 14,
+      fontWeight: '600',
       color: ink,
     },
     pressed: {
@@ -525,11 +526,11 @@ function makeStyles(brand: BrandColors, ink: string, muted: string, glass: strin
       alignItems: 'center',
     },
     avatarName: {
-      marginTop: 4,
+      marginTop: 6,
       width: '100%',
       fontSize: 12,
       lineHeight: 16,
-      fontWeight: '700',
+      fontWeight: '600',
       textAlign: 'center',
       color: ink,
     },
@@ -540,11 +541,17 @@ function makeStyles(brand: BrandColors, ink: string, muted: string, glass: strin
       paddingHorizontal: PageGutter - 8,
       flexGrow: 1,
     },
+    /** Anel fino na cor da situação, com um respiro antes da foto (como um destaque de stories). */
     avatar: {
       width: AVATAR,
       height: AVATAR,
       borderRadius: AVATAR / 2,
-      borderWidth: 3,
+      borderWidth: 2,
+      padding: 2,
+    },
+    avatarInner: {
+      flex: 1,
+      borderRadius: AVATAR / 2,
       overflow: 'hidden',
       alignItems: 'center',
       justifyContent: 'center',

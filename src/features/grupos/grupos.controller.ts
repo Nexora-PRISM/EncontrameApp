@@ -3,7 +3,12 @@ import { useEffect, useMemo, useState } from 'react';
 
 import type { GroupCategory } from '@/lib/group-rules';
 import { useSafeBack } from '@/lib/safe-back';
-import { useGroupSearchQuery, useMyGroupsQuery } from '@/services/grupos/grupos.service';
+import { useSessionUser } from '@/lib/use-session-user';
+import {
+  useGroupSearchQuery,
+  useMyGroupsQuery,
+  useSupportGroupsAvailabilityQuery,
+} from '@/services/grupos/grupos.service';
 import type { SupportGroup } from '@/services/grupos/grupos.types';
 
 export type GruposTab = 'discover' | 'mine';
@@ -25,8 +30,10 @@ export function useGruposController() {
     [category, deferredCity, deferredQuery],
   );
 
-  const searchQuery = useGroupSearchQuery(filters, tab === 'discover');
-  const mineQuery = useMyGroupsQuery(tab === 'mine');
+  const availability = useSupportGroupsAvailabilityQuery(useSessionUser() != null);
+  const available = availability.data;
+  const searchQuery = useGroupSearchQuery(filters, tab === 'discover' && available === true);
+  const mineQuery = useMyGroupsQuery(tab === 'mine' && available === true);
   const active = tab === 'discover' ? searchQuery : mineQuery;
 
   const openGroup = (group: SupportGroup) => {
@@ -35,6 +42,9 @@ export function useGruposController() {
   };
 
   return {
+    /** `false`: a API publicada ainda não tem os grupos novos (só o "Apoio"). */
+    available,
+    openSupportChat: () => router.push('/grupo-chat' as Href),
     tab,
     setTab,
     query,
@@ -44,10 +54,10 @@ export function useGruposController() {
     category,
     toggleCategory: (value: GroupCategory) => setCategory((prev) => (prev === value ? null : value)),
     groups: active.data ?? [],
-    loading: active.isLoading,
-    failed: active.isError,
+    loading: availability.isLoading || active.isLoading,
+    failed: availability.isError || active.isError,
     refreshing: active.isRefetching,
-    refresh: () => void active.refetch(),
+    refresh: () => void (availability.isError ? availability.refetch() : active.refetch()),
     openGroup,
     createGroup: () => router.push('/grupos/novo' as Href),
     goBack,

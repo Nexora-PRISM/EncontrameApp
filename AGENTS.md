@@ -75,6 +75,7 @@ src/
     nexora-signature.tsx       # assinatura "Um produto da Nexora Prism" (abertura, menu, Sobre, Configurações)
     emergency-sheet.tsx        # folha "Pedir ajuda": 190/180/100/192/193 + comunicar desaparecimento / avistamento
     settings-list.tsx          # SettingsGroup / SettingsRow / SettingsSegmented / SettingsChoiceList (configurações, perfil, sobre)
+    brand-mark.tsx             # logo (pino): em fundo claro usa encontrame-mark-light.png (contorno e centro marinho); no escuro, o original
     document-title.tsx         # título da aba no web ("<página> — Encontra-me"), renderizado no _layout
   constants/
     brand.ts                   # Paletas light/dark + Radius — hex só aqui; UI usa useBrand()
@@ -136,6 +137,9 @@ Fluxo: **section → controller → service (React Query) → repository (mock |
     ficam dentro de `SofiaThemeScope` (`lib/brand-theme.tsx`). Fora delas, `useBrand()` devolve só a paleta da marca.
     Nunca aplique a paleta da Sofia no `BrandThemeProvider` global.
   - `brand.orange`, `brand.cream`, `brand.blue` = destaques/CTA; `brand.onPrimary` = texto/ícone sobre azul/laranja
+- **Logo em fundo claro**: use `BrandMark` (`@/components/brand-mark`). No fundo claro ele mostra
+  `encontrame-mark-light.png` (contorno e centro azul-marinho, gerada do original, sem redesenho); no escuro, o
+  original. Os arquivos originais da logo (`encontrame-mark.png`, `logo.png`, ícones) não são editados.
 - **Imports**: use o alias `@/` (mapeado para `src/`) e `@/assets/` para assets.
 - **Nomes de arquivo**: `kebab-case` para componentes e sections (`brand-button.tsx`, `login-form-section.tsx`); cada pasta em `src/pages/<pagina>/index.tsx` define a URL.
 - **Idioma da UI**: o texto-fonte é **português (pt-BR)**; o app também sai em **inglês e espanhol**
@@ -162,9 +166,8 @@ Fluxo: **section → controller → service (React Query) → repository (mock |
   de a API devolver esse dado.
 - Passo a passo: conteúdo em `features/inicio/tutorial-steps.ts`, desenhos em `sections/tutorial-art.tsx`. "Pular"
   sempre visível, texto grande, um assunto por passo. Mudou um botão citado lá? Atualize o passo e o desenho.
-- Cores das faixas de idade: tokens `category*` em `constants/brand.ts` (nunca vermelho). Os filtros do mapa
-  usam a cor primária (`brand.orange`, institucional): borda nessa cor e fundo neutro;
-  o selecionado preenche o botão.
+- Cores das faixas de idade: tokens `category*` em `constants/brand.ts` (nunca vermelho). Nos filtros do mapa, o
+  selecionado fica laranja cheio (`brand.orange`, institucional); os outros ficam neutros (fundo claro e borda fina).
 - **Web em tela larga**: o header (marca, que volta ao Início, e busca à esquerda; filtros e "Pedir ajuda" à direita) e a lista "Pessoas próximas" ficam
  fixos em todas as páginas (`features/web-shell/web-shell-frame.tsx`, no `_layout`). Busca, filtro, menu e passo a
  passo ficam em `features/inicio/home-shared-state.ts`, para o quadro e o mapa enxergarem o mesmo estado. Não
@@ -219,6 +222,10 @@ Fluxo: **section → controller → service (React Query) → repository (mock |
   exige participar; entrada com aprovação opcional; publicações com comentários (um nível); denúncia de mensagem e do
   grupo; histórico só para quem modera; até 5 grupos abertos por conta. Nunca mostrar e-mail, telefone ou endereço
   de participante (só o nome). Contrato em `grupos.axios.repository.ts` (API `feature/grupos-e-moderacao`).
+  Os grupos novos só aparecem quando a API publicada já os tem (`useSupportGroupsAvailable`: `GET /Group/mine` = 200);
+  antes disso, o menu abre o grupo "Apoio" e `/grupos` explica que estão sendo ativados.
+- **API em Cloudflare Container**: dorme após 10 min sem uso e leva alguns segundos para acordar. O axios espera
+  até 25 s (refresh 30 s); não baixe esses prazos sem resolver o tempo de partida da API.
 - **Alerta de emergência** (`/alerta-emergencia`): contagem de 10 s com "Cancelar" sempre visível (pausa enquanto o
   sistema pergunta da localização); ao fim abre o discador com o 190 — o app não liga sozinho. O envio ao servidor
   (`POST /EmergencyAlert`) só existe com `EXPO_PUBLIC_ENABLE_EMERGENCY_ALERT` e conta conectada, e a tela só diz

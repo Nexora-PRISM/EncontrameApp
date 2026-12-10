@@ -6,9 +6,11 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, Vibration, View } from 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Radius, type BrandColors } from '@/constants/brand';
+import { Elevation } from '@/constants/theme';
 import { EMERGENCY_LINES, type EmergencyLine } from '@/constants/emergency';
 import { useBrand } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
+import { hexToRgba } from '@/lib/map-style';
 
 type Props = {
   visible: boolean;
@@ -107,15 +109,15 @@ export function EmergencyOptions({ onNavigate }: { onNavigate: (href: Href) => v
         accessibilityLabel={t('Acionar alerta de emergência. Contagem de 10 segundos, com opção de cancelar.')}
       >
         <View style={styles.alertIcon}>
-          <MaterialCommunityIcons name="alarm-light" size={28} color={brand.onEmergency} />
+          <MaterialCommunityIcons name="alarm-light" size={26} color={brand.onEmergency} />
         </View>
         <View style={styles.callTexts}>
-          <Text style={styles.callName}>{t('Acionar alerta de emergência')}</Text>
-          <Text style={styles.callWhen}>
+          <Text style={[styles.callName, styles.onAlert]}>{t('Acionar alerta de emergência')}</Text>
+          <Text style={[styles.callWhen, styles.onAlertMuted]}>
             {t('Contagem de 10 segundos para cancelar. Depois abre o 190 e deixa sua localização pronta para seus contatos.')}
           </Text>
         </View>
-        <MaterialCommunityIcons name="chevron-right" size={22} color={brand.emergency} />
+        <MaterialCommunityIcons name="chevron-right" size={22} color={brand.onEmergency} />
       </Pressable>
 
       <Text style={styles.sectionTitle}>{t('Perigo agora — ligar')}</Text>
@@ -238,13 +240,13 @@ function makeSheetStyles(brand: BrandColors) {
       alignSelf: 'center',
       borderTopLeftRadius: Radius.xl,
       borderTopRightRadius: Radius.xl,
-      backgroundColor: brand.surface,
+      backgroundColor: brand.white,
       paddingHorizontal: 16,
     },
     handle: {
       alignSelf: 'center',
-      width: 44,
-      height: 5,
+      width: 40,
+      height: 4,
       borderRadius: Radius.pill,
       backgroundColor: brand.divider,
       marginTop: 10,
@@ -259,9 +261,10 @@ function makeSheetStyles(brand: BrandColors) {
       gap: 2,
     },
     title: {
-      fontSize: 24,
-      fontWeight: '800',
-      color: brand.emergency,
+      fontSize: 26,
+      fontWeight: '700',
+      letterSpacing: -0.4,
+      color: brand.textDark,
     },
     subtitle: {
       fontSize: 15,
@@ -286,58 +289,71 @@ function makeOptionStyles(brand: BrandColors) {
     },
     sectionTitle: {
       marginTop: 6,
-      fontSize: 13,
-      fontWeight: '800',
-      letterSpacing: 0.6,
+      fontSize: 12,
+      fontWeight: '700',
+      letterSpacing: 0.8,
       textTransform: 'uppercase',
-      color: brand.label,
+      color: brand.textMuted,
     },
+    /** Alerta de emergência: o único cartão cheio de vermelho (cor reservada ao "Pedir ajuda"). */
     alertCard: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 12,
-      minHeight: 80,
-      padding: 12,
-      borderRadius: Radius.lg,
-      backgroundColor: brand.emergencySoft,
-      borderWidth: 2,
-      borderColor: brand.emergency,
+      gap: 14,
+      minHeight: 84,
+      padding: 16,
+      borderRadius: Radius.xl,
+      backgroundColor: brand.emergency,
+      shadowColor: brand.emergencyDark,
+      shadowOpacity: 0.28,
+      shadowRadius: 14,
+      shadowOffset: { width: 0, height: 8 },
+      elevation: 6,
     },
     alertIcon: {
-      width: 52,
-      height: 52,
+      width: 48,
+      height: 48,
       borderRadius: Radius.pill,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: brand.emergency,
+      backgroundColor: hexToRgba(brand.onEmergency, 0.16),
+    },
+    onAlert: {
+      color: brand.onEmergency,
+    },
+    onAlertMuted: {
+      color: brand.onEmergency,
+      opacity: 0.9,
     },
     callCard: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 12,
+      gap: 14,
       minHeight: 72,
-      padding: 12,
+      paddingVertical: 12,
+      paddingHorizontal: 16,
       borderRadius: Radius.lg,
-      backgroundColor: brand.emergencySoft,
+      backgroundColor: brand.surface,
       borderWidth: 1,
-      borderColor: brand.emergency,
+      borderColor: brand.divider,
+      ...Elevation.card(brand),
     },
     pressed: {
       opacity: 0.8,
     },
     callNumberWrap: {
-      minWidth: 64,
-      height: 48,
+      minWidth: 58,
+      height: 44,
       paddingHorizontal: 8,
       borderRadius: Radius.md,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: brand.emergency,
+      backgroundColor: brand.emergencySoft,
     },
     callNumber: {
-      fontSize: 22,
-      fontWeight: '900',
-      color: brand.onEmergency,
+      fontSize: 20,
+      fontWeight: '800',
+      color: brand.emergency,
     },
     callTexts: {
       flex: 1,
@@ -345,7 +361,7 @@ function makeOptionStyles(brand: BrandColors) {
     },
     callName: {
       fontSize: 16,
-      fontWeight: '800',
+      fontWeight: '700',
       color: brand.textDark,
     },
     callWhen: {
@@ -365,11 +381,11 @@ function makeOptionStyles(brand: BrandColors) {
       borderRadius: Radius.lg,
       borderWidth: 1,
       borderColor: brand.divider,
-      backgroundColor: brand.fieldBackground,
+      backgroundColor: brand.surface,
     },
     secondaryNumber: {
       fontSize: 18,
-      fontWeight: '900',
+      fontWeight: '800',
       color: brand.textDark,
     },
     secondaryName: {
@@ -395,11 +411,13 @@ function makeOptionStyles(brand: BrandColors) {
       alignItems: 'center',
       gap: 12,
       minHeight: 72,
-      padding: 12,
+      paddingVertical: 12,
+      paddingHorizontal: 16,
       borderRadius: Radius.lg,
       borderWidth: 1,
       borderColor: brand.divider,
       backgroundColor: brand.surface,
+      ...Elevation.card(brand),
     },
     actionTitle: {
       fontSize: 16,

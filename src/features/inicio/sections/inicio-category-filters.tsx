@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Radius, type BrandColors } from '@/constants/brand';
+import { Elevation } from '@/constants/theme';
 import type { HomeShellController } from '@/features/inicio/home-shell.controller';
 import { useHomeChrome } from '@/features/inicio/home-chrome';
 import { useBrand } from '@/lib/brand-theme';
@@ -63,7 +64,7 @@ export function InicioCategoryFilters({
                     : brand.onPrimary
                   : selected
                     ? brand.onPrimary
-                    : brand.orange
+                    : brand.textMuted
               }
             />
             <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
@@ -83,7 +84,7 @@ function makeStyles(brand: BrandColors, onChrome: boolean, chromeBackground: str
       flexGrow: 0,
       flexShrink: 1,
       minWidth: 0,
-      height: onChrome ? 40 : 50,
+      height: onChrome ? 40 : 48,
     },
     track: {
       alignItems: 'center',
@@ -93,24 +94,27 @@ function makeStyles(brand: BrandColors, onChrome: boolean, chromeBackground: str
     chip: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 4,
-      height: onChrome ? 40 : 42,
-      paddingHorizontal: onChrome ? 12 : 10,
+      gap: 6,
+      height: 40,
+      paddingHorizontal: onChrome ? 12 : 14,
       borderRadius: Radius.pill,
-      borderWidth: 1.5,
-      borderColor: onChrome ? brand.softBorder : brand.orange,
+      borderWidth: onChrome ? 1.5 : 1,
+      borderColor: onChrome ? brand.softBorder : brand.divider,
       backgroundColor: onChrome ? 'transparent' : brand.surface,
     },
+    /** Selecionado: laranja institucional cheio. Os outros ficam neutros, com borda fina. */
     chipSelected: {
       backgroundColor: onChrome ? ink : brand.orange,
       borderColor: onChrome ? brand.softBorder : brand.orange,
+      ...(onChrome ? null : Elevation.raised(brand)),
     },
     chipText: {
       fontSize: 14,
-      fontWeight: '800',
-      color: onChrome ? ink : brand.orange,
+      fontWeight: '600',
+      color: onChrome ? ink : brand.textDark,
     },
     chipTextSelected: {
+      fontWeight: '700',
       color: onChrome ? chromeBackground : brand.onPrimary,
     },
     pressed: {

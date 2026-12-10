@@ -3,6 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useMemo } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
+import { BrandMark } from '@/components/brand-mark';
 import { Radius, type BrandColors } from '@/constants/brand';
 import type { TutorialIllustration } from '@/features/inicio/tutorial-steps';
 import { useBrand } from '@/lib/brand-theme';
@@ -57,11 +58,7 @@ function WelcomeArt({ styles }: { styles: Styles }) {
         style={styles.avatar}
         resizeMode="cover"
       />
-      <Image
-        source={require('@/assets/images/encontrame-mark.png')}
-        style={styles.avatarBadge}
-        resizeMode="contain"
-      />
+      <BrandMark style={styles.avatarBadge} />
     </View>
   );
 }
@@ -243,11 +240,7 @@ function BottomBarArt({ brand, styles }: ArtProps) {
 function StartArt({ styles }: { styles: Styles }) {
   return (
     <View style={styles.center}>
-      <Image
-        source={require('@/assets/images/encontrame-mark.png')}
-        style={styles.bigMark}
-        resizeMode="contain"
-      />
+      <BrandMark style={styles.bigMark} />
     </View>
   );
 }

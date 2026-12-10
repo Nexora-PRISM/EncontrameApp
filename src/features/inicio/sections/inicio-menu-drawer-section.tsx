@@ -1,9 +1,10 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useEffect, useMemo, useState } from 'react';
-import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BrandMark } from '@/components/brand-mark';
 import { NexoraSignature } from '@/components/nexora-signature';
 import { SettingsSegmented } from '@/components/settings-list';
 import { Radius, type BrandColors } from '@/constants/brand';
@@ -254,11 +255,7 @@ export function InicioMenuDrawerSection({ controller }: InicioMenuDrawerSectionP
         <Animated.View style={[styles.drawer, drawerStyle]} pointerEvents="auto">
           <View style={[styles.drawerHeader, { paddingTop: insets.top + 12 }]}>
             <View style={styles.menuTitleRow}>
-              <Image
-                source={require('@/assets/images/encontrame-mark.png')}
-                style={styles.menuMark}
-                resizeMode="contain"
-              />
+              <BrandMark style={styles.menuMark} />
               <Text style={styles.menuTitle}>{t('Menu')}</Text>
             </View>
             <Pressable

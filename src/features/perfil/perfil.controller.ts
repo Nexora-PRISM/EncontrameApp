@@ -5,6 +5,7 @@ import { initialsOf } from '@/lib/initials';
 import { useSafeBack } from '@/lib/safe-back';
 import { isSofiaWelcomeComplete } from '@/lib/sofia-prefs';
 import { useSessionUser } from '@/lib/use-session-user';
+import { useSupportGroupsAvailable } from '@/services/grupos/grupos.service';
 import { listLocalPending } from '@/services/people/people.local.store';
 
 /** Cadastro feito sem conta neste aparelho, aguardando revisão e envio. */
@@ -20,6 +21,7 @@ export interface LocalDraftSummary {
 export function usePerfilController() {
   const router = useRouter();
   const user = useSessionUser();
+  const groupsAvailable = useSupportGroupsAvailable(user != null);
   const goBack = useSafeBack('/inicio');
   const [localDrafts, setLocalDrafts] = useState<LocalDraftSummary[] | null>(null);
 
@@ -60,7 +62,7 @@ export function usePerfilController() {
     goToHelp: () => router.push('/ajuda' as Href),
     goToRegister: () => router.push('/cadastrar-pessoa'),
     goToAllPeople: () => router.push('/pessoas-desaparecidas' as Href),
-    goToGroupChat: () => router.push('/grupos' as Href),
+    goToGroupChat: () => router.push((groupsAvailable ? '/grupos' : '/grupo-chat') as Href),
     goToChat: () => {
       void isSofiaWelcomeComplete().then((done) => {
         router.push((done ? '/chat' : '/sofia-welcome') as Href);

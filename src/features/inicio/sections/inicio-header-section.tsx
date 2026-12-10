@@ -1,14 +1,16 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useMemo } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { BrandMark } from '@/components/brand-mark';
 import { Radius, type BrandColors } from '@/constants/brand';
-import { PageGutter } from '@/constants/theme';
+import { Elevation, PageGutter } from '@/constants/theme';
 import type { InicioController } from '@/features/inicio/inicio.controller';
 import { useHomeChrome } from '@/features/inicio/home-chrome';
 import { AppInfo } from '@/lib/app-info';
-import { useBrand } from '@/lib/brand-theme';
+import { useBrand, useBrandColorScheme } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
+import { hexToRgba } from '@/lib/map-style';
 
 interface InicioHeaderSectionProps {
   controller: InicioController;
@@ -22,7 +24,11 @@ export function InicioHeaderSection({ controller }: InicioHeaderSectionProps) {
   const t = useT();
   const brand = useBrand();
   const chrome = useHomeChrome();
-  const styles = useMemo(() => makeStyles(brand, chrome.ink, chrome.glass), [brand, chrome.glass, chrome.ink]);
+  const onLight = useBrandColorScheme() === 'light';
+  const styles = useMemo(
+    () => makeStyles(brand, chrome.ink, chrome.glass, onLight),
+    [brand, chrome.glass, chrome.ink, onLight],
+  );
   const { loggedIn } = controller;
 
   return (
@@ -45,11 +51,7 @@ export function InicioHeaderSection({ controller }: InicioHeaderSectionProps) {
         </Pressable>
 
         <View style={styles.brandRow} accessibilityRole="header" accessibilityLabel={AppInfo.name}>
-          <Image
-            source={require('@/assets/images/encontrame-mark.png')}
-            style={styles.mark}
-            resizeMode="contain"
-          />
+          <BrandMark style={styles.mark} />
           <Text style={styles.brandName}>{AppInfo.name}</Text>
         </View>
 
@@ -60,14 +62,14 @@ export function InicioHeaderSection({ controller }: InicioHeaderSectionProps) {
           accessibilityRole="button"
           accessibilityLabel={t('Buscar pessoas')}
         >
-          <MaterialCommunityIcons name="magnify" size={26} color={chrome.ink} />
+          <MaterialCommunityIcons name="magnify" size={24} color={chrome.ink} />
         </Pressable>
       </View>
     </View>
   );
 }
 
-function makeStyles(brand: BrandColors, ink: string, glass: string) {
+function makeStyles(brand: BrandColors, ink: string, glass: string, onLight: boolean) {
   return StyleSheet.create({
     wrap: {
       paddingHorizontal: PageGutter - 8,
@@ -79,12 +81,15 @@ function makeStyles(brand: BrandColors, ink: string, glass: string) {
       minHeight: 52,
     },
     iconButton: {
-      width: 46,
-      height: 46,
+      width: 44,
+      height: 44,
       borderRadius: Radius.pill,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: glass,
+      backgroundColor: onLight ? brand.surface : glass,
+      borderWidth: onLight ? 1 : 0,
+      borderColor: brand.divider,
+      ...(onLight ? Elevation.card(brand) : null),
     },
     pressed: {
       opacity: 0.75,
@@ -95,13 +100,13 @@ function makeStyles(brand: BrandColors, ink: string, glass: string) {
       gap: 8,
     },
     mark: {
-      width: 34,
-      height: 34,
+      width: 32,
+      height: 32,
     },
     brandName: {
-      fontSize: 22,
-      fontWeight: '800',
-      letterSpacing: 0.2,
+      fontSize: 21,
+      fontWeight: '700',
+      letterSpacing: -0.3,
       color: ink,
     },
     avatarButton: {
@@ -117,8 +122,8 @@ function makeStyles(brand: BrandColors, ink: string, glass: string) {
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: brand.cream,
-      borderWidth: 2,
-      borderColor: brand.orange,
+      borderWidth: 1.5,
+      borderColor: hexToRgba(brand.orange, 0.55),
     },
     avatarText: {
       fontSize: 15,

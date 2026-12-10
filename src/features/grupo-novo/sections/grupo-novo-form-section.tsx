@@ -94,6 +94,7 @@ export function GrupoNovoFormSection({ controller: c }: { controller: GrupoNovoC
                 key={option.value}
                 onPress={() => c.setCategory(option.value)}
                 accessibilityRole="radio"
+                accessibilityLabel={t(option.label)}
                 accessibilityState={{ checked: selected }}
                 style={[styles.category, selected && styles.categorySelected]}
               >

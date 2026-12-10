@@ -15,6 +15,11 @@ import type {
 
 /** Contrato comum aos repositórios dos grupos de apoio (axios e mock). */
 export interface GruposRepository {
+  /**
+   * A API publicada já tem os grupos novos? (`GET /Group/mine` responde 200.) Enquanto não tiver,
+   * o app continua no grupo "Apoio" de sempre, sem mostrar tela que não funciona.
+   */
+  available(): Promise<boolean>;
   search(filters: GroupSearchFilters): Promise<SupportGroup[]>;
   mine(): Promise<SupportGroup[]>;
   get(id: string): Promise<SupportGroup>;

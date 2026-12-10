@@ -20,6 +20,21 @@ export function GruposListSection({ controller: c }: { controller: GruposControl
     { key: 'mine', label: t('Meus grupos') },
   ];
 
+  if (c.available === false) {
+    return (
+      <View style={styles.root}>
+        <View style={styles.empty}>
+          <MaterialCommunityIcons name="account-group-outline" size={36} color={brand.textMuted} />
+          <Text style={styles.emptyTitle}>{t('Os novos grupos de apoio estão sendo ativados.')}</Text>
+          <Text style={styles.emptyText}>
+            {t('Enquanto isso, a conversa do grupo Apoio continua aberta a quem tem conta.')}
+          </Text>
+        </View>
+        <BrandButton label={t('Abrir o grupo Apoio')} variant="blue" onPress={c.openSupportChat} />
+      </View>
+    );
+  }
+
   return (
     <View style={styles.root}>
       <Text style={styles.intro}>
@@ -78,6 +93,7 @@ export function GruposListSection({ controller: c }: { controller: GruposControl
                   key={option.value}
                   onPress={() => c.toggleCategory(option.value)}
                   accessibilityRole="button"
+                  accessibilityLabel={t(option.label)}
                   accessibilityState={{ selected }}
                   style={[styles.chip, selected && styles.chipSelected]}
                 >

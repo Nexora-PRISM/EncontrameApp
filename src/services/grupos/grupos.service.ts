@@ -18,6 +18,23 @@ export const gruposKeys = {
   activity: (id: string) => ['grupos', 'activity', id] as const,
 };
 
+/**
+ * Os grupos novos só aparecem quando a API publicada já os tem. `undefined` enquanto confere
+ * (ou sem conta); `false` mantém o grupo "Apoio" de sempre.
+ */
+export function useSupportGroupsAvailable(loggedIn: boolean): boolean | undefined {
+  return useSupportGroupsAvailabilityQuery(loggedIn).data;
+}
+
+export function useSupportGroupsAvailabilityQuery(loggedIn: boolean) {
+  return useQuery({
+    queryKey: ['grupos', 'available', loggedIn],
+    queryFn: () => getGruposRepository().available(),
+    enabled: loggedIn,
+    staleTime: 10 * 60_000,
+  });
+}
+
 export function useGroupSearchQuery(filters: GroupSearchFilters, enabled = true) {
   return useQuery({
     queryKey: gruposKeys.search(filters),
