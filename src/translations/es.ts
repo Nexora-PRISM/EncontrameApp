@@ -96,7 +96,6 @@ export const es: Readonly<Record<string, string>> = {
   'Cadastro, login e senha': 'Registro, inicio de sesión y contraseña',
   'Privacidade e localização': 'Privacidad y ubicación',
   'Segurança e golpes': 'Seguridad y estafas',
-  'Sofia e grupo de apoio': 'Sofia y grupo de apoyo',
   'O Encontra-me é só para crianças e mulheres?': '¿Encontra-me es solo para niños y mujeres?',
   'Não. Qualquer pessoa pode usar o app e cadastrar quem desapareceu. A proteção de crianças e de mulheres é uma prioridade do projeto, por isso há atalhos e orientações específicas para elas.':
     'No. Cualquier persona puede usar la app y registrar a quien desapareció. La protección de niños y mujeres es una prioridad del proyecto, por eso hay atajos y orientaciones específicas para ellos.',
@@ -272,10 +271,6 @@ export const es: Readonly<Record<string, string>> = {
   'A Sofia é uma inteligência artificial para conversar e oferecer apoio. Ela não substitui psicólogo, médico ou atendimento de emergência. Em crise, ligue 188 (CVV) ou 192 (SAMU).':
     'Sofia es una inteligencia artificial para conversar y ofrecer apoyo. No reemplaza a un psicólogo, a un médico ni la atención de emergencia. En una crisis, llama al 188 (CVV) o al 192 (SAMU).',
   'ia inteligência artificial chat apoio': 'ia inteligencia artificial chat apoyo',
-  'O que é o grupo de apoio?': '¿Qué es el grupo de apoyo?',
-  'É uma conversa entre pessoas que usam o app, para troca de apoio. Não compartilhe dados pessoais, endereço ou documentos no grupo.':
-    'Es una conversación entre personas que usan la app, para intercambiar apoyo. No compartas datos personales, dirección ni documentos en el grupo.',
-  'grupo conversa comunidade': 'grupo conversación comunidad',
   // features/ajuda/sections/ajuda-contact-section.tsx
   'Ainda precisa de ajuda?': '¿Todavía necesitas ayuda?',
   'Relatar um problema': 'Informar un problema',
@@ -1459,4 +1454,296 @@ export const es: Readonly<Record<string, string>> = {
     'Publicar de todos modos',
   'Revisar':
     'Revisar',
+  'Sem conexão com o servidor. Suas informações continuam salvas.':
+    'Sin conexión con el servidor. Tu información sigue guardada.',
+  'Tentando…':
+    'Intentando…',
+  'Tentar de novo':
+    'Intentar de nuevo',
+  'Sofia e grupos de apoio':
+    'Sofia y grupos de apoyo',
+  'O que são os grupos de apoio?':
+    '¿Qué son los grupos de apoyo?',
+  'São conversas entre pessoas que usam o app, para troca de apoio. O grupo "Apoio" é aberto a quem tem conta. Você também pode criar um grupo para sua cidade, bairro ou assunto (até 5 abertos) e escolher se a entrada precisa de aprovação. Para ler e publicar num grupo criado por alguém, é preciso participar. Não compartilhe telefone, endereço ou documentos: mensagens com ofensa, ameaça ou conteúdo sexual não são publicadas.':
+    'Son conversaciones entre personas que usan la app, para apoyarse. El grupo "Apoio" está abierto a quien tiene cuenta. También puedes crear un grupo para tu ciudad, barrio o tema (hasta 5 abiertos) y elegir si la entrada necesita aprobación. Para leer y publicar en un grupo creado por otra persona, hay que participar. No compartas teléfono, dirección ni documentos: los mensajes con insultos, amenazas o contenido sexual no se publican.',
+  'grupo conversa comunidade criar participar':
+    'grupo conversación comunidad crear participar',
+  'Quem cuida de um grupo de apoio?':
+    '¿Quién cuida un grupo de apoyo?',
+  'Quem cria o grupo é o dono. Ele pode nomear administradores e moderadores. Moderadores aprovam pedidos de entrada, ocultam mensagens e removem participantes; administradores também editam e encerram o grupo. Qualquer pessoa pode denunciar uma mensagem ou o grupo inteiro: a denúncia vai para a equipe do Encontra-me.':
+    'Quien crea el grupo es el dueño y puede nombrar administradores y moderadores. Los moderadores aprueban solicitudes, ocultan mensajes y quitan participantes; los administradores también editan y cierran el grupo. Cualquier persona puede denunciar un mensaje o el grupo entero: la denuncia va al equipo de Encontra-me.',
+  'moderador administrador dono denunciar remover aprovar':
+    'moderador administrador dueño denunciar quitar aprobar',
+  'Grupos de apoio':
+    'Grupos de apoyo',
+  'Pedidos para entrar nos grupos que você modera e a resposta aos seus pedidos.':
+    'Solicitudes para entrar en los grupos que moderas y la respuesta a tus solicitudes.',
+  'Pedido enviado':
+    'Solicitud enviada',
+  'Quem administra o grupo vai analisar. Você recebe acesso às mensagens quando for aprovado.':
+    'Quien administra el grupo lo revisará. Verás los mensajes cuando te aprueben.',
+  'Não foi possível entrar no grupo':
+    'No fue posible entrar al grupo',
+  'Cancelar o pedido?':
+    '¿Cancelar la solicitud?',
+  'Sair do grupo?':
+    '¿Salir del grupo?',
+  'Você deixa de ver as mensagens. Pode pedir para entrar de novo depois.':
+    'Dejarás de ver los mensajes. Puedes pedir entrar de nuevo después.',
+  'Cancelar pedido':
+    'Cancelar solicitud',
+  'Não foi possível sair do grupo':
+    'No fue posible salir del grupo',
+  'Não foi possível enviar':
+    'No fue posible enviar',
+  'Apagar sua mensagem?':
+    '¿Borrar tu mensaje?',
+  'Ocultar esta mensagem?':
+    '¿Ocultar este mensaje?',
+  'A mensagem some para todos e fica registrada no histórico do grupo.':
+    'El mensaje desaparece para todos y queda registrado en el historial del grupo.',
+  'Ocultar':
+    'Ocultar',
+  'Não foi possível ocultar':
+    'No fue posible ocultar',
+  'A denúncia vai para a equipe do Encontra-me analisar.':
+    'La denuncia va al equipo de Encontra-me para revisión.',
+  'Denunciar este grupo?':
+    '¿Denunciar este grupo?',
+  'Use para golpe, assédio, conteúdo impróprio ou grupo falso. A equipe do Encontra-me analisa.':
+    'Úsalo para estafas, acoso, contenido inapropiado o grupos falsos. El equipo de Encontra-me lo revisa.',
+  'Encerrar o grupo?':
+    '¿Cerrar el grupo?',
+  'O grupo sai da busca e ninguém mais publica. As mensagens continuam visíveis para quem participa.':
+    'El grupo sale de la búsqueda y nadie más publica. Los mensajes siguen visibles para quienes participan.',
+  'Encerrar':
+    'Cerrar',
+  'Não foi possível encerrar':
+    'No fue posible cerrar',
+  'Excluir o grupo?':
+    '¿Eliminar el grupo?',
+  'O grupo some para todas as pessoas. Esta ação não pode ser desfeita pelo app.':
+    'El grupo desaparece para todas las personas. Esta acción no se puede deshacer en la app.',
+  'Excluir':
+    'Eliminar',
+  'Não foi possível excluir':
+    'No fue posible eliminar',
+  'Participantes e pedidos':
+    'Participantes y solicitudes',
+  'Participantes':
+    'Participantes',
+  'Editar':
+    'Editar',
+  'Denunciar grupo':
+    'Denunciar grupo',
+  '1 participante':
+    '1 participante',
+  '{count} participantes':
+    '{count} participantes',
+  'Grupo encerrado: as mensagens ficam só para leitura.':
+    'Grupo cerrado: los mensajes son solo de lectura.',
+  'Pedir para entrar':
+    'Pedir entrar',
+  'Entrar no grupo':
+    'Entrar al grupo',
+  'Pedido enviado. Quem administra o grupo vai analisar.':
+    'Solicitud enviada. Quien administra el grupo la revisará.',
+  'Sair do grupo':
+    'Salir del grupo',
+  'As mensagens ficam visíveis só para quem participa do grupo.':
+    'Los mensajes son visibles solo para quienes participan del grupo.',
+  'Não foi possível carregar as mensagens.':
+    'No fue posible cargar los mensajes.',
+  'Ainda não há publicações. Comece a conversa.':
+    'Todavía no hay publicaciones. Empieza la conversación.',
+  'Comentando a publicação de {name}':
+    'Comentando la publicación de {name}',
+  'Escreva um comentário':
+    'Escribe un comentario',
+  'Escreva para o grupo':
+    'Escribe al grupo',
+  'Seja gentil. Não publique telefone, endereço nem documentos.':
+    'Sé amable. No publiques teléfono, dirección ni documentos.',
+  'Comentar':
+    'Comentar',
+  'Publicar':
+    'Publicar',
+  'Comentar ({count})':
+    'Comentar ({count})',
+  'Você':
+    'Tú',
+  'Não foi possível aprovar':
+    'No fue posible aprobar',
+  'Recusar o pedido?':
+    '¿Rechazar la solicitud?',
+  'A pessoa não é avisada e pode pedir de novo depois.':
+    'La persona no recibe aviso y puede pedir de nuevo después.',
+  'Recusar':
+    'Rechazar',
+  'Não foi possível recusar':
+    'No fue posible rechazar',
+  'Não foi possível mudar o papel':
+    'No fue posible cambiar el rol',
+  'Remover {name} do grupo?':
+    '¿Quitar a {name} del grupo?',
+  'A pessoa deixa de ver as mensagens e não pode entrar de novo por conta própria.':
+    'La persona deja de ver los mensajes y no puede volver a entrar por su cuenta.',
+  'Não foi possível remover':
+    'No fue posible quitar',
+  'Entre no grupo para ver quem participa.':
+    'Entra al grupo para ver quién participa.',
+  'Pedidos para entrar':
+    'Solicitudes para entrar',
+  'Nenhum pedido no momento.':
+    'No hay solicitudes por ahora.',
+  'Aprovar':
+    'Aprobar',
+  'Histórico do grupo':
+    'Historial del grupo',
+  'Só quem modera vê o histórico.':
+    'Solo quien modera ve el historial.',
+  'Nada registrado ainda.':
+    'Nada registrado todavía.',
+  'Tornar {role}':
+    'Hacer {role}',
+  'Não coloque telefone, e-mail, @perfil ou endereço com número.':
+    'No pongas teléfono, correo, @perfil ni dirección con número.',
+  'Use até {max} caracteres.':
+    'Usa hasta {max} caracteres.',
+  'Dê um nome ao grupo.':
+    'Ponle un nombre al grupo.',
+  'Use pelo menos {min} letras.':
+    'Usa al menos {min} letras.',
+  'Escolha o assunto do grupo.':
+    'Elige el tema del grupo.',
+  'Informe a cidade do grupo.':
+    'Indica la ciudad del grupo.',
+  'Não foi possível salvar o grupo':
+    'No fue posible guardar el grupo',
+  'O grupo aparece na busca para quem tem conta. Não coloque telefone, endereço ou documentos de ninguém: combinem por mensagem dentro do grupo.':
+    'El grupo aparece en la búsqueda para quien tiene cuenta. No pongas teléfono, dirección ni documentos de nadie: combinen por mensaje dentro del grupo.',
+  'Escolher imagem do grupo':
+    'Elegir imagen del grupo',
+  'Imagem do grupo (opcional)':
+    'Imagen del grupo (opcional)',
+  'PNG ou JPG, até 1 MB. Evite fotos de crianças e de documentos.':
+    'PNG o JPG, hasta 1 MB. Evita fotos de niños y de documentos.',
+  'Remover imagem':
+    'Quitar imagen',
+  'Nome do grupo':
+    'Nombre del grupo',
+  'Ex.: Famílias do Barreiro':
+    'Ej.: Familias de Barreiro',
+  'Descrição':
+    'Descripción',
+  'Para quem é o grupo e como ele ajuda.':
+    'Para quién es el grupo y cómo ayuda.',
+  'Bairro ou região':
+    'Barrio o región',
+  'Ex.: Barreiro':
+    'Ej.: Barreiro',
+  'Aprovar quem pede para entrar':
+    'Aprobar a quien pide entrar',
+  'Recomendado. Você (ou um moderador) aprova cada pessoa antes de ela ver as mensagens.':
+    'Recomendado. Tú (o un moderador) apruebas a cada persona antes de que vea los mensajes.',
+  'Salvar alterações':
+    'Guardar cambios',
+  'Criar grupo':
+    'Crear grupo',
+  'Busca por uma pessoa':
+    'Búsqueda de una persona',
+  'Famílias':
+    'Familias',
+  'Luto e acolhimento':
+    'Duelo y acogida',
+  'Voluntários':
+    'Voluntarios',
+  'Outro assunto':
+    'Otro tema',
+  'Dono':
+    'Dueño',
+  'Administrador':
+    'Administrador',
+  'Moderador':
+    'Moderador',
+  'Participante':
+    'Participante',
+  '{name} criou o grupo':
+    '{name} creó el grupo',
+  '{name} editou o grupo':
+    '{name} editó el grupo',
+  '{name} entrou no grupo':
+    '{name} entró al grupo',
+  '{name} pediu para entrar':
+    '{name} pidió entrar',
+  '{name} aprovou um pedido':
+    '{name} aprobó una solicitud',
+  '{name} recusou um pedido':
+    '{name} rechazó una solicitud',
+  '{name} saiu do grupo':
+    '{name} salió del grupo',
+  '{name} removeu um participante':
+    '{name} quitó a un participante',
+  '{name} mudou um papel':
+    '{name} cambió un rol',
+  '{name} ocultou uma mensagem':
+    '{name} ocultó un mensaje',
+  '{name} encerrou o grupo':
+    '{name} cerró el grupo',
+  '{name} excluiu o grupo':
+    '{name} eliminó el grupo',
+  '{name} fez uma alteração':
+    '{name} hizo un cambio',
+  'Aberto a todas as contas':
+    'Abierto a todas las cuentas',
+  'Encerrado':
+    'Cerrado',
+  'Entrada com aprovação':
+    'Entrada con aprobación',
+  'Entrada livre':
+    'Entrada libre',
+  'Descobrir':
+    'Descubrir',
+  'Meus grupos':
+    'Mis grupos',
+  'Grupos de apoio entre famílias, amigos e voluntários. Não substituem a polícia nem atendimento profissional.':
+    'Grupos de apoyo entre familias, amigos y voluntarios. No sustituyen a la policía ni a la atención profesional.',
+  'Buscar por nome ou assunto':
+    'Buscar por nombre o tema',
+  'Criar um grupo':
+    'Crear un grupo',
+  'Não foi possível carregar os grupos.':
+    'No fue posible cargar los grupos.',
+  'Você ainda não participa de nenhum grupo.':
+    'Todavía no participas en ningún grupo.',
+  'Nenhum grupo encontrado.':
+    'No se encontraron grupos.',
+  'Crie um grupo para a sua cidade, bairro ou assunto e convide quem pode ajudar.':
+    'Crea un grupo para tu ciudad, barrio o tema e invita a quien pueda ayudar.',
+  'Não foi possível carregar os alertas.':
+    'No fue posible cargar las alertas.',
+  'Limite atingido. Tente de novo mais tarde.':
+    'Límite alcanzado. Intenta de nuevo más tarde.',
+  'Este texto não pode ser publicado. Revise e tente de novo.':
+    'Este texto no se puede publicar. Revísalo e intenta de nuevo.',
+  'Você não tem permissão para isso.':
+    'No tienes permiso para eso.',
+  'Entre no grupo para ver e publicar.':
+    'Entra al grupo para ver y publicar.',
+  'Este grupo foi encerrado.':
+    'Este grupo fue cerrado.',
+  'Você atingiu o limite permitido por agora. Encerre um item antigo ou tente mais tarde.':
+    'Llegaste al límite permitido por ahora. Cierra un elemento antiguo o intenta más tarde.',
+  'Muitas mensagens seguidas ou repetidas. Espere um pouco antes de enviar de novo.':
+    'Demasiados mensajes seguidos o repetidos. Espera un poco antes de enviar de nuevo.',
+  'A mensagem é longa demais.':
+    'El mensaje es demasiado largo.',
+  'Este grupo não está mais disponível.':
+    'Este grupo ya no está disponible.',
+  'Editar grupo':
+    'Editar grupo',
+  'Novo grupo de apoio':
+    'Nuevo grupo de apoyo',
+  'Não foi possível carregar a lista.':
+    'No fue posible cargar la lista.',
 };

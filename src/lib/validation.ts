@@ -13,7 +13,12 @@ export type ErrorCode =
   | 'already_registered'
   | 'photo_invalid'
   | 'photo_empty'
-  | 'photo_too_large';
+  | 'photo_too_large'
+  | 'limit_reached'
+  | 'content_blocked'
+  | 'not_allowed'
+  | 'not_member'
+  | 'closed';
 
 /** Código de erro por campo do formulário. */
 export type FieldErrors = Record<string, ErrorCode>;

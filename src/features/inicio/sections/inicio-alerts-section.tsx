@@ -151,6 +151,19 @@ export function InicioAlertsSection({
           ) : (
             <CardSkeletonRow styles={styles} />
           )
+        ) : controller.peopleFailed ? (
+          <BrandEnter from="fade" style={styles.empty}>
+            <MaterialCommunityIcons name="cloud-off-outline" size={22} color={chrome.ink} />
+            <Text style={styles.emptyText}>{t('Não foi possível carregar os alertas.')}</Text>
+            <Pressable
+              onPress={controller.retryPeople}
+              hitSlop={8}
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.retry, pressed && styles.pressed]}
+            >
+              <Text style={styles.retryText}>{t('Tentar de novo')}</Text>
+            </Pressable>
+          </BrandEnter>
         ) : (listOpen ? scrollPeople : alertPeople).length === 0 ? (
           <BrandEnter from="fade" style={styles.empty}>
             <MaterialCommunityIcons name="map-search-outline" size={22} color={chrome.ink} />
@@ -616,6 +629,18 @@ function makeStyles(brand: BrandColors, ink: string, muted: string, glass: strin
       flex: 1,
       fontSize: 15,
       fontWeight: '600',
+      color: ink,
+    },
+    retry: {
+      paddingVertical: 8,
+      paddingHorizontal: 14,
+      borderRadius: Radius.pill,
+      borderWidth: 1,
+      borderColor: hexToRgba(ink, 0.6),
+    },
+    retryText: {
+      fontSize: 14,
+      fontWeight: '700',
       color: ink,
     },
     hint: {

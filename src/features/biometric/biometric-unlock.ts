@@ -10,7 +10,7 @@ import {
 } from '@/lib/biometric';
 import { tr } from '@/lib/i18n';
 import { msg } from '@/lib/i18n-msg';
-import { getSessionUser, hasStoredSession, lockSession } from '@/lib/session';
+import { getSessionUser, hasStoredSession } from '@/lib/session';
 import { revokeStoredSession, unlockAndRefreshSession } from '@/services/auth/auth.service';
 
 export const BIOMETRIC_FAIL = msg('Não foi possível entrar com a digital. Use e-mail e senha.');
@@ -61,11 +61,15 @@ async function runUnlock(): Promise<BiometricUnlockResult> {
     await unlockAndRefreshSession();
     return 'unlocked';
   } catch (error) {
-    if (isAxiosError(error) && !error.response) {
-      await lockSession();
-      return 'offline';
+    const status = isAxiosError(error) ? error.response?.status : undefined;
+    if (status === 400 || status === 401 || status === 403 || getSessionUser() == null) {
+      // A API recusou a sessão guardada (ou ela nem existia): é preciso entrar de novo.
+      await revokeStoredSession();
+      return 'rejected';
     }
-    await revokeStoredSession();
-    return 'rejected';
+    // A digital confirmou e só a rede falhou (sem sinal, servidor lento, 5xx): entra com a
+    // sessão guardada e o token é renovado na próxima chamada. Antes, a sessão ficava travada
+    // e a pessoa via a tela de login de novo.
+    return 'unlocked';
   }
 }

@@ -87,6 +87,16 @@ export function GrupoChatMessagesSection({ controller }: GrupoChatMessagesSectio
       showsVerticalScrollIndicator={false}
       onContentSizeChange={() => scrollToEnd()}
       ListHeaderComponent={<Text style={styles.dateLabel}>{controller.today}</Text>}
+      ListEmptyComponent={
+        controller.historyFailed ? (
+          <View style={styles.failed}>
+            <Text style={styles.failedText}>{t('Não foi possível carregar as mensagens.')}</Text>
+            <Pressable onPress={controller.retryHistory} accessibilityRole="button" hitSlop={8}>
+              <Text style={styles.failedAction}>{t('Tentar de novo')}</Text>
+            </Pressable>
+          </View>
+        ) : null
+      }
     />
   );
 }
@@ -102,6 +112,21 @@ function makeStyles(brand: BrandColors) {
     list: {
       flex: 1,
       minHeight: 0,
+    },
+    failed: {
+      alignItems: 'center',
+      gap: 10,
+      paddingVertical: 24,
+    },
+    failedText: {
+      fontSize: 15,
+      color: brand.textMuted,
+      textAlign: 'center',
+    },
+    failedAction: {
+      fontSize: 15,
+      fontWeight: '700',
+      color: brand.blue,
     },
     dateLabel: {
       alignSelf: 'center',

@@ -1,4 +1,4 @@
-export type ModerationTargetType = 'GroupMessage' | 'MissingPerson' | 'SafetyNote';
+export type ModerationTargetType = 'GroupMessage' | 'MissingPerson' | 'SafetyNote' | 'Group';
 
 export type ModerationReason = 'abuse' | 'false_info' | 'scam' | 'other';
 

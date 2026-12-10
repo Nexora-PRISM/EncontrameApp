@@ -2,6 +2,7 @@
 const PROTECTED_PREFIXES = [
   '/chat',
   '/grupo-chat',
+  '/grupos',
   '/exercises',
   '/sofia-welcome',
   '/sofia-theme',

@@ -170,8 +170,8 @@ export function InicioMenuDrawerSection({ controller }: InicioMenuDrawerSectionP
           onPress: controller.goToChat,
         },
         {
-          key: 'grupo-chat',
-          label: t('Grupo de apoio'),
+          key: 'grupos',
+          label: t('Grupos de apoio'),
           icon: 'account-group-outline',
           color: brand.categoryAdult,
           onPress: controller.goToGroupChat,

@@ -46,6 +46,10 @@ src/
     alerta-emergencia/index.tsx        # "/alerta-emergencia"        — contagem de 10 s; depois abre o 190
     compartilhar-localizacao/index.tsx # "/compartilhar-localizacao" — localização por WhatsApp, SMS ou outro app
     contatos-confianca/index.tsx       # "/contatos-confianca"       — até 5 contatos, salvos só no aparelho
+    grupos/index.tsx                   # "/grupos"                   — grupos de apoio: descobrir e "Meus grupos" (login)
+    grupos/novo/index.tsx              # "/grupos/novo"              — criar grupo (?editar=<id> para editar)
+    grupos/[id]/index.tsx              # "/grupos/<id>"              — publicações, comentários, entrar/sair
+    grupos/[id]/membros/index.tsx      # "/grupos/<id>/membros"      — participantes, pedidos, papéis e histórico
     +html.tsx                  # HTML da versão web (lang="pt-BR"); não é rota
   features/                    # lógica de UI por página (FORA do diretório de rotas)
     <pagina>/
@@ -82,6 +86,11 @@ src/
     splash-state.ts            # se a abertura já saiu (o passo a passo só abre depois)
     page-titles.ts             # título da aba por rota (1º segmento da URL); rota nova entra aqui, nunca com dados da pessoa
     safety-notes.ts            # avisos de segurança: tipos, horários, validade, bloqueio de dados pessoais, denúncia
+    safety-note-rules.ts       # avisos: confirmado/não confirmado/divergente, duplicados, validade (testado)
+    content-moderation.ts      # filtro de texto por contexto: bloquear, revisar ou acolher (testado)
+    moderation-messages.ts     # textos e diálogo "revise antes de publicar" / acolhimento (CVV 188)
+    group-rules.ts             # papéis e permissões dos grupos, espelho da API (testado)
+    connection-events.ts       # faixa "Sem conexão" (components/connection-banner.tsx)
     notifications.ts           # expo-notifications (só se o módulo nativo existir): permissão, token, canal, rota do toque
     notification-prefs.ts      # o que a pessoa escolheu receber (neste aparelho; tudo desligado por padrão)
     pending-reminder.ts        # lembrete diário local (19h) dos cadastros salvos no aparelho
@@ -122,7 +131,10 @@ Fluxo: **section → controller → service (React Query) → repository (mock |
 - **Cores e raios**: hex só em `@/constants/brand.ts` (paletas light/dark) e espelho CSS em `src/global.css`.
   Na UI use **`useBrand()`** de `@/lib/brand-theme` (e `Radius` de `@/constants/brand.ts`). Nunca escreva hex solto nas telas.
   - Preferência do sistema via `useColorScheme` (`BrandThemeProvider` no `_layout`).
-  - `brand.navy` = marinho da marca; `brand.white` = fundo de tela; `brand.surface` = superfícies elevadas. A faixa acima do mapa no Início usa o tom fechado da cor da Sofia (`brand.orangeDark`) quando há paleta.
+  - `brand.navy` = marinho da marca; `brand.white` = fundo de tela; `brand.surface` = superfícies elevadas. A faixa acima do mapa no Início usa sempre as cores institucionais.
+  - **Cores da Sofia só valem dentro da Sofia**: as telas `/chat`, `/sofia-theme`, `/sofia-welcome` e `/sofia-perfil`
+    ficam dentro de `SofiaThemeScope` (`lib/brand-theme.tsx`). Fora delas, `useBrand()` devolve só a paleta da marca.
+    Nunca aplique a paleta da Sofia no `BrandThemeProvider` global.
   - `brand.orange`, `brand.cream`, `brand.blue` = destaques/CTA; `brand.onPrimary` = texto/ícone sobre azul/laranja
 - **Imports**: use o alias `@/` (mapeado para `src/`) e `@/assets/` para assets.
 - **Nomes de arquivo**: `kebab-case` para componentes e sections (`brand-button.tsx`, `login-form-section.tsx`); cada pasta em `src/pages/<pagina>/index.tsx` define a URL.
@@ -151,19 +163,26 @@ Fluxo: **section → controller → service (React Query) → repository (mock |
 - Passo a passo: conteúdo em `features/inicio/tutorial-steps.ts`, desenhos em `sections/tutorial-art.tsx`. "Pular"
   sempre visível, texto grande, um assunto por passo. Mudou um botão citado lá? Atualize o passo e o desenho.
 - Cores das faixas de idade: tokens `category*` em `constants/brand.ts` (nunca vermelho). Os filtros do mapa
-  usam a cor primária (`brand.orange`, que acompanha a paleta da Sofia): borda nessa cor e fundo neutro;
+  usam a cor primária (`brand.orange`, institucional): borda nessa cor e fundo neutro;
   o selecionado preenche o botão.
 - **Web em tela larga**: o header (marca, que volta ao Início, e busca à esquerda; filtros e "Pedir ajuda" à direita) e a lista "Pessoas próximas" ficam
  fixos em todas as páginas (`features/web-shell/web-shell-frame.tsx`, no `_layout`). Busca, filtro, menu e passo a
  passo ficam em `features/inicio/home-shared-state.ts`, para o quadro e o mapa enxergarem o mesmo estado. Não
  recrie header nem lista dentro das páginas; no celular e no app nativo nada disso aparece.
-- Quem está em "Procurando" ganha ondas na foto (`components/status-ripple.tsx`) no mapa, na lista lateral e no carrossel.
+- Quem está em "Procurando" ganha ondas na foto (`components/status-ripple.tsx`) na lista lateral, no carrossel e no
+  mapa web; no mapa nativo o destaque é um halo fixo (marcador animado obriga o Android a redesenhar o pin o tempo
+  todo e faz as fotos piscarem). Pins nativos só redesenham (`tracksViewChanges`) até a foto carregar.
+- Fotos de pessoas: `components/person-photo.tsx` (expo-image, cache em memória e disco, transição curta). Sem filtro
+  nem corte que prejudique o reconhecimento.
 - Tocar num pin abre o cartão flutuante (`sections/inicio-map-preview-section.tsx`); os cartões de alerta continuam
   abrindo o detalhe direto.
 - **Avisos de segurança** (`lib/safety-notes.ts`, `services/safety-notes/`): falam do lugar, nunca de pessoas
   (telefone/CPF/e-mail/@perfil bloqueados); publicar e votar exigem conta; validade de 30 dias renovada por
   confirmação; denúncia por e-mail. Cor âmbar `safetyNote`. Sempre visíveis no mapa
-  (contrato em `safety-notes.axios.repository.ts`).
+  (contrato em `safety-notes.axios.repository.ts`). Cada aviso mostra se é relato não confirmado, confirmado por
+  2+ pessoas ou com informações divergentes (`lib/safety-note-rules.ts`); um relato nunca marca um bairro inteiro.
+  O autor não vota no próprio aviso; aviso igual a menos de 60 m vira confirmação do que já existe. A busca acompanha
+  a área do mapa (não só o GPS).
 
 ## Regras de produto (honestidade da interface)
 
@@ -185,6 +204,21 @@ Fluxo: **section → controller → service (React Query) → repository (mock |
 - Correção e denúncia de caso ("Algo errado neste cadastro?") vão por e-mail ao suporte com o id do caso,
   sem login. Não há API de moderação: nunca diga que o pedido "foi registrado".
 - Avisos/confirmações: use `showAlert` / `confirmAction` de `@/lib/dialog` (o `Alert` do RN não aparece no web).
+- **Erros da API** (`lib/axios.ts`): ações (POST/PUT/DELETE) mostram o modal global "Algo deu errado"; nas telas,
+  use `alertActionError` (`lib/action-error.ts`), que só alerta o que o modal não mostra (modo demonstração), para
+  não abrir duas janelas. Leituras (GET) **nunca** abrem modal: a tela mostra o próprio estado com "Tentar de novo"
+  e falha de rede vira a faixa discreta `ConnectionBanner`. Toda lista precisa diferenciar "falhou" de "vazia".
+- **Sessão**: só termina quando a API recusa o refresh token (400/401/403). Rede caída, tempo esgotado ou 5xx no
+  refresh nunca apagam a sessão. A API aceita o token anterior por 2 min após a troca (resposta perdida no celular).
+- **Moderação de texto** (`lib/content-moderation.ts`): analisa expressões, nunca palavras soltas ("morte",
+  "suicídio", "abuso" aparecem em relatos legítimos). Espaços comunitários (grupos, avisos) bloqueiam conteúdo
+  sexual, ameaça, ódio, incentivo à violência/automutilação e ofensa; cadastros e avistamentos só pedem revisão.
+  Quem fala do próprio sofrimento recebe acolhimento e o CVV 188, nunca bloqueio. A API confere de novo.
+- **Grupos de apoio** (`/grupos`, `services/grupos/`, `lib/group-rules.ts`): o grupo "Apoio" antigo segue aberto em
+  `/grupo-chat`. Grupos criados pelas pessoas têm dono, administradores, moderadores e participantes; ler e publicar
+  exige participar; entrada com aprovação opcional; publicações com comentários (um nível); denúncia de mensagem e do
+  grupo; histórico só para quem modera; até 5 grupos abertos por conta. Nunca mostrar e-mail, telefone ou endereço
+  de participante (só o nome). Contrato em `grupos.axios.repository.ts` (API `feature/grupos-e-moderacao`).
 - **Alerta de emergência** (`/alerta-emergencia`): contagem de 10 s com "Cancelar" sempre visível (pausa enquanto o
   sistema pergunta da localização); ao fim abre o discador com o 190 — o app não liga sozinho. O envio ao servidor
   (`POST /EmergencyAlert`) só existe com `EXPO_PUBLIC_ENABLE_EMERGENCY_ALERT` e conta conectada, e a tela só diz
@@ -206,7 +240,8 @@ Fluxo: **section → controller → service (React Query) → repository (mock |
 ## Comandos
 
 ```bash
-npm run check       # typecheck + lint + traduções — RODAR ANTES DE FINALIZAR QUALQUER TAREFA
+npm run check       # typecheck + lint + traduções + testes — RODAR ANTES DE FINALIZAR QUALQUER TAREFA
+npm test            # testes das regras puras (tests/*.test.mjs, node --test, sem dependências)
 npm run i18n:check  # só as traduções (textos sem tradução, variáveis {nome} trocadas)
 npm run typecheck   # só tipos (tsc --noEmit)
 npm run lint        # só ESLint

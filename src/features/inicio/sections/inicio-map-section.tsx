@@ -228,7 +228,10 @@ function MapTools({
 }) {
   const t = useT();
   const showEmpty =
-    !controller.showPeopleSkeleton && !controller.hasSelection && controller.personPinsCount === 0;
+    !controller.showPeopleSkeleton &&
+    !controller.peopleFailed &&
+    !controller.hasSelection &&
+    controller.personPinsCount === 0;
   const showAddNoteButton =
     showAddNote && controller.showSafetyNotes && !controller.hasSelection;
 

@@ -95,7 +95,6 @@ export const en: Readonly<Record<string, string>> = {
   'Cadastro, login e senha': 'Registration, sign-in and password',
   'Privacidade e localização': 'Privacy and location',
   'Segurança e golpes': 'Safety and scams',
-  'Sofia e grupo de apoio': 'Sofia and support group',
   'O Encontra-me é só para crianças e mulheres?': 'Is Encontra-me only for children and women?',
   'Não. Qualquer pessoa pode usar o app e cadastrar quem desapareceu. A proteção de crianças e de mulheres é uma prioridade do projeto, por isso há atalhos e orientações específicas para elas.':
     'No. Anyone can use the app and register someone who has disappeared. Protecting children and women is a priority of the project, which is why there are specific shortcuts and guidance for them.',
@@ -268,10 +267,6 @@ export const en: Readonly<Record<string, string>> = {
   'A Sofia é uma inteligência artificial para conversar e oferecer apoio. Ela não substitui psicólogo, médico ou atendimento de emergência. Em crise, ligue 188 (CVV) ou 192 (SAMU).':
     'Sofia is an artificial intelligence for conversation and support. She does not replace a psychologist, a doctor or emergency services. In a crisis, call 188 (CVV) or 192 (SAMU).',
   'ia inteligência artificial chat apoio': 'ai artificial intelligence chat support',
-  'O que é o grupo de apoio?': 'What is the support group?',
-  'É uma conversa entre pessoas que usam o app, para troca de apoio. Não compartilhe dados pessoais, endereço ou documentos no grupo.':
-    'It is a conversation among people who use the app, to exchange support. Do not share personal data, addresses or documents in the group.',
-  'grupo conversa comunidade': 'group conversation community',
   // features/ajuda/sections/ajuda-contact-section.tsx
   'Ainda precisa de ajuda?': 'Still need help?',
   'Relatar um problema': 'Report a problem',
@@ -1445,4 +1440,296 @@ export const en: Readonly<Record<string, string>> = {
     'Post anyway',
   'Revisar':
     'Review',
+  'Sem conexão com o servidor. Suas informações continuam salvas.':
+    'Can\'t reach the server. Your information is still saved.',
+  'Tentando…':
+    'Trying…',
+  'Tentar de novo':
+    'Try again',
+  'Sofia e grupos de apoio':
+    'Sofia and support groups',
+  'O que são os grupos de apoio?':
+    'What are support groups?',
+  'São conversas entre pessoas que usam o app, para troca de apoio. O grupo "Apoio" é aberto a quem tem conta. Você também pode criar um grupo para sua cidade, bairro ou assunto (até 5 abertos) e escolher se a entrada precisa de aprovação. Para ler e publicar num grupo criado por alguém, é preciso participar. Não compartilhe telefone, endereço ou documentos: mensagens com ofensa, ameaça ou conteúdo sexual não são publicadas.':
+    'They are conversations between people who use the app, to support each other. The "Apoio" group is open to anyone with an account. You can also create a group for your city, neighborhood or topic (up to 5 open) and choose whether joining needs approval. To read and post in a group someone else created, you need to join it. Don\'t share phone numbers, addresses or documents: messages with insults, threats or sexual content are not published.',
+  'grupo conversa comunidade criar participar':
+    'group conversation community create join',
+  'Quem cuida de um grupo de apoio?':
+    'Who looks after a support group?',
+  'Quem cria o grupo é o dono. Ele pode nomear administradores e moderadores. Moderadores aprovam pedidos de entrada, ocultam mensagens e removem participantes; administradores também editam e encerram o grupo. Qualquer pessoa pode denunciar uma mensagem ou o grupo inteiro: a denúncia vai para a equipe do Encontra-me.':
+    'Whoever creates the group is the owner and can appoint admins and moderators. Moderators approve join requests, hide messages and remove members; admins can also edit and close the group. Anyone can report a message or the whole group: the report goes to the Encontra-me team.',
+  'moderador administrador dono denunciar remover aprovar':
+    'moderator admin owner report remove approve',
+  'Grupos de apoio':
+    'Support groups',
+  'Pedidos para entrar nos grupos que você modera e a resposta aos seus pedidos.':
+    'Requests to join groups you moderate and answers to your own requests.',
+  'Pedido enviado':
+    'Request sent',
+  'Quem administra o grupo vai analisar. Você recebe acesso às mensagens quando for aprovado.':
+    'The group\'s admins will review it. You\'ll see the messages once you\'re approved.',
+  'Não foi possível entrar no grupo':
+    'Couldn\'t join the group',
+  'Cancelar o pedido?':
+    'Cancel the request?',
+  'Sair do grupo?':
+    'Leave the group?',
+  'Você deixa de ver as mensagens. Pode pedir para entrar de novo depois.':
+    'You\'ll stop seeing the messages. You can ask to join again later.',
+  'Cancelar pedido':
+    'Cancel request',
+  'Não foi possível sair do grupo':
+    'Couldn\'t leave the group',
+  'Não foi possível enviar':
+    'Couldn\'t send',
+  'Apagar sua mensagem?':
+    'Delete your message?',
+  'Ocultar esta mensagem?':
+    'Hide this message?',
+  'A mensagem some para todos e fica registrada no histórico do grupo.':
+    'The message disappears for everyone and is logged in the group history.',
+  'Ocultar':
+    'Hide',
+  'Não foi possível ocultar':
+    'Couldn\'t hide',
+  'A denúncia vai para a equipe do Encontra-me analisar.':
+    'The report goes to the Encontra-me team for review.',
+  'Denunciar este grupo?':
+    'Report this group?',
+  'Use para golpe, assédio, conteúdo impróprio ou grupo falso. A equipe do Encontra-me analisa.':
+    'Use it for scams, harassment, inappropriate content or fake groups. The Encontra-me team reviews it.',
+  'Encerrar o grupo?':
+    'Close the group?',
+  'O grupo sai da busca e ninguém mais publica. As mensagens continuam visíveis para quem participa.':
+    'The group leaves search and no one can post anymore. Messages stay visible to members.',
+  'Encerrar':
+    'Close',
+  'Não foi possível encerrar':
+    'Couldn\'t close',
+  'Excluir o grupo?':
+    'Delete the group?',
+  'O grupo some para todas as pessoas. Esta ação não pode ser desfeita pelo app.':
+    'The group disappears for everyone. This can\'t be undone in the app.',
+  'Excluir':
+    'Delete',
+  'Não foi possível excluir':
+    'Couldn\'t delete',
+  'Participantes e pedidos':
+    'Members and requests',
+  'Participantes':
+    'Members',
+  'Editar':
+    'Edit',
+  'Denunciar grupo':
+    'Report group',
+  '1 participante':
+    '1 member',
+  '{count} participantes':
+    '{count} members',
+  'Grupo encerrado: as mensagens ficam só para leitura.':
+    'Group closed: messages are read-only.',
+  'Pedir para entrar':
+    'Ask to join',
+  'Entrar no grupo':
+    'Join group',
+  'Pedido enviado. Quem administra o grupo vai analisar.':
+    'Request sent. The group\'s admins will review it.',
+  'Sair do grupo':
+    'Leave group',
+  'As mensagens ficam visíveis só para quem participa do grupo.':
+    'Messages are visible only to group members.',
+  'Não foi possível carregar as mensagens.':
+    'Couldn\'t load the messages.',
+  'Ainda não há publicações. Comece a conversa.':
+    'No posts yet. Start the conversation.',
+  'Comentando a publicação de {name}':
+    'Commenting on {name}\'s post',
+  'Escreva um comentário':
+    'Write a comment',
+  'Escreva para o grupo':
+    'Write to the group',
+  'Seja gentil. Não publique telefone, endereço nem documentos.':
+    'Be kind. Don\'t post phone numbers, addresses or documents.',
+  'Comentar':
+    'Comment',
+  'Publicar':
+    'Post',
+  'Comentar ({count})':
+    'Comment ({count})',
+  'Você':
+    'You',
+  'Não foi possível aprovar':
+    'Couldn\'t approve',
+  'Recusar o pedido?':
+    'Decline the request?',
+  'A pessoa não é avisada e pode pedir de novo depois.':
+    'The person isn\'t notified and can ask again later.',
+  'Recusar':
+    'Decline',
+  'Não foi possível recusar':
+    'Couldn\'t decline',
+  'Não foi possível mudar o papel':
+    'Couldn\'t change the role',
+  'Remover {name} do grupo?':
+    'Remove {name} from the group?',
+  'A pessoa deixa de ver as mensagens e não pode entrar de novo por conta própria.':
+    'They\'ll stop seeing messages and can\'t rejoin on their own.',
+  'Não foi possível remover':
+    'Couldn\'t remove',
+  'Entre no grupo para ver quem participa.':
+    'Join the group to see who\'s in it.',
+  'Pedidos para entrar':
+    'Join requests',
+  'Nenhum pedido no momento.':
+    'No requests right now.',
+  'Aprovar':
+    'Approve',
+  'Histórico do grupo':
+    'Group history',
+  'Só quem modera vê o histórico.':
+    'Only moderators see the history.',
+  'Nada registrado ainda.':
+    'Nothing logged yet.',
+  'Tornar {role}':
+    'Make {role}',
+  'Não coloque telefone, e-mail, @perfil ou endereço com número.':
+    'Don\'t include phone numbers, e-mail, @handles or street addresses.',
+  'Use até {max} caracteres.':
+    'Use up to {max} characters.',
+  'Dê um nome ao grupo.':
+    'Give the group a name.',
+  'Use pelo menos {min} letras.':
+    'Use at least {min} letters.',
+  'Escolha o assunto do grupo.':
+    'Choose the group\'s topic.',
+  'Informe a cidade do grupo.':
+    'Enter the group\'s city.',
+  'Não foi possível salvar o grupo':
+    'Couldn\'t save the group',
+  'O grupo aparece na busca para quem tem conta. Não coloque telefone, endereço ou documentos de ninguém: combinem por mensagem dentro do grupo.':
+    'The group shows up in search for anyone with an account. Don\'t include anyone\'s phone, address or documents: arrange things by message inside the group.',
+  'Escolher imagem do grupo':
+    'Choose group image',
+  'Imagem do grupo (opcional)':
+    'Group image (optional)',
+  'PNG ou JPG, até 1 MB. Evite fotos de crianças e de documentos.':
+    'PNG or JPG, up to 1 MB. Avoid photos of children and documents.',
+  'Remover imagem':
+    'Remove image',
+  'Nome do grupo':
+    'Group name',
+  'Ex.: Famílias do Barreiro':
+    'E.g.: Barreiro families',
+  'Descrição':
+    'Description',
+  'Para quem é o grupo e como ele ajuda.':
+    'Who the group is for and how it helps.',
+  'Bairro ou região':
+    'Neighborhood or area',
+  'Ex.: Barreiro':
+    'E.g.: Barreiro',
+  'Aprovar quem pede para entrar':
+    'Approve join requests',
+  'Recomendado. Você (ou um moderador) aprova cada pessoa antes de ela ver as mensagens.':
+    'Recommended. You (or a moderator) approve each person before they see the messages.',
+  'Salvar alterações':
+    'Save changes',
+  'Criar grupo':
+    'Create group',
+  'Busca por uma pessoa':
+    'Search for a person',
+  'Famílias':
+    'Families',
+  'Luto e acolhimento':
+    'Grief and comfort',
+  'Voluntários':
+    'Volunteers',
+  'Outro assunto':
+    'Other topic',
+  'Dono':
+    'Owner',
+  'Administrador':
+    'Admin',
+  'Moderador':
+    'Moderator',
+  'Participante':
+    'Member',
+  '{name} criou o grupo':
+    '{name} created the group',
+  '{name} editou o grupo':
+    '{name} edited the group',
+  '{name} entrou no grupo':
+    '{name} joined the group',
+  '{name} pediu para entrar':
+    '{name} asked to join',
+  '{name} aprovou um pedido':
+    '{name} approved a request',
+  '{name} recusou um pedido':
+    '{name} declined a request',
+  '{name} saiu do grupo':
+    '{name} left the group',
+  '{name} removeu um participante':
+    '{name} removed a member',
+  '{name} mudou um papel':
+    '{name} changed a role',
+  '{name} ocultou uma mensagem':
+    '{name} hid a message',
+  '{name} encerrou o grupo':
+    '{name} closed the group',
+  '{name} excluiu o grupo':
+    '{name} deleted the group',
+  '{name} fez uma alteração':
+    '{name} made a change',
+  'Aberto a todas as contas':
+    'Open to all accounts',
+  'Encerrado':
+    'Closed',
+  'Entrada com aprovação':
+    'Approval required',
+  'Entrada livre':
+    'Open to join',
+  'Descobrir':
+    'Discover',
+  'Meus grupos':
+    'My groups',
+  'Grupos de apoio entre famílias, amigos e voluntários. Não substituem a polícia nem atendimento profissional.':
+    'Support groups for families, friends and volunteers. They don\'t replace the police or professional care.',
+  'Buscar por nome ou assunto':
+    'Search by name or topic',
+  'Criar um grupo':
+    'Create a group',
+  'Não foi possível carregar os grupos.':
+    'Couldn\'t load the groups.',
+  'Você ainda não participa de nenhum grupo.':
+    'You\'re not in any group yet.',
+  'Nenhum grupo encontrado.':
+    'No groups found.',
+  'Crie um grupo para a sua cidade, bairro ou assunto e convide quem pode ajudar.':
+    'Create a group for your city, neighborhood or topic and invite people who can help.',
+  'Não foi possível carregar os alertas.':
+    'Couldn\'t load the alerts.',
+  'Limite atingido. Tente de novo mais tarde.':
+    'Limit reached. Try again later.',
+  'Este texto não pode ser publicado. Revise e tente de novo.':
+    'This text can\'t be published. Review it and try again.',
+  'Você não tem permissão para isso.':
+    'You don\'t have permission to do that.',
+  'Entre no grupo para ver e publicar.':
+    'Join the group to see and post.',
+  'Este grupo foi encerrado.':
+    'This group has been closed.',
+  'Você atingiu o limite permitido por agora. Encerre um item antigo ou tente mais tarde.':
+    'You\'ve reached the limit for now. Close an older item or try again later.',
+  'Muitas mensagens seguidas ou repetidas. Espere um pouco antes de enviar de novo.':
+    'Too many or repeated messages. Wait a moment before sending again.',
+  'A mensagem é longa demais.':
+    'The message is too long.',
+  'Este grupo não está mais disponível.':
+    'This group is no longer available.',
+  'Editar grupo':
+    'Edit group',
+  'Novo grupo de apoio':
+    'New support group',
+  'Não foi possível carregar a lista.':
+    'Couldn\'t load the list.',
 };
