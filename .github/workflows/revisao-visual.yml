@@ -1,0 +1,56 @@
+# Branch só de revisão: gera prints (modo demonstração, dados fictícios) e guarda em review-prints/.
+# Não publica nada e não vai para a main.
+name: Revisão visual (prints)
+
+on:
+  push:
+    branches: ['feature/refino-premium-prints']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: revisao-visual
+  cancel-in-progress: true
+
+jobs:
+  prints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+      - run: npm ci
+      - name: Checagem (tipos + lint + traduções)
+        run: npm run check 2>&1 | tee check.log
+        continue-on-error: true
+      - name: Testes de regras (se existirem)
+        run: |
+          if npm run | grep -q "test:regras"; then npm run test:regras 2>&1 | tee testes.log; else echo "sem testes" > testes.log; fi
+        continue-on-error: true
+      - name: Build web de demonstração
+        run: npx expo export --platform web --output-dir dist-demo --clear
+        env:
+          EXPO_PUBLIC_USE_MOCKS: 'true'
+      - name: Prints
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.49.1 serve@14.2.4
+          npx playwright install --with-deps chromium
+          npx serve dist-demo -s -l 4173 > /tmp/serve.log 2>&1 &
+          sleep 3
+          rm -rf review-prints
+          node .github/scripts/capture-review.js http://localhost:4173 review-prints
+      - name: Guardar na branch
+        if: always()
+        run: |
+          mkdir -p review-prints
+          cp check.log testes.log review-prints/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -f review-prints
+          git commit -m "chore(revisao): prints de revisão [skip ci]" || echo "nada novo"
+          git push
