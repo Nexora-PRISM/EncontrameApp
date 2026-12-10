@@ -1,9 +1,10 @@
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Modal, StyleSheet, Text, View } from 'react-native';
 
 import { BrandButton } from '@/components/brand-button';
 import { Radius, type BrandColors } from '@/constants/brand';
-import { PageGutter } from '@/constants/theme';
+import { Elevation, PageGutter } from '@/constants/theme';
 import { setApiErrorHandler } from '@/lib/api-error-events';
 import { useBrand } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
@@ -30,7 +31,10 @@ export function ApiErrorModalProvider({ children }: { children: ReactNode }) {
         onRequestClose={() => setMessage(null)}
       >
         <View style={styles.backdrop}>
-          <View style={styles.card}>
+          <View style={styles.card} accessibilityViewIsModal>
+            <View style={styles.icon}>
+              <MaterialCommunityIcons name="alert-circle-outline" size={26} color={brand.safetyNote} />
+            </View>
             <Text style={styles.title}>{t('Algo deu errado')}</Text>
             <Text style={styles.body}>{message}</Text>
             <BrandButton label={t('Entendi')} onPress={() => setMessage(null)} />
@@ -50,9 +54,24 @@ function makeStyles(brand: BrandColors) {
       padding: PageGutter,
     },
     card: {
+      width: '100%',
+      maxWidth: 440,
+      alignSelf: 'center',
       backgroundColor: brand.surface,
-      borderRadius: Radius.lg,
+      borderRadius: Radius.xl,
       padding: PageGutter,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: brand.divider,
+      ...Elevation.floating(brand),
+    },
+    icon: {
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: brand.fieldBackground,
+      marginBottom: 12,
     },
     title: {
       fontSize: 20,

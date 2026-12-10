@@ -245,6 +245,14 @@ export function ConfiguracoesGroupsSection({ controller: c }: Props) {
           value={c.notificationPrefs?.followedUpdates ?? false}
           onChange={c.toggleFollowedUpdates}
         />
+        <RemoteNotificationRow
+          controller={c}
+          icon="account-group-outline"
+          label={t('Grupos de apoio')}
+          description={t('Pedidos para entrar nos grupos que você modera e a resposta aos seus pedidos.')}
+          value={c.notificationPrefs?.groupUpdates ?? false}
+          onChange={c.toggleGroupUpdates}
+        />
         <SettingsRow icon="map-marker-path" label={t('Rotas e círculo familiar')} unavailable />
       </SettingsGroup>
 

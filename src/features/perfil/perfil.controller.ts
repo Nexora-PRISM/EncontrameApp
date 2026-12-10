@@ -60,7 +60,7 @@ export function usePerfilController() {
     goToHelp: () => router.push('/ajuda' as Href),
     goToRegister: () => router.push('/cadastrar-pessoa'),
     goToAllPeople: () => router.push('/pessoas-desaparecidas' as Href),
-    goToGroupChat: () => router.push('/grupo-chat'),
+    goToGroupChat: () => router.push('/grupos' as Href),
     goToChat: () => {
       void isSofiaWelcomeComplete().then((done) => {
         router.push((done ? '/chat' : '/sofia-welcome') as Href);

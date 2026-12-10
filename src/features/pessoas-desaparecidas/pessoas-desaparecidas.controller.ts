@@ -123,6 +123,9 @@ export function usePessoasDesaparecidasController() {
     countReady: searchQuery.data != null,
     hasActiveFilters,
     loading: searchQuery.isLoading,
+    /** A busca falhou e não há nada para mostrar (não é "nenhuma pessoa encontrada"). */
+    failed: searchQuery.isError && people.length === 0 && !searchQuery.isFetching,
+    retry: () => void searchQuery.refetch(),
     fetchingMore: searchQuery.isFetchingNextPage,
     hasMore: Boolean(searchQuery.hasNextPage),
     loadMore: () => {

@@ -12,6 +12,7 @@ import { DocumentTitle } from '@/components/document-title';
 import type { BrandColors } from '@/constants/brand';
 import { useBiometricLaunchUnlock } from '@/features/biometric/use-biometric-launch-unlock';
 import { WebShellFrame } from '@/features/web-shell/web-shell-frame';
+import { ConnectionBanner } from '@/components/connection-banner';
 import { ApiErrorModalProvider } from '@/lib/api-error-modal';
 import { setSessionExpiredHandler } from '@/lib/auth-events';
 import { isProtectedPath } from '@/lib/auth-guard';
@@ -112,6 +113,7 @@ function RootLayoutInner() {
             <Stack.Screen name="contatos-confianca" />
             <Stack.Screen name="aviso-seguranca" />
           </Stack>
+          <ConnectionBanner />
         </WebShellFrame>
       ) : (
         <View style={styles.boot} />

@@ -11,6 +11,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { BrandButton } from '@/components/brand-button';
 import { BrandEnter, useEnterOnce } from '@/components/brand-enter';
 import { PersonAlertIcon } from '@/components/person-alert-icon';
 import { PersonPhoto } from '@/components/person-photo';
@@ -83,6 +84,11 @@ export function PessoasDesaparecidasListSection({
       ListEmptyComponent={
         controller.loading ? (
           <ActivityIndicator color={brand.blue} style={styles.empty} />
+        ) : controller.failed ? (
+          <BrandEnter from="fade" style={styles.failed}>
+            <Text style={styles.emptyText}>{t('Não foi possível carregar a lista.')}</Text>
+            <BrandButton label={t('Tentar de novo')} variant="outline" onPress={controller.retry} />
+          </BrandEnter>
         ) : (
           <BrandEnter from="fade">
             <Text style={styles.emptyText}>{t('Nenhuma pessoa encontrada com esses filtros.')}</Text>
@@ -321,6 +327,10 @@ function makeStyles(brand: BrandColors, columns: number, isWide: boolean) {
     statusBadgeText: {
       fontSize: 11,
       fontWeight: '700',
+    },
+    failed: {
+      gap: 14,
+      paddingTop: 24,
     },
     empty: {
       marginTop: 32,

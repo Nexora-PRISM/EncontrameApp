@@ -133,6 +133,8 @@ export function useGrupoChatController() {
 
   return {
     messages,
+    historyFailed: historyQuery.isError && messages.length === 0 && !historyQuery.isFetching,
+    retryHistory: () => void historyQuery.refetch(),
     allowSend: !sendMutation.isPending,
     sending: sendMutation.isPending,
     today: todayLabel(),

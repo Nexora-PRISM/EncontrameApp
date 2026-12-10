@@ -20,6 +20,7 @@ const PAGE_TITLES: Readonly<Record<string, string>> = {
   'sofia-perfil': msg('Sofia'),
   exercises: msg('Exercícios rápidos'),
   'grupo-chat': msg('Grupo de apoio'),
+  grupos: msg('Grupos de apoio'),
   perfil: msg('Meu perfil'),
   configuracoes: msg('Configurações'),
   ajuda: msg('Ajuda e suporte'),

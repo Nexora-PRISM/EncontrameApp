@@ -79,6 +79,9 @@ export function useHomeShellController() {
     clearSearch: () => updateHomeState({ search: '', query: '' }),
     loading: peopleQuery.isLoading || peopleQuery.isFetching,
     showPeopleSkeleton,
+    /** A busca falhou (rede ou servidor) e não há nada guardado: mostra "Tentar de novo". */
+    peopleFailed: peopleQuery.isError && people.length === 0 && !peopleQuery.isFetching,
+    retryPeople: () => void peopleQuery.refetch(),
     /** Filtro por faixa de idade: vale para a lista, os alertas e os pins do mapa. */
     categoryFilter,
     setCategoryFilter: (value: CategoryFilter) => updateHomeState({ categoryFilter: value }),
@@ -109,7 +112,7 @@ export function useHomeShellController() {
     goToSettings: () => goTo(() => router.push('/configuracoes' as Href)),
     goToProfile: () => goTo(() => router.push('/perfil' as Href)),
     goToHelp: () => goTo(() => router.push('/ajuda' as Href)),
-    goToGroupChat: () => goTo(() => router.push('/grupo-chat')),
+    goToGroupChat: () => goTo(() => router.push('/grupos' as Href)),
     // No Início só fecha o menu (antes empilhava outra cópia da tela).
     goToHomeFromMenu: onHome ? closeMenu : () => goTo(goHome),
     goToRegisterFromMenu: () => goTo(() => router.push('/cadastrar-pessoa')),

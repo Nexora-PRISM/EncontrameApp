@@ -27,7 +27,7 @@ export function PerfilActivitySection({ controller }: Props) {
     { key: 'register', icon: 'account-plus-outline', label: t('Cadastrar pessoa'), onPress: controller.goToRegister },
     { key: 'people', icon: 'account-search-outline', label: t('Ver casos'), onPress: controller.goToAllPeople },
     { key: 'sofia', icon: 'robot-happy-outline', label: t('Falar com a Sofia'), onPress: controller.goToChat },
-    { key: 'group', icon: 'account-group-outline', label: t('Grupo de apoio'), onPress: controller.goToGroupChat },
+    { key: 'group', icon: 'account-group-outline', label: t('Grupos de apoio'), onPress: controller.goToGroupChat },
   ];
 
   const pending = controller.localPendingCount;

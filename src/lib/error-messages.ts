@@ -14,6 +14,11 @@ const byCode: Record<string, string> = {
   photo_invalid: msg('Imagem inválida.'),
   photo_empty: msg('Imagem vazia.'),
   photo_too_large: msg('A imagem deve ter no máximo 2 MB.'),
+  limit_reached: msg('Limite atingido. Tente de novo mais tarde.'),
+  content_blocked: msg('Este texto não pode ser publicado. Revise e tente de novo.'),
+  not_allowed: msg('Você não tem permissão para isso.'),
+  not_member: msg('Entre no grupo para ver e publicar.'),
+  closed: msg('Este grupo foi encerrado.'),
 };
 
 /** Mensagens específicas, na chave `campo.codigo`. */
@@ -50,6 +55,9 @@ const byField: Record<string, string> = {
   'lat.required': msg('Ative a localização para ver pessoas próximas.'),
   'lng.required': msg('Ative a localização para ver pessoas próximas.'),
   'radiusKm.out_of_range': msg('O raio deve ser de até 200 km.'),
+  'limit.limit_reached': msg('Você atingiu o limite permitido por agora. Encerre um item antigo ou tente mais tarde.'),
+  'message.limit_reached': msg('Muitas mensagens seguidas ou repetidas. Espere um pouco antes de enviar de novo.'),
+  'message.out_of_range': msg('A mensagem é longa demais.'),
 };
 
 /** Mensagem de um campo específico do formulário. */
@@ -65,6 +73,7 @@ const generalByCode: Record<string, string> = {
   unauthorized: msg('Não autorizado.'),
   not_found: msg('Registro não encontrado.'),
   llm_unavailable: msg('A Sofia está indisponível no momento. Tente novamente em instantes.'),
+  forbidden: msg('Você não tem permissão para isso.'),
 };
 
 export function generalErrorMessage(code?: string) {

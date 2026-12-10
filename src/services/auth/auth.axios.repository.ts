@@ -69,9 +69,13 @@ export const authAxiosRepository: AuthRepository = {
   },
 
   async refresh(refreshToken: string) {
-    const { data } = await authApi.post<ApiAuthResponse>('/Auth/refresh', {
-      refreshToken,
-    });
+    // Prazo maior que o das outras chamadas: se a resposta do refresh se perde, o aparelho fica
+    // com o token antigo (a API troca o token a cada refresh).
+    const { data } = await authApi.post<ApiAuthResponse>(
+      '/Auth/refresh',
+      { refreshToken },
+      { timeout: 30000 },
+    );
     return mapAuthResult(data);
   },
 

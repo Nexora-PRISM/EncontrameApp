@@ -8,11 +8,12 @@ import type { RegisterDevicePayload } from '@/services/notifications/notificatio
  *
  * - `POST /Notification/device` — upsert pelo `token`, ligado à conta logada:
  *   `{ token, platform: 'android' | 'ios', language, approxLatitude?, approxLongitude?,
- *      preferences: { nearbyCases, regionNewCases, followedUpdates } }` → 204.
+ *      preferences: { nearbyCases, regionNewCases, followedUpdates, groupUpdates } }` → 204.
  * - `DELETE /Notification/device/{token}` — remove o aparelho → 204 (404 também serve).
  *
- * Envio (servidor → Expo Push): `data` só com `{ type, personId }`, sendo
- * `type` = 'nearby-case' | 'region-new-case' | 'followed-update'. Título e corpo sem nome,
+ * Envio (servidor → Expo Push): `data` só com `{ type, personId }` ou `{ type, groupId }`, sendo
+ * `type` = 'nearby-case' | 'region-new-case' | 'followed-update' | 'group-join-request' |
+ * 'group-join-approved'. Título e corpo sem nome,
  * idade ou foto (aparecem na tela bloqueada). Casos Pendente nunca geram aviso para terceiros.
  */
 export const notificationsAxiosRepository: NotificationsRepository = {

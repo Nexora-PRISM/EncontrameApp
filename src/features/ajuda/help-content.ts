@@ -44,7 +44,7 @@ export const HELP_CATEGORIES: HelpCategory[] = [
   { id: 'conta', title: msg('Cadastro, login e senha'), icon: 'account-key-outline' },
   { id: 'privacidade', title: msg('Privacidade e localização'), icon: 'shield-lock-outline' },
   { id: 'golpes', title: msg('Segurança e golpes'), icon: 'alert-octagon-outline' },
-  { id: 'sofia', title: msg('Sofia e grupo de apoio'), icon: 'robot-happy-outline' },
+  { id: 'sofia', title: msg('Sofia e grupos de apoio'), icon: 'robot-happy-outline' },
 ];
 
 export const HELP_ARTICLES: HelpArticle[] = [
@@ -403,10 +403,18 @@ export const HELP_ARTICLES: HelpArticle[] = [
   {
     id: 'grupo',
     category: 'sofia',
-    question: msg('O que é o grupo de apoio?'),
+    question: msg('O que são os grupos de apoio?'),
     answer:
-      msg('É uma conversa entre pessoas que usam o app, para troca de apoio. Não compartilhe dados pessoais, endereço ou documentos no grupo.'),
-    keywords: msg('grupo conversa comunidade'),
+      msg('São conversas entre pessoas que usam o app, para troca de apoio. O grupo "Apoio" é aberto a quem tem conta. Você também pode criar um grupo para sua cidade, bairro ou assunto (até 5 abertos) e escolher se a entrada precisa de aprovação. Para ler e publicar num grupo criado por alguém, é preciso participar. Não compartilhe telefone, endereço ou documentos: mensagens com ofensa, ameaça ou conteúdo sexual não são publicadas.'),
+    keywords: msg('grupo conversa comunidade criar participar'),
+  },
+  {
+    id: 'grupo-moderacao',
+    category: 'sofia',
+    question: msg('Quem cuida de um grupo de apoio?'),
+    answer:
+      msg('Quem cria o grupo é o dono. Ele pode nomear administradores e moderadores. Moderadores aprovam pedidos de entrada, ocultam mensagens e removem participantes; administradores também editam e encerram o grupo. Qualquer pessoa pode denunciar uma mensagem ou o grupo inteiro: a denúncia vai para a equipe do Encontra-me.'),
+    keywords: msg('moderador administrador dono denunciar remover aprovar'),
   },
 ];
 
