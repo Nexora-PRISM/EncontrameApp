@@ -11,35 +11,141 @@
 > expo lint
 
 
-/home/runner/work/EncontrameApp/EncontrameApp/src/components/brand-button.tsx
-  106:5  error  Error: This value cannot be modified
+> encontrameapp@1.0.0 i18n:check
+> node scripts/check-i18n.js
 
-This modifies a variable that React considers immutable.
+Textos no app: 1187
 
-/home/runner/work/EncontrameApp/EncontrameApp/src/components/brand-button.tsx:106:5
-  104 |   const pressIn = () => {
-  105 |     if (isInactive) return;
-> 106 |     scale.value = reduceMotion ? PRESSED_SCALE : withSpring(PRESSED_SCALE, SPRING);
-      |     ^^^^^ `scale` cannot be modified
-  107 |   };
-  108 |   const pressOut = () => {
-  109 |     scale.value = reduceMotion ? 1 : withSpring(1, SPRING);  react-hooks/immutability
-  109:5  error  Error: This value cannot be modified
+[en] 1187 traduções · faltam 0 · sem uso 0 · erros 0
 
-This modifies a variable that React considers immutable.
+[es] 1187 traduções · faltam 0 · sem uso 0 · erros 0
 
-/home/runner/work/EncontrameApp/EncontrameApp/src/components/brand-button.tsx:109:5
-  107 |   };
-  108 |   const pressOut = () => {
-> 109 |     scale.value = reduceMotion ? 1 : withSpring(1, SPRING);
-      |     ^^^^^ `scale` cannot be modified
-  110 |   };
-  111 |
-  112 |   const handlePress = () => {                                                                                                         react-hooks/immutability
+OK.
 
-/home/runner/work/EncontrameApp/EncontrameApp/src/components/brand-map.web.tsx
-  507:24  warning  The ref value 'markerEntriesRef.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'markerEntriesRef.current' to a variable inside the effect, and use that variable in the cleanup function  react-hooks/exhaustive-deps
-  511:24  warning  The ref value 'rippleEntriesRef.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'rippleEntriesRef.current' to a variable inside the effect, and use that variable in the cleanup function  react-hooks/exhaustive-deps
+> encontrameapp@1.0.0 test
+> node --experimental-strip-types --no-warnings --test "tests/**/*.test.mjs"
 
-✖ 4 problems (2 errors, 2 warnings)
-
+TAP version 13
+# Subtest: relatos legítimos com palavras sensíveis passam
+ok 1 - relatos legítimos com palavras sensíveis passam
+  ---
+  duration_ms: 10.766853
+  type: 'test'
+  ...
+# Subtest: pornografia bloqueia; com menores vira categoria própria
+ok 2 - pornografia bloqueia; com menores vira categoria própria
+  ---
+  duration_ms: 0.501988
+  type: 'test'
+  ...
+# Subtest: ameaças e incentivo à violência bloqueiam
+ok 3 - ameaças e incentivo à violência bloqueiam
+  ---
+  duration_ms: 0.183016
+  type: 'test'
+  ...
+# Subtest: incentivo à automutilação de outra pessoa bloqueia
+ok 4 - incentivo à automutilação de outra pessoa bloqueia
+  ---
+  duration_ms: 0.151088
+  type: 'test'
+  ...
+# Subtest: quem fala do próprio risco recebe acolhimento, não bloqueio
+ok 5 - quem fala do próprio risco recebe acolhimento, não bloqueio
+  ---
+  duration_ms: 0.812436
+  type: 'test'
+  ...
+# Subtest: ofensa: bloqueia na comunidade e pede revisão em relato
+ok 6 - ofensa: bloqueia na comunidade e pede revisão em relato
+  ---
+  duration_ms: 0.171819
+  type: 'test'
+  ...
+# Subtest: disfarces comuns não passam
+ok 7 - disfarces comuns não passam
+  ---
+  duration_ms: 0.288736
+  type: 'test'
+  ...
+# Subtest: dados pessoais pedem revisão só em espaço comunitário
+ok 8 - dados pessoais pedem revisão só em espaço comunitário
+  ---
+  duration_ms: 0.216537
+  type: 'test'
+  ...
+# Subtest: papéis seguem a hierarquia da API
+ok 9 - papéis seguem a hierarquia da API
+  ---
+  duration_ms: 1.524271
+  type: 'test'
+  ...
+# Subtest: remover exige papel acima do da pessoa
+ok 10 - remover exige papel acima do da pessoa
+  ---
+  duration_ms: 0.170527
+  type: 'test'
+  ...
+# Subtest: quem lê e o que o botão principal mostra
+ok 11 - quem lê e o que o botão principal mostra
+  ---
+  duration_ms: 0.207904
+  type: 'test'
+  ...
+# Subtest: categorias e comparação de cidade
+ok 12 - categorias e comparação de cidade
+  ---
+  duration_ms: 0.296458
+  type: 'test'
+  ...
+# Subtest: iniciais ignoram parênteses e símbolos
+ok 13 - iniciais ignoram parênteses e símbolos
+  ---
+  duration_ms: 2.12034
+  type: 'test'
+  ...
+# Subtest: classificação: relato, confirmado e divergente
+ok 14 - classificação: relato, confirmado e divergente
+  ---
+  duration_ms: 0.696201
+  type: 'test'
+  ...
+# Subtest: limpeza tira coordenada inválida, vencido, derrubado e repetido
+ok 15 - limpeza tira coordenada inválida, vencido, derrubado e repetido
+  ---
+  duration_ms: 0.671133
+  type: 'test'
+  ...
+# Subtest: dois avisos iguais no mesmo lugar viram um só (fica o mais confirmado)
+ok 16 - dois avisos iguais no mesmo lugar viram um só (fica o mais confirmado)
+  ---
+  duration_ms: 0.205881
+  type: 'test'
+  ...
+# Subtest: aviso em outro lugar não é tratado como repetido
+ok 17 - aviso em outro lugar não é tratado como repetido
+  ---
+  duration_ms: 0.16529
+  type: 'test'
+  ...
+# Subtest: aviso novo igual a até 60 m sugere confirmar o existente
+ok 18 - aviso novo igual a até 60 m sugere confirmar o existente
+  ---
+  duration_ms: 0.203647
+  type: 'test'
+  ...
+# Subtest: centro de busca arredondado evita refazer a busca a cada arrasto
+ok 19 - centro de busca arredondado evita refazer a busca a cada arrasto
+  ---
+  duration_ms: 0.127492
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 193.132504
