@@ -167,7 +167,7 @@ async function scene(browser, name, state, fn) {
     });
 
     // 2. Tela inicial: alertas, filtros por idade, menu.
-    state = await scene(browser, '02-inicio', state, async (h) => {
+    await scene(browser, '02-inicio', state, async (h) => {
       await h.page.goto(`${base}/inicio`, { waitUntil: 'domcontentloaded' });
       await h.wait(3500);
       await h.tap(['Pular', 'Começar a usar'], 1500);
@@ -180,11 +180,11 @@ async function scene(browser, name, state, fn) {
       await h.tap(['Menu', 'Abrir menu'], 2500);
       h.mark('menu');
       await h.snap('menu');
-      await h.tap(['Fechar menu', 'Fechar'], 1200);
+      await h.wait(2500);
     });
 
     // 3. Um caso: detalhe, como ajudar e divulgar.
-    state = await scene(browser, '03-caso', state, async (h) => {
+    await scene(browser, '03-caso', state, async (h) => {
       await h.page.goto(`${base}/pessoa/p2`, { waitUntil: 'domcontentloaded' });
       await h.wait(3500);
       h.mark('caso');
@@ -198,7 +198,7 @@ async function scene(browser, name, state, fn) {
     });
 
     // 4. Cartaz digital com QR Code.
-    state = await scene(browser, '04-cartaz', state, async (h) => {
+    await scene(browser, '04-cartaz', state, async (h) => {
       await h.page.goto(`${base}/pessoa/p2/cartaz`, { waitUntil: 'domcontentloaded' });
       await h.wait(3500);
       h.mark('cartaz');
@@ -208,7 +208,7 @@ async function scene(browser, name, state, fn) {
     });
 
     // 5. Relato "Vi essa pessoa por perto".
-    state = await scene(browser, '05-relato', state, async (h) => {
+    await scene(browser, '05-relato', state, async (h) => {
       await h.page.goto(`${base}/pessoa/p2`, { waitUntil: 'domcontentloaded' });
       await h.wait(3000);
       await h.tap(['Vi essa pessoa por perto', 'Registrar avistamento'], 2500);
@@ -227,7 +227,7 @@ async function scene(browser, name, state, fn) {
     });
 
     // 6. Cadastro de uma pessoa desaparecida (sem enviar).
-    state = await scene(browser, '06-cadastro', state, async (h) => {
+    await scene(browser, '06-cadastro', state, async (h) => {
       await h.page.goto(`${base}/cadastrar-pessoa`, { waitUntil: 'domcontentloaded' });
       await h.wait(3500);
       h.mark('cadastro');
@@ -243,7 +243,7 @@ async function scene(browser, name, state, fn) {
     });
 
     // 7. Pedir ajuda: os números de emergência.
-    state = await scene(browser, '07-pedir-ajuda', state, async (h) => {
+    await scene(browser, '07-pedir-ajuda', state, async (h) => {
       await h.page.goto(`${base}/inicio`, { waitUntil: 'domcontentloaded' });
       await h.wait(3500);
       await h.tap(['Pular', 'Começar a usar'], 1200);
@@ -255,7 +255,7 @@ async function scene(browser, name, state, fn) {
     });
 
     // 8. Alerta de emergência: contagem com cancelamento (não liga).
-    state = await scene(browser, '08-alerta', state, async (h) => {
+    await scene(browser, '08-alerta', state, async (h) => {
       await h.page.goto(`${base}/alerta-emergencia`, { waitUntil: 'domcontentloaded' });
       await h.wait(1500);
       h.mark('contagem');
@@ -267,10 +267,11 @@ async function scene(browser, name, state, fn) {
     });
 
     // 9. Sofia: acolhimento e orientação.
-    state = await scene(browser, '09-sofia', state, async (h) => {
+    await scene(browser, '09-sofia', state, async (h) => {
       await h.page.goto(`${base}/chat`, { waitUntil: 'domcontentloaded' });
       await h.wait(3500);
-      await h.tap(['Começar', 'Conversar com a Sofia', 'Continuar'], 2000);
+      await h.tap(['Continuar', 'Começar'], 2500);
+      await h.tap(['Começar a conversar', 'Conversar com a Sofia'], 3000);
       h.mark('chat');
       await h.snap('chat');
       const box = h.page.getByRole('textbox').last();
@@ -284,7 +285,7 @@ async function scene(browser, name, state, fn) {
     });
 
     // 10. Central de Apoio: primeiras horas, direitos e boletim pela internet.
-    state = await scene(browser, '10-central-apoio', state, async (h) => {
+    await scene(browser, '10-central-apoio', state, async (h) => {
       await h.page.goto(`${base}/central-de-apoio`, { waitUntil: 'domcontentloaded' });
       await h.wait(3500);
       h.mark('central');
@@ -298,7 +299,7 @@ async function scene(browser, name, state, fn) {
     });
 
     // 11. Chegada segura.
-    state = await scene(browser, '11-chegada-segura', state, async (h) => {
+    await scene(browser, '11-chegada-segura', state, async (h) => {
       await h.page.goto(`${base}/chegada-segura`, { waitUntil: 'domcontentloaded' });
       await h.wait(3500);
       h.mark('chegada');
@@ -312,7 +313,7 @@ async function scene(browser, name, state, fn) {
     });
 
     // 12. Configurações: idioma e notificações.
-    state = await scene(browser, '12-configuracoes', state, async (h) => {
+    await scene(browser, '12-configuracoes', state, async (h) => {
       await h.page.goto(`${base}/configuracoes`, { waitUntil: 'domcontentloaded' });
       await h.wait(3500);
       h.mark('config');
@@ -325,7 +326,7 @@ async function scene(browser, name, state, fn) {
     });
 
     // 13. Compartilhar localização e contatos de confiança.
-    state = await scene(browser, '13-localizacao', state, async (h) => {
+    await scene(browser, '13-localizacao', state, async (h) => {
       await h.page.goto(`${base}/compartilhar-localizacao`, { waitUntil: 'domcontentloaded' });
       await h.wait(3500);
       h.mark('localizacao');
