@@ -84,6 +84,26 @@ async function run(scheme, width = 412, height = 892) {
   await go('/alerta-emergencia', '10-alerta', 1800);
   await go('/sobre', '11-sobre', 2600, true);
   await go('/pessoas-desaparecidas', '12-lista', 3000);
+  // Grupos de apoio (dados de demonstração em memória: sem recarregar a página entre os passos).
+  await go('/grupos', '20-grupos', 2800, true);
+  await go('/grupos/2', '21-grupo-pedir-entrada', 2600, true);
+  if (await tap(page, ['Pedir para entrar'], 1500)) await shot('22-grupo-pedido-enviado', 600, true);
+  await go('/grupos/novo', '23-grupo-novo', 2400, true);
+  try {
+    await page.getByPlaceholder('Ex.: Famílias do Barreiro').fill('Rede de Apoio — Região Leste de BH');
+    await page.getByPlaceholder('Para quem é o grupo e como ele ajuda.').fill('Troca de informações e apoio entre famílias da região.');
+    await tap(page, ['Famílias'], 300);
+    await page.getByPlaceholder('Ex.: Belo Horizonte').fill('Belo Horizonte');
+    await page.getByPlaceholder('Ex.: Barreiro').fill('Região Leste');
+    await tap(page, ['Criar grupo'], 2500);
+    await shot('24-grupo-criado-dono', 800, true);
+    await page.getByPlaceholder('Escreva para o grupo').fill('Bem-vindos! Combinem aqui as ações de divulgação.');
+    await tap(page, ['Publicar'], 1500);
+    await shot('25-grupo-publicacao', 600, true);
+    if (await tap(page, ['Participantes e pedidos'], 1800)) await shot('26-grupo-membros', 600, true);
+  } catch (e) {
+    errors.push(`grupo novo: ${e.message}`);
+  }
   await go('/sofia-welcome', '13-sofia-boas-vindas', 2600);
   await go('/sofia-theme', '14-sofia-tema', 2400);
   // Escolhe outra cor da Sofia e confere se o resto do app continua com as cores institucionais.
