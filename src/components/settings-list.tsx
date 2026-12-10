@@ -7,6 +7,7 @@ import { Radius, type BrandColors } from '@/constants/brand';
 import { Elevation } from '@/constants/theme';
 import { useBrand } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
+import { hexToRgba } from '@/lib/map-style';
 import { useTimedColor } from '@/lib/use-brand-transition';
 
 type IconName = keyof typeof MaterialCommunityIcons.glyphMap;
@@ -74,8 +75,8 @@ export function SettingsRow({
 
   const content = (
     <Animated.View style={[styles.row, pressable && bgStyle]}>
-      <View style={styles.iconWrap}>
-        <MaterialCommunityIcons name={icon} size={22} color={iconColor} />
+      <View style={[styles.iconWrap, { backgroundColor: hexToRgba(iconColor, 0.12) }]}>
+        <MaterialCommunityIcons name={icon} size={19} color={iconColor} />
       </View>
       <View style={styles.texts}>
         <Text
@@ -248,11 +249,11 @@ function makeStyles(brand: BrandColors) {
       gap: 8,
     },
     groupTitle: {
-      fontSize: 13,
-      fontWeight: '800',
-      letterSpacing: 0.6,
+      fontSize: 12,
+      fontWeight: '700',
+      letterSpacing: 0.8,
       textTransform: 'uppercase',
-      color: brand.label,
+      color: brand.textMuted,
       paddingHorizontal: 4,
     },
     groupFooter: {
@@ -277,9 +278,13 @@ function makeStyles(brand: BrandColors) {
       paddingVertical: 12,
       paddingHorizontal: 14,
     },
+    /** Ícone numa plaquinha com a cor dele bem suave. */
     iconWrap: {
-      width: 28,
+      width: 34,
+      height: 34,
+      borderRadius: Radius.sm,
       alignItems: 'center',
+      justifyContent: 'center',
     },
     texts: {
       flex: 1,

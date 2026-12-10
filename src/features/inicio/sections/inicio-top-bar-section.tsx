@@ -1,8 +1,9 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { type ReactNode, useMemo, useState } from 'react';
-import { Image, Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { BrandMark } from '@/components/brand-mark';
 import { Radius, type BrandColors } from '@/constants/brand';
 import { PageGutter } from '@/constants/theme';
 import type { HomeShellController } from '@/features/inicio/home-shell.controller';
@@ -129,11 +130,7 @@ export function InicioTopBarSection({
               accessibilityRole="link"
               accessibilityLabel={t('{name}: voltar ao início', { name: AppInfo.name })}
             >
-              <Image
-                source={require('@/assets/images/encontrame-mark.png')}
-                style={styles.mark}
-                resizeMode="contain"
-              />
+              <BrandMark style={styles.mark} />
               <Text style={styles.brandName} numberOfLines={1}>
                 {AppInfo.name}
               </Text>

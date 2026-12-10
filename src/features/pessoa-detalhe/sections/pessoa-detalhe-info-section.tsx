@@ -130,13 +130,15 @@ function makeStyles(brand: BrandColors, isWide: boolean) {
       gap: 2,
     },
     label: {
-      fontSize: 12,
+      fontSize: 11,
       fontWeight: '700',
-      color: brand.label,
+      letterSpacing: 0.8,
+      color: brand.textMuted,
       textTransform: 'uppercase',
     },
     value: {
       fontSize: 16,
+      fontWeight: '500',
       color: brand.textDark,
     },
   });

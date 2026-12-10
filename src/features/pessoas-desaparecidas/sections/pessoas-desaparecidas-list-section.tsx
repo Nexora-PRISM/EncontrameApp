@@ -243,20 +243,23 @@ function makeStyles(brand: BrandColors, columns: number, isWide: boolean) {
       paddingHorizontal: 6,
       paddingBottom: 12,
     },
+    /** Cartão com a foto recuada e cantos próprios (a foto não encosta na borda). */
     card: {
       flex: 1,
       flexDirection: 'row',
       minHeight: 112,
-      borderRadius: Radius.md,
+      padding: 8,
+      borderRadius: Radius.lg,
       overflow: 'hidden',
       backgroundColor: brand.cardInfo,
-      borderWidth: StyleSheet.hairlineWidth,
+      borderWidth: 1,
       borderColor: brand.divider,
       ...Elevation.card(brand),
     },
     cardPhoto: {
-      width: isWide ? 120 : 96,
+      width: isWide ? 112 : 88,
       alignSelf: 'stretch',
+      borderRadius: Radius.md,
       overflow: 'hidden',
       alignItems: 'center',
       justifyContent: 'center',
@@ -293,8 +296,8 @@ function makeStyles(brand: BrandColors, columns: number, isWide: boolean) {
     info: {
       flex: 1,
       justifyContent: 'center',
-      paddingHorizontal: 14,
-      paddingVertical: 12,
+      paddingHorizontal: 12,
+      paddingVertical: 4,
       gap: 4,
     },
     nameRow: {
@@ -306,13 +309,13 @@ function makeStyles(brand: BrandColors, columns: number, isWide: boolean) {
     name: {
       flexShrink: 1,
       color: brand.textDark,
-      fontSize: isWide ? 16 : 15,
-      fontWeight: '800',
+      fontSize: 16,
+      fontWeight: '700',
     },
     meta: {
-      color: brand.textDark,
+      color: brand.textMuted,
       fontSize: 13,
-      fontWeight: '600',
+      fontWeight: '500',
     },
     statusRow: {
       flexDirection: 'row',

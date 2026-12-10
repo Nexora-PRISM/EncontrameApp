@@ -19,7 +19,7 @@ import Animated, {
 
 import { Radius, type BrandColors } from '@/constants/brand';
 import { Elevation, type ControlMetrics } from '@/constants/theme';
-import { useBrand } from '@/lib/brand-theme';
+import { useBrand, useBrandColorScheme } from '@/lib/brand-theme';
 import { useWideLayout } from '@/lib/use-wide-layout';
 
 type Variant = 'orange' | 'blue' | 'outline';
@@ -73,7 +73,9 @@ export function BrandButton({
   const styles = useMemo(() => makeStyles(brand, control), [brand, control]);
   const isOutline = variant === 'outline';
   const bg = variant === 'orange' ? brand.orange : variant === 'blue' ? brand.blue : brand.surface;
-  const textColor = isOutline ? brand.blue : brand.onPrimary;
+  const scheme = useBrandColorScheme();
+  /** Secundário: fundo claro, borda fina neutra e texto marinho (no escuro, texto claro). */
+  const textColor = isOutline ? (scheme === 'light' ? brand.navy : brand.textDark) : brand.onPrimary;
 
   const [running, setRunning] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -186,8 +188,8 @@ function makeStyles(brand: BrandColors, control: ControlMetrics) {
       ...Elevation.floating(brand),
     },
     outline: {
-      borderWidth: 1.5,
-      borderColor: brand.blue,
+      borderWidth: 1,
+      borderColor: brand.fieldBorder,
     },
     outlineHover: {
       backgroundColor: brand.fieldBackground,

@@ -75,6 +75,7 @@ src/
     nexora-signature.tsx       # assinatura "Um produto da Nexora Prism" (abertura, menu, Sobre, Configurações)
     emergency-sheet.tsx        # folha "Pedir ajuda": 190/180/100/192/193 + comunicar desaparecimento / avistamento
     settings-list.tsx          # SettingsGroup / SettingsRow / SettingsSegmented / SettingsChoiceList (configurações, perfil, sobre)
+    brand-mark.tsx             # logo (pino): em fundo claro usa encontrame-mark-light.png (contorno e centro marinho); no escuro, o original
     document-title.tsx         # título da aba no web ("<página> — Encontra-me"), renderizado no _layout
   constants/
     brand.ts                   # Paletas light/dark + Radius — hex só aqui; UI usa useBrand()
@@ -136,6 +137,9 @@ Fluxo: **section → controller → service (React Query) → repository (mock |
     ficam dentro de `SofiaThemeScope` (`lib/brand-theme.tsx`). Fora delas, `useBrand()` devolve só a paleta da marca.
     Nunca aplique a paleta da Sofia no `BrandThemeProvider` global.
   - `brand.orange`, `brand.cream`, `brand.blue` = destaques/CTA; `brand.onPrimary` = texto/ícone sobre azul/laranja
+- **Logo em fundo claro**: use `BrandMark` (`@/components/brand-mark`). No fundo claro ele mostra
+  `encontrame-mark-light.png` (contorno e centro azul-marinho, gerada do original, sem redesenho); no escuro, o
+  original. Os arquivos originais da logo (`encontrame-mark.png`, `logo.png`, ícones) não são editados.
 - **Imports**: use o alias `@/` (mapeado para `src/`) e `@/assets/` para assets.
 - **Nomes de arquivo**: `kebab-case` para componentes e sections (`brand-button.tsx`, `login-form-section.tsx`); cada pasta em `src/pages/<pagina>/index.tsx` define a URL.
 - **Idioma da UI**: o texto-fonte é **português (pt-BR)**; o app também sai em **inglês e espanhol**
@@ -162,9 +166,8 @@ Fluxo: **section → controller → service (React Query) → repository (mock |
   de a API devolver esse dado.
 - Passo a passo: conteúdo em `features/inicio/tutorial-steps.ts`, desenhos em `sections/tutorial-art.tsx`. "Pular"
   sempre visível, texto grande, um assunto por passo. Mudou um botão citado lá? Atualize o passo e o desenho.
-- Cores das faixas de idade: tokens `category*` em `constants/brand.ts` (nunca vermelho). Os filtros do mapa
-  usam a cor primária (`brand.orange`, institucional): borda nessa cor e fundo neutro;
-  o selecionado preenche o botão.
+- Cores das faixas de idade: tokens `category*` em `constants/brand.ts` (nunca vermelho). Nos filtros do mapa, o
+  selecionado fica laranja cheio (`brand.orange`, institucional); os outros ficam neutros (fundo claro e borda fina).
 - **Web em tela larga**: o header (marca, que volta ao Início, e busca à esquerda; filtros e "Pedir ajuda" à direita) e a lista "Pessoas próximas" ficam
  fixos em todas as páginas (`features/web-shell/web-shell-frame.tsx`, no `_layout`). Busca, filtro, menu e passo a
  passo ficam em `features/inicio/home-shared-state.ts`, para o quadro e o mapa enxergarem o mesmo estado. Não

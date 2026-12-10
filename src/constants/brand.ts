@@ -20,22 +20,22 @@ const BrandLight = {
   blue: '#1B4DB8',
   blueDark: '#163F97',
   /** Fundo de tela (canvas) */
-  white: '#EEF1F5',
+  white: '#F6F7F9',
   /** Superfície elevada (menus, cards, outline) */
   surface: '#FFFFFF',
   fieldBackground: '#FFFFFF',
-  fieldBorder: '#C5CBD4',
+  fieldBorder: '#D3D9E1',
   label: '#8A8A92',
   placeholder: '#B4B4BC',
   textDark: '#1F2430',
   textMuted: '#60646C',
-  divider: '#DDE2E8',
+  divider: '#E3E7EC',
   /** Papel do mapa no claro: um cinza claro, para a lista branca se separar. */
-  mapBackground: '#E4E9EF',
+  mapBackground: '#E9EDF2',
   mapStroke: '#B4BDC8',
   /** Água e parque do mapa claro. O escuro continua calculado em `map-style`. */
-  mapWater: '#D5E6F2',
-  mapPark: '#E5F0E4',
+  mapWater: '#D3E3EE',
+  mapPark: '#E1ECDF',
   pin: '#E23B3B',
   /** Campo inválido: borda e mensagem de erro */
   error: '#D93025',
@@ -71,7 +71,7 @@ const BrandLight = {
   /** Véu sobre o mapa (preto neutro, igual nos dois esquemas) */
   scrim: '#000000',
   /** Borda clara do header no desktop (busca e filtros sobre a faixa). */
-  softBorder: '#DEDEDE',
+  softBorder: '#E3E7EC',
   /** Faixas de idade (filtros do mapa, cartões e anel do pin). Nunca vermelho. */
   categoryAll: '#C2560F',
   categoryChild: '#1B4DB8',
@@ -102,27 +102,27 @@ const BrandDark = {
   photoScrimClear: 'rgba(0, 0, 0, 0)',
   blue: '#3264D1',
   blueDark: '#4073E2',
-  /** Canvas escuro com um toque do marinho da marca (menos "preto chapado"). */
-  white: '#090C11',
-  surface: '#141A21',
-  fieldBackground: '#1A2129',
-  fieldBorder: '#3E4752',
+  /** Canvas escuro puxado para o marinho da marca (nunca preto chapado). */
+  white: '#0A1220',
+  surface: '#131B27',
+  fieldBackground: '#182231',
+  fieldBorder: '#34415A',
   label: '#A8AFB8',
   placeholder: '#6F7680',
   textDark: '#E8EAED',
   textMuted: '#A8AFB8',
   /** Linha entre itens: mais discreta que a borda dos campos. */
-  divider: '#2A323C',
+  divider: '#243042',
   /** Papel do mapa no escuro: acima do canvas, para a lista ficar mais escura. */
-  mapBackground: '#1A2129',
-  mapStroke: '#3E4752',
-  mapWater: '#163044',
+  mapBackground: '#101826',
+  mapStroke: '#2A3648',
+  mapWater: '#13293D',
   mapPark: '#122018',
   pin: '#E23B3B',
   error: '#F2645A',
-  avatarBackground: '#252B33',
+  avatarBackground: '#1C2636',
   avatarIcon: '#6F7680',
-  cardInfo: '#141A21',
+  cardInfo: '#131B27',
   statusCadastroPendente: '#F0C14D',
   statusPendente: '#D0D4DC',
   statusProcurando: '#6B9AFF',
@@ -130,7 +130,7 @@ const BrandDark = {
   statusEncontrado: '#7ED9A5',
   statusCancelado: '#D0D4DC',
   onStatusBadge: '#0B2442',
-  chatBubbleAI: '#1A2129',
+  chatBubbleAI: '#182231',
   chatBubbleUser: '#3264D1',
   onChatBubbleUser: '#FFFFFF',
   blueClear: 'rgba(50, 100, 209, 0)',
@@ -167,9 +167,9 @@ export const Brand: BrandColors = BrandLight;
 
 export const Radius = {
   xs: 3,
-  sm: 8,
-  md: 12,
-  lg: 16,
+  sm: 10,
+  md: 14,
+  lg: 18,
   xl: 24,
   pill: 999,
 } as const;

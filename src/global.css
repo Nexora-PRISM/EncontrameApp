@@ -8,10 +8,10 @@
   --font-serif: Georgia, "Times New Roman", serif;
 
   /* Espelho de BrandPalettes.light — chrome do documento no web */
-  --background: #eef1f5;
+  --background: #f6f7f9;
   --surface: #ffffff;
   --input: #ffffff;
-  --border: #c5cbd4;
+  --border: #d3d9e1;
   --text-primary: #1f2430;
   --text-secondary: #60646c;
   --text-placeholder: #b4b4bc;
@@ -21,8 +21,8 @@
   --navy: #0b2442;
   --orange: #f5822e;
   --cream: #f4e4c1;
-  --divider: #dde2e8;
-  --map-background: #e4e9ef;
+  --divider: #e3e7ec;
+  --map-background: #e9edf2;
   --map-stroke: #b4bdc8;
   --pin: #e23b3b;
   --error: #d93025;
@@ -54,10 +54,10 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #090c11;
-    --surface: #141a21;
-    --input: #1a2129;
-    --border: #3e4752;
+    --background: #0a1220;
+    --surface: #131b27;
+    --input: #182231;
+    --border: #34415a;
     --text-primary: #e8eaed;
     --text-secondary: #a8afb8;
     --text-placeholder: #6f7680;
@@ -67,14 +67,14 @@
     --navy: #0b2442;
     --orange: #f5822e;
     --cream: #f4e4c1;
-    --divider: #2a323c;
-    --map-background: #1a2129;
-    --map-stroke: #3e4752;
+    --divider: #243042;
+    --map-background: #101826;
+    --map-stroke: #2a3648;
     --pin: #e23b3b;
     --error: #f2645a;
-    --avatar-background: #252b33;
+    --avatar-background: #1c2636;
     --avatar-icon: #6f7680;
-    --card-info: #141a21;
+    --card-info: #131b27;
     --status-cadastro-pendente: #f0c14d;
     --status-pendente: #d0d4dc;
     --status-procurando: #6b9aff;
@@ -82,7 +82,7 @@
     --status-encontrado: #7ed9a5;
     --status-cancelado: #d0d4dc;
     --on-status-badge: #0b2442;
-    --chat-bubble-ai: #1a2129;
+    --chat-bubble-ai: #182231;
     --chat-bubble-user: #3264d1;
     --on-chat-bubble-user: #ffffff;
     --on-primary: #ffffff;
