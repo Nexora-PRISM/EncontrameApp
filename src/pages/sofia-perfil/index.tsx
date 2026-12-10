@@ -8,10 +8,19 @@ import { type BrandColors } from '@/constants/brand';
 import { PageGutter } from '@/constants/theme';
 import { SofiaPerfilHeroSection } from '@/features/sofia-perfil/sections/sofia-perfil-hero-section';
 import { useSofiaPerfilController } from '@/features/sofia-perfil/sofia-perfil.controller';
-import { useBrand } from '@/lib/brand-theme';
+import { SofiaThemeScope, useBrand } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
 
+/** Tela da Sofia: as cores e o claro/escuro escolhidos para ela valem só aqui dentro. */
 export default function SofiaPerfilPage() {
+  return (
+    <SofiaThemeScope>
+      <SofiaPerfilPageContent />
+    </SofiaThemeScope>
+  );
+}
+
+function SofiaPerfilPageContent() {
   const t = useT();
   const brand = useBrand();
   const styles = useMemo(() => makeStyles(brand), [brand]);

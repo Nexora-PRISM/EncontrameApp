@@ -1,8 +1,7 @@
 import { useMemo } from 'react';
 
 import type { BrandColors, ColorSchemeName } from '@/constants/brand';
-import type { SofiaPaletteId } from '@/constants/sofia-palettes';
-import { useBrand, useBrandColorScheme, useBrandTheme } from '@/lib/brand-theme';
+import { useBrand, useBrandColorScheme } from '@/lib/brand-theme';
 import { hexToRgba } from '@/lib/map-style';
 
 export type HomeChrome = {
@@ -17,24 +16,10 @@ export type HomeChrome = {
 };
 
 /**
- * Com uma cor da Sofia escolhida, a faixa usa o tom mais fechado dessa cor (`orangeDark`),
- * para o título continuar legível. Sem paleta, claro fica no canvas e escuro no marinho.
+ * Faixa acima do mapa sempre nas cores institucionais: claro no canvas, escuro no marinho.
+ * A cor escolhida para a Sofia vale só dentro da área da Sofia.
  */
-export function homeChrome(
-  brand: BrandColors,
-  scheme: ColorSchemeName,
-  paletteId: SofiaPaletteId | null,
-): HomeChrome {
-  if (paletteId) {
-    return {
-      background: brand.orangeDark,
-      ink: brand.onPrimary,
-      muted: hexToRgba(brand.onPrimary, 0.78),
-      glass: hexToRgba(brand.onPrimary, 0.16),
-      status: 'light',
-    };
-  }
-
+export function homeChrome(brand: BrandColors, scheme: ColorSchemeName): HomeChrome {
   const dark = scheme === 'dark';
   return {
     background: dark ? brand.navy : brand.white,
@@ -48,6 +33,5 @@ export function homeChrome(
 export function useHomeChrome(): HomeChrome {
   const brand = useBrand();
   const scheme = useBrandColorScheme();
-  const { paletteId } = useBrandTheme();
-  return useMemo(() => homeChrome(brand, scheme, paletteId), [brand, paletteId, scheme]);
+  return useMemo(() => homeChrome(brand, scheme), [brand, scheme]);
 }

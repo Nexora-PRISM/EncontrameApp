@@ -20,11 +20,20 @@ import { ChatDisclaimerSection } from '@/features/chat/sections/chat-disclaimer-
 import { ChatHeaderSection } from '@/features/chat/sections/chat-header-section';
 import { ChatInputSection } from '@/features/chat/sections/chat-input-section';
 import { ChatMessagesSection } from '@/features/chat/sections/chat-messages-section';
-import { useBrand } from '@/lib/brand-theme';
+import { SofiaThemeScope, useBrand } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
 import { useComposerKeyboardPadding } from '@/lib/use-composer-keyboard-padding';
 
+/** Tela da Sofia: as cores e o claro/escuro escolhidos para ela valem só aqui dentro. */
 export default function ChatPage() {
+  return (
+    <SofiaThemeScope>
+      <ChatPageContent />
+    </SofiaThemeScope>
+  );
+}
+
+function ChatPageContent() {
   const t = useT();
   const brand = useBrand();
   const styles = useMemo(() => makeStyles(brand), [brand]);

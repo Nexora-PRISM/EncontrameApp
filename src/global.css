@@ -54,9 +54,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #07090b;
-    --surface: #13171b;
-    --input: #1b2026;
+    --background: #090c11;
+    --surface: #141a21;
+    --input: #1a2129;
     --border: #3e4752;
     --text-primary: #e8eaed;
     --text-secondary: #a8afb8;
@@ -67,14 +67,14 @@
     --navy: #0b2442;
     --orange: #f5822e;
     --cream: #f4e4c1;
-    --divider: #3e4752;
+    --divider: #2a323c;
     --map-background: #1a2129;
     --map-stroke: #3e4752;
     --pin: #e23b3b;
     --error: #f2645a;
     --avatar-background: #252b33;
     --avatar-icon: #6f7680;
-    --card-info: #13171b;
+    --card-info: #141a21;
     --status-cadastro-pendente: #f0c14d;
     --status-pendente: #d0d4dc;
     --status-procurando: #6b9aff;
@@ -82,7 +82,7 @@
     --status-encontrado: #7ed9a5;
     --status-cancelado: #d0d4dc;
     --on-status-badge: #0b2442;
-    --chat-bubble-ai: #13171b;
+    --chat-bubble-ai: #1a2129;
     --chat-bubble-user: #3264d1;
     --on-chat-bubble-user: #ffffff;
     --on-primary: #ffffff;
@@ -97,6 +97,14 @@
     --on-safety-note: #0b2442;
     --safety-note-text: #f5c542;
   }
+}
+
+/* Letras mais nítidas no navegador (sem mudar a fonte da marca). */
+html,
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 /* Preferência explícita (data-theme) prevalece sobre o sistema quando o JS aplicar o tema. */

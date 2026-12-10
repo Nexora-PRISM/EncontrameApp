@@ -8,6 +8,8 @@ const DISCLAIMER_KEY = 'encontrame.sofia.disclaimerAccepted';
 const WELCOME_KEY = 'encontrame.sofia.welcomeComplete';
 const PALETTE_KEY = 'encontrame.theme.palette';
 const SCHEME_KEY = 'encontrame.theme.scheme';
+/** Claro/escuro só da Sofia: não muda a aparência do resto do app. */
+const SOFIA_SCHEME_KEY = 'encontrame.sofia.scheme';
 
 /** Se o usuário já aceitou o aviso legal da Sofia neste aparelho. */
 export async function isSofiaDisclaimerAccepted(): Promise<boolean> {
@@ -32,12 +34,26 @@ export async function completeSofiaWelcome(): Promise<void> {
 export async function loadThemePrefs(): Promise<{
   paletteId: SofiaPaletteId | null;
   scheme: ColorSchemeName | null;
+  sofiaScheme: ColorSchemeName | null;
 }> {
-  const [paletteRaw, schemeRaw] = await Promise.all([storageGet(PALETTE_KEY), storageGet(SCHEME_KEY)]);
+  const [paletteRaw, schemeRaw, sofiaSchemeRaw] = await Promise.all([
+    storageGet(PALETTE_KEY),
+    storageGet(SCHEME_KEY),
+    storageGet(SOFIA_SCHEME_KEY),
+  ]);
   return {
     paletteId: isSofiaPaletteId(paletteRaw) ? paletteRaw : null,
-    scheme: schemeRaw === 'light' || schemeRaw === 'dark' ? schemeRaw : null,
+    scheme: asScheme(schemeRaw),
+    sofiaScheme: asScheme(sofiaSchemeRaw),
   };
+}
+
+function asScheme(value: string | null): ColorSchemeName | null {
+  return value === 'light' || value === 'dark' ? value : null;
+}
+
+export async function saveSofiaScheme(scheme: ColorSchemeName): Promise<void> {
+  await storageSet(SOFIA_SCHEME_KEY, scheme);
 }
 
 export async function saveThemePalette(id: SofiaPaletteId): Promise<void> {

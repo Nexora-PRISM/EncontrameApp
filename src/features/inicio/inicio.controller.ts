@@ -12,6 +12,7 @@ import { showAlert } from '@/lib/dialog';
 import { useT } from '@/lib/i18n';
 import { categoryAgeRange, matchesCategory } from '@/lib/person-category';
 import { isPersonSearchingStatus, resolvePersonStatusColor } from '@/lib/person-status';
+import { sanitizeSafetyNotes, snapSearchCenter } from '@/lib/safety-note-rules';
 import { safetyNoteCategoryInfo } from '@/lib/safety-notes';
 import { useSplashDone } from '@/lib/splash-state';
 import { usePeopleSearchQuery, useRecentPeopleQuery } from '@/services/people/people.service';
@@ -22,6 +23,9 @@ import {
 } from '@/services/safety-notes/safety-notes.service';
 import type { SafetyNote, SafetyNoteVote } from '@/services/safety-notes/safety-notes.types';
 import { useReportContentMutation } from '@/services/moderation/moderation.service';
+
+/** Centro padrão do mapa (Belo Horizonte), usado para buscar avisos quando não há GPS. */
+const DEFAULT_SEARCH_CENTER = { latitude: -19.92, longitude: -43.93 };
 
 /** Item tocado no mapa: abre o cartão flutuante em vez de trocar de tela. */
 type MapSelection = { kind: 'person'; id: string } | { kind: 'note'; id: string } | null;
@@ -40,6 +44,8 @@ export function useInicioController() {
   /** Camada dos avisos de segurança no mapa (liga/desliga). */
   const [showSafetyNotes, setShowSafetyNotes] = useState(true);
   const [selection, setSelection] = useState<MapSelection>(null);
+  /** Centro da área vista no mapa: os avisos acompanham onde a pessoa está olhando. */
+  const [viewCenter, setViewCenter] = useState<{ latitude: number; longitude: number } | null>(null);
   const [selectionFilter, setSelectionFilter] = useState(categoryFilter);
   /** O passo a passo só aparece depois da abertura (senão o Modal cobriria a logo). */
   const splashDone = useSplashDone();
@@ -103,14 +109,25 @@ export function useInicioController() {
       void alertsPages.fetchNextPage();
     }
   };
-  const notesQuery = useNearbySafetyNotesQuery(
-    userLocation ? { latitude: userLocation.latitude, longitude: userLocation.longitude } : null,
-    showSafetyNotes,
-  );
+  const notesCenter =
+    viewCenter ??
+    (userLocation
+      ? snapSearchCenter({ latitude: userLocation.latitude, longitude: userLocation.longitude })
+      : DEFAULT_SEARCH_CENTER);
+  const notesQuery = useNearbySafetyNotesQuery(notesCenter, showSafetyNotes);
+  // Só aviso com coordenada válida, no prazo, não derrubado e sem repetição vai para o mapa.
   const safetyNotes = useMemo<SafetyNote[]>(
-    () => (showSafetyNotes ? (notesQuery.data ?? []) : []),
+    () => (showSafetyNotes ? sanitizeSafetyNotes(notesQuery.data ?? []) : []),
     [notesQuery.data, showSafetyNotes],
   );
+  const onMapRegionChange = useCallback((center: { latitude: number; longitude: number }) => {
+    const next = snapSearchCenter(center);
+    setViewCenter((current) =>
+      current && current.latitude === next.latitude && current.longitude === next.longitude
+        ? current
+        : next,
+    );
+  }, []);
   const voteMutation = useVoteSafetyNoteMutation();
   const reportMutation = useReportContentMutation();
 
@@ -272,6 +289,9 @@ export function useInicioController() {
       setSelection(null);
     },
     safetyNotesCount: safetyNotes.length,
+    /** A busca de avisos falhou: a tela não deve dizer "nenhum aviso". */
+    safetyNotesFailed: notesQuery.isError,
+    onMapRegionChange,
     /** Cartão flutuante do item tocado no mapa. */
     selectedPerson,
     selectedNote,

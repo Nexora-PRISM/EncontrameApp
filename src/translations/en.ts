@@ -1056,7 +1056,6 @@ export const en: Readonly<Record<string, string>> = {
     'Sofia is an artificial intelligence created to talk and offer support. She is not a psychologist, therapist or doctor and does not replace professional human care. She does not provide diagnoses, treatment or emergency care.',
   'Em emergência no Brasil': 'In an emergency in Brazil',
   // features/sofia-theme/sections/sofia-theme-picker-section.tsx
-  'Aparência': 'Appearance',
   'Tema claro': 'Light theme',
   'Claro': 'Light',
   'Tema escuro': 'Dark theme',
@@ -1385,4 +1384,65 @@ export const en: Readonly<Record<string, string>> = {
   'Contato de segurança infantil': 'Child safety contact',
   'O ponto de contato de segurança infantil da Nexora Prism é {name}. Para questões sobre prevenção de CSAM e conformidade com os padrões de segurança infantil do Google Play, contate {email}.':
     'Nexora Prism’s child safety point of contact is {name}. For questions about CSAM prevention and compliance with Google Play’s child safety standards, contact {email}.',
+  // refino premium (12/2026)
+  'Você já avisou sobre este lugar':
+    'You already reported this place',
+  'Já existe um aviso seu igual aqui perto. Ele continua no mapa enquanto for confirmado.':
+    'You already have the same notice nearby. It stays on the map while people confirm it.',
+  'Já existe um aviso igual aqui perto':
+    'There is already the same notice nearby',
+  'Em vez de publicar outro, confirme o aviso que já existe. Assim o mapa não repete o mesmo relato.':
+    'Instead of posting another one, confirm the existing notice. This way the map does not repeat the same report.',
+  'Confirmar o aviso existente':
+    'Confirm the existing notice',
+  'Aviso confirmado':
+    'Notice confirmed',
+  'Obrigado. A confirmação mantém o aviso no mapa por mais tempo.':
+    'Thank you. Your confirmation keeps the notice on the map longer.',
+  'Não foi possível confirmar':
+    'Could not confirm',
+  'Confirmado por {count} pessoas':
+    'Confirmed by {count} people',
+  'Informações divergentes':
+    'Conflicting reports',
+  'Ainda não confirmado':
+    'Not confirmed yet',
+  'Você publicou este aviso. Quem passar pelo lugar pode confirmar ou atualizar.':
+    'You posted this notice. People who pass by can confirm or update it.',
+  'Relato da comunidade confirmado por outras pessoas, não é ocorrência oficial. Em perigo, use "Pedir ajuda".':
+    'Community report confirmed by other people, not an official record. In danger, use "Get help".',
+  'Há pessoas dizendo que não está mais assim. Confira antes de evitar o lugar.':
+    'Some people say it is no longer like this. Check before avoiding the place.',
+  'Aparência da Sofia':
+    'Sofia\'s appearance',
+  'Vale só para a conversa com a Sofia. O resto do app segue Configurações › Aparência.':
+    'Applies only to the conversation with Sofia. The rest of the app follows Settings › Appearance.',
+  'Conteúdo sexual não é permitido no Encontra-me.':
+    'Sexual content is not allowed on Encontra-me.',
+  'Conteúdo sexual envolvendo crianças ou adolescentes é crime. Se você tem informação sobre exploração, denuncie no Disque 100.':
+    'Sexual content involving children or teenagers is a crime. If you have information about exploitation, report it to Disque 100.',
+  'Ameaças não são permitidas. Se alguém ameaçou você, ligue 190.':
+    'Threats are not allowed. If someone threatened you, call 190.',
+  'Não incentive violência nem "justiça com as próprias mãos". Leve a informação à polícia.':
+    'Do not encourage violence or vigilante justice. Take the information to the police.',
+  'Incentivar alguém a se machucar não é permitido.':
+    'Encouraging someone to hurt themselves is not allowed.',
+  'Ofensas e discriminação não são permitidas.':
+    'Insults and discrimination are not allowed.',
+  'Revise o texto: palavrões e ofensas não são permitidos aqui.':
+    'Please review the text: swearing and insults are not allowed here.',
+  'O texto parece ter telefone, e-mail, perfil ou endereço. Divulgar esses dados pode expor você e outras pessoas.':
+    'The text seems to include a phone number, email, profile or address. Sharing this can expose you and other people.',
+  'Parece que você está passando por um momento muito difícil. Você não precisa enfrentar isso sozinho(a): o CVV atende 24 horas pelo 188 (ligação gratuita).':
+    'It seems you are going through a very hard time. You don\'t have to face it alone: CVV answers 24 hours a day at 188 (free call).',
+  'Estamos com você':
+    'We are with you',
+  'Enviar mensagem':
+    'Send message',
+  'Revise antes de publicar':
+    'Review before posting',
+  'Publicar assim mesmo':
+    'Post anyway',
+  'Revisar':
+    'Review',
 };

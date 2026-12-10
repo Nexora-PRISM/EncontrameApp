@@ -9,10 +9,19 @@ import { type BrandColors } from '@/constants/brand';
 import { PageGutter } from '@/constants/theme';
 import { SofiaThemePickerSection } from '@/features/sofia-theme/sections/sofia-theme-picker-section';
 import { useSofiaThemeController } from '@/features/sofia-theme/sofia-theme.controller';
-import { useBrand } from '@/lib/brand-theme';
+import { SofiaThemeScope, useBrand } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
 
+/** Tela da Sofia: as cores e o claro/escuro escolhidos para ela valem só aqui dentro. */
 export default function SofiaThemePage() {
+  return (
+    <SofiaThemeScope>
+      <SofiaThemePageContent />
+    </SofiaThemeScope>
+  );
+}
+
+function SofiaThemePageContent() {
   const t = useT();
   const brand = useBrand();
   const styles = useMemo(() => makeStyles(brand), [brand]);

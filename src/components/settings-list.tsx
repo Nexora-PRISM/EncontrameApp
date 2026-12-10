@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { Radius, type BrandColors } from '@/constants/brand';
+import { Elevation } from '@/constants/theme';
 import { useBrand } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
 import { useTimedColor } from '@/lib/use-brand-transition';
@@ -266,6 +267,7 @@ function makeStyles(brand: BrandColors) {
       borderWidth: 1,
       borderColor: brand.divider,
       overflow: 'hidden',
+      ...Elevation.card(brand),
     },
     row: {
       flexDirection: 'row',

@@ -1,3 +1,4 @@
+import { StatusBar } from 'expo-status-bar';
 import {
   createContext,
   useCallback,
@@ -24,16 +25,23 @@ import { msg } from '@/lib/i18n-msg';
 import {
   clearThemeScheme,
   loadThemePrefs,
+  saveSofiaScheme,
   saveThemePalette,
   saveThemeScheme,
 } from '@/lib/sofia-prefs';
 
 type BrandThemeValue = {
+  /** Cores do lugar onde o componente está: institucionais fora da Sofia, da Sofia dentro dela. */
   brand: BrandColors;
   colorScheme: ColorSchemeName;
+  /** Cor escolhida para a Sofia. Só vale dentro da área da Sofia (`SofiaThemeScope`). */
   paletteId: SofiaPaletteId | null;
   setPalette: (id: SofiaPaletteId) => void;
+  /** Claro/escuro do lugar atual: no app, a aparência global; na Sofia, só a da Sofia. */
   setScheme: (scheme: ColorSchemeName) => void;
+  /** Claro/escuro escolhido só para a Sofia (`null` = segue o app). */
+  sofiaScheme: ColorSchemeName | null;
+  setSofiaScheme: (scheme: ColorSchemeName) => void;
   /** Preferência de aparência das Configurações: não altera a paleta da Sofia. */
   appearance: AppearancePreference;
   setAppearance: (value: AppearancePreference) => void;
@@ -55,6 +63,8 @@ const BrandThemeContext = createContext<BrandThemeValue>({
   paletteId: null,
   setPalette: () => {},
   setScheme: () => {},
+  sofiaScheme: null,
+  setSofiaScheme: () => {},
   appearance: 'system',
   setAppearance: () => {},
   hydrated: false,
@@ -106,6 +116,7 @@ export function BrandThemeProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [paletteId, setPaletteId] = useState<SofiaPaletteId | null>(null);
   const [schemePreference, setSchemePreference] = useState<ColorSchemeName | null>(null);
+  const [sofiaScheme, setSofiaSchemeState] = useState<ColorSchemeName | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -114,6 +125,7 @@ export function BrandThemeProvider({ children }: { children: ReactNode }) {
       if (cancelled) return;
       setPaletteId(prefs.paletteId);
       setSchemePreference(prefs.scheme);
+      setSofiaSchemeState(prefs.sofiaScheme);
       setHydrated(true);
     })();
     return () => {
@@ -123,39 +135,27 @@ export function BrandThemeProvider({ children }: { children: ReactNode }) {
 
   const colorScheme: ColorSchemeName = schemePreference ?? systemColorScheme;
 
-  const brand = useMemo(() => {
-    const base = BrandPalettes[colorScheme];
-    if (!paletteId) return base;
-    return applySofiaPaletteToBrand(base, getSofiaPalette(paletteId, colorScheme));
-  }, [colorScheme, paletteId]);
+  // As cores institucionais nunca recebem a cor da Sofia: ela só vale dentro de `SofiaThemeScope`.
+  const brand = BrandPalettes[colorScheme];
 
   useEffect(() => {
     applyWebCssVars(brand, colorScheme, paletteId);
   }, [brand, colorScheme, paletteId]);
 
-  const setPalette = useCallback(
-    (id: SofiaPaletteId) => {
-      setPaletteId(id);
-      void saveThemePalette(id);
-      if (schemePreference == null) {
-        setSchemePreference(systemColorScheme);
-        void saveThemeScheme(systemColorScheme);
-      }
-    },
-    [schemePreference, systemColorScheme],
-  );
+  const setPalette = useCallback((id: SofiaPaletteId) => {
+    setPaletteId(id);
+    void saveThemePalette(id);
+  }, []);
 
-  const setScheme = useCallback(
-    (scheme: ColorSchemeName) => {
-      setSchemePreference(scheme);
-      void saveThemeScheme(scheme);
-      if (paletteId == null) {
-        setPaletteId('green');
-        void saveThemePalette('green');
-      }
-    },
-    [paletteId],
-  );
+  const setScheme = useCallback((scheme: ColorSchemeName) => {
+    setSchemePreference(scheme);
+    void saveThemeScheme(scheme);
+  }, []);
+
+  const setSofiaScheme = useCallback((scheme: ColorSchemeName) => {
+    setSofiaSchemeState(scheme);
+    void saveSofiaScheme(scheme);
+  }, []);
 
   const setAppearance = useCallback((next: AppearancePreference) => {
     if (next === 'system') {
@@ -176,17 +176,63 @@ export function BrandThemeProvider({ children }: { children: ReactNode }) {
       paletteId,
       setPalette,
       setScheme,
+      sofiaScheme,
+      setSofiaScheme,
       appearance,
       setAppearance,
       hydrated,
     }),
-    [brand, colorScheme, paletteId, setPalette, setScheme, appearance, setAppearance, hydrated],
+    [
+      brand,
+      colorScheme,
+      paletteId,
+      setPalette,
+      setScheme,
+      sofiaScheme,
+      setSofiaScheme,
+      appearance,
+      setAppearance,
+      hydrated,
+    ],
   );
 
   return <BrandThemeContext.Provider value={value}>{children}</BrandThemeContext.Provider>;
 }
 
-/** Paleta ativa (identidade Encontra-me ou overlay Sofia). */
+/**
+ * Área da Sofia (conversa, apresentação, perfil e personalização). Aqui dentro `useBrand()` devolve
+ * as cores escolhidas para a Sofia e o claro/escuro dela; fora, tudo continua institucional.
+ */
+export function SofiaThemeScope({ children }: { children: ReactNode }) {
+  const parent = useContext(BrandThemeContext);
+  const scheme: ColorSchemeName = parent.sofiaScheme ?? parent.colorScheme;
+  const paletteId: SofiaPaletteId = parent.paletteId ?? 'green';
+
+  const brand = useMemo(
+    () => applySofiaPaletteToBrand(BrandPalettes[scheme], getSofiaPalette(paletteId, scheme)),
+    [paletteId, scheme],
+  );
+
+  const value = useMemo(
+    () => ({
+      ...parent,
+      brand,
+      colorScheme: scheme,
+      paletteId,
+      setScheme: parent.setSofiaScheme,
+    }),
+    [brand, paletteId, parent, scheme],
+  );
+
+  return (
+    <BrandThemeContext.Provider value={value}>
+      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      {children}
+    </BrandThemeContext.Provider>
+  );
+}
+
+/** Paleta do lugar atual: institucional no app, a da Sofia dentro de `SofiaThemeScope`. */
 export function useBrand(): BrandColors {
   return useContext(BrandThemeContext).brand;
 }

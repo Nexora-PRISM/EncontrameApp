@@ -1,6 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
-import { Animated, Image, Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Image, Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import MapView, { Callout, Circle, Marker, Polyline, type Region } from 'react-native-maps';
 
 import { MapMyLocationFab } from '@/components/map-my-location-fab';
@@ -62,6 +62,8 @@ type Props = {
   onPress?: () => void;
   onMapPress?: (latitude: number, longitude: number) => void;
   onPinDragEnd?: (id: string, latitude: number, longitude: number) => void;
+  /** Centro da área vista, depois que a pessoa termina de mover o mapa. */
+  onRegionChange?: (center: { latitude: number; longitude: number }) => void;
   rounded?: boolean;
   mapPadding?: MapPadding;
   showLocationFab?: boolean;
@@ -122,6 +124,7 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
     onPress,
     onMapPress,
     onPinDragEnd,
+    onRegionChange,
     rounded = false,
     mapPadding,
     showLocationFab = true,
@@ -185,6 +188,9 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
           if (coordinate) {
             onMapPress?.(coordinate.latitude, coordinate.longitude);
           }
+        }}
+        onRegionChangeComplete={(next) => {
+          onRegionChange?.({ latitude: next.latitude, longitude: next.longitude });
         }}
         scrollEnabled={!isPreview}
         zoomEnabled={!isPreview}
@@ -261,39 +267,24 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
   );
 });
 
-function PinRipple({ color, size, delay }: { color: string; size: number; delay: number }) {
-  const progress = useMemo(() => new Animated.Value(0), []);
-
-  useEffect(() => {
-    const loop = Animated.loop(
-      Animated.timing(progress, {
-        toValue: 1,
-        duration: 2200,
-        useNativeDriver: true,
-      }),
-    );
-    const start = setTimeout(() => loop.start(), delay);
-    return () => {
-      clearTimeout(start);
-      loop.stop();
-    };
-  }, [delay, progress]);
-
-  const scale = progress.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1.85] });
-  const opacity = progress.interpolate({ inputRange: [0, 0.15, 1], outputRange: [0, 0.45, 0] });
-
+/**
+ * Halo fixo em volta da foto de quem está sendo procurado. No mapa nativo o marcador é uma imagem
+ * "fotografada" pelo Android/iOS: uma onda animada obrigaria a refazer essa foto a cada quadro
+ * (`tracksViewChanges` sempre ligado), e é isso que fazia os pins e as fotos piscarem.
+ */
+function PinHalo({ color, size }: { color: string; size: number }) {
+  const halo = Math.round(size * 1.38);
   return (
-    <Animated.View
+    <View
       pointerEvents="none"
       style={{
         position: 'absolute',
-        width: size,
-        height: size,
-        borderRadius: size / 2,
+        width: halo,
+        height: halo,
+        borderRadius: halo / 2,
         borderWidth: 2,
-        borderColor: color,
-        opacity,
-        transform: [{ scale }],
+        borderColor: hexToRgba(color, 0.55),
+        backgroundColor: hexToRgba(color, 0.14),
       }}
     />
   );
@@ -318,13 +309,29 @@ function PersonPinMarker({
   onPinDragEnd?: (id: string, latitude: number, longitude: number) => void;
   onSelect: () => void;
 }) {
-  const [photoReady, setPhotoReady] = useState(!pin.photoUri);
+  // O marcador nativo só é redesenhado enquanto algo muda (foto carregando, pin destacado ou trocado).
+  // Depois disso `tracksViewChanges` desliga: com ele sempre ligado, o Android pisca a foto do pin.
+  const trackKey = `${emphasized ? 1 : 0}|${pin.photoUri ?? ''}|${pin.accentColor ?? ''}|${pin.label ?? ''}`;
+  const [settledKey, setSettledKey] = useState<string | null>(null);
+  const tracking = settledKey !== trackKey;
+
+  useEffect(() => {
+    const timer = setTimeout(() => setSettledKey(trackKey), pin.photoUri ? 2500 : 500);
+    return () => clearTimeout(timer);
+  }, [pin.photoUri, trackKey]);
+
+  const onPhotoLoad = () => {
+    // Um respiro para a foto já carregada entrar no desenho do marcador antes de congelar.
+    setTimeout(() => setSettledKey(trackKey), 250);
+  };
   const statusRing =
     pin.variant !== 'note' && pin.accentColor
       ? { borderColor: pin.accentColor, borderWidth: emphasized ? 4 : 3 }
       : null;
   const faceSize = emphasized ? 48 : 36;
   const showRipple = Boolean(pin.pulse) && pin.variant !== 'note' && pin.accentColor;
+  // O halo precisa caber no marcador: no Android o que passa da borda é cortado.
+  const slotSize = showRipple ? Math.round(faceSize * 1.38) : faceSize;
 
   return (
     <Marker
@@ -332,7 +339,7 @@ function PersonPinMarker({
       title={pin.tooltip ? undefined : pin.label}
       opacity={pin.opacity ?? 1}
       zIndex={pin.zIndex ?? 1}
-      tracksViewChanges={!photoReady || emphasized || Boolean(showRipple)}
+      tracksViewChanges={tracking}
       draggable={!isPreview && Boolean(pin.draggable)}
       onDragEnd={(event) => {
         const coordinate = event.nativeEvent.coordinate;
@@ -365,18 +372,14 @@ function PersonPinMarker({
             </View>
           </View>
         ) : (
-          <View style={[styles.faceSlot, { width: faceSize, height: faceSize }]}>
-            {showRipple ? (
-              <>
-                <PinRipple color={pin.accentColor!} size={faceSize} delay={0} />
-                <PinRipple color={pin.accentColor!} size={faceSize} delay={1100} />
-              </>
-            ) : null}
+          <View style={[styles.faceSlot, { width: slotSize, height: slotSize }]}>
+            {showRipple && pin.accentColor ? <PinHalo color={pin.accentColor} size={faceSize} /> : null}
             {pin.photoUri ? (
               <Image
                 source={{ uri: pin.photoUri }}
                 style={[emphasized ? styles.pinPhotoLg : styles.pinPhoto, statusRing]}
-                onLoad={() => setPhotoReady(true)}
+                onLoad={onPhotoLoad}
+                fadeDuration={0}
               />
             ) : (
               <View style={[emphasized ? styles.pinBadgeLg : styles.pinBadge, statusRing]}>

@@ -9,6 +9,7 @@ export type GoogleMap = {
   setCenter: (latLng: LatLngLiteral) => void;
   setZoom: (zoom: number) => void;
   setOptions: (options: Record<string, unknown>) => void;
+  getCenter?: () => GoogleLatLng | null | undefined;
 };
 
 export type GoogleMarker = {

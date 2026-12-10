@@ -15,6 +15,7 @@ import { showAlert } from '@/lib/dialog';
 import { tr, useT } from '@/lib/i18n';
 import { msg } from '@/lib/i18n-msg';
 import { maskDate, maskDigits, maskPhone } from '@/lib/masks';
+import { reviewBeforePublishing } from '@/lib/moderation-messages';
 import { isLocalPersonId } from '@/lib/person-status';
 import { getSessionUser } from '@/lib/session';
 import { useFieldErrors } from '@/lib/use-field-errors';
@@ -412,6 +413,14 @@ export function useCadastrarPessoaController() {
           t('No fim do formulário, informe seu vínculo com a pessoa, o boletim de ocorrência (obrigatório para crianças e adolescentes) e confirme a declaração.'),
         );
       }
+      return;
+    }
+
+    // Cadastro é relato: palavras sensíveis passam; só conteúdo claramente proibido é barrado.
+    const freeText = [fullName, nickname, clothes, hair, tattoo, accessories, location, lastSeen]
+      .filter(Boolean)
+      .join('\n');
+    if (!(await reviewBeforePublishing(freeText, 'report'))) {
       return;
     }
 
