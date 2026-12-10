@@ -1,0 +1,62 @@
+# Grava as cenas do vídeo tutorial no build web de demonstração (dados fictícios) e guarda o resultado
+# nesta mesma branch, na pasta video-tutorial/. Não publica o app, não faz deploy e não usa dados reais.
+name: Capturas do vídeo tutorial
+
+on:
+  push:
+    branches: ['feature/video-tutorial']
+    paths:
+      - '.github/scripts/record-tutorial.js'
+      - '.github/workflows/video-tutorial.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-tutorial
+  cancel-in-progress: true
+
+jobs:
+  gravar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Build web de demonstração (dados fictícios)
+        run: npx expo export --platform web --output-dir dist-demo --clear
+        env:
+          EXPO_PUBLIC_USE_MOCKS: 'true'
+          EXPO_PUBLIC_ENABLE_SIGHTING_REPORTS: 'true'
+          EXPO_PUBLIC_ENABLE_CASE_TIMELINE: 'true'
+          EXPO_PUBLIC_ENABLE_SEARCH_NETWORK: 'true'
+          EXPO_PUBLIC_ENABLE_AI_ASSIST: 'true'
+          EXPO_PUBLIC_ENABLE_VOLUNTEERS: 'true'
+          EXPO_PUBLIC_ENABLE_SUPPORTERS: 'true'
+          EXPO_PUBLIC_ENABLE_TRIP_SHARING: 'true'
+
+      - name: Gravar as cenas
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.49.1 serve@14.2.4
+          npx playwright install --with-deps chromium
+          npx serve dist-demo -s -l 4173 > /tmp/serve.log 2>&1 &
+          sleep 3
+          rm -rf video-tutorial
+          node .github/scripts/record-tutorial.js http://localhost:4173 video-tutorial
+
+      - name: Guardar na branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add video-tutorial
+          git commit -m "chore(video): capturas do tutorial (dados fictícios) [skip ci]" || echo "nada novo"
+          git push
