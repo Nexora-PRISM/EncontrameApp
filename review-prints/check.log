@@ -1,0 +1,23 @@
+
+> encontrameapp@1.0.0 check
+> npm run typecheck && npm run lint && npm run i18n:check
+
+
+> encontrameapp@1.0.0 typecheck
+> tsc --noEmit
+
+
+> encontrameapp@1.0.0 lint
+> expo lint
+
+
+> encontrameapp@1.0.0 i18n:check
+> node scripts/check-i18n.js
+
+Textos no app: 1016
+
+[en] 1016 traduções · faltam 0 · sem uso 0 · erros 0
+
+[es] 1016 traduções · faltam 0 · sem uso 0 · erros 0
+
+OK.

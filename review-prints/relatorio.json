@@ -1,0 +1,20 @@
+[
+  {
+    "tag": "light-412",
+    "errors": [
+      "Client Id property `webClientId` must be defined to use Google auth on this platform."
+    ]
+  },
+  {
+    "tag": "dark-412",
+    "errors": [
+      "Client Id property `webClientId` must be defined to use Google auth on this platform."
+    ]
+  },
+  {
+    "tag": "light-1280",
+    "errors": [
+      "Client Id property `webClientId` must be defined to use Google auth on this platform."
+    ]
+  }
+]
