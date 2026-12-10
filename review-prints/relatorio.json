@@ -2,21 +2,18 @@
   {
     "tag": "light-412",
     "errors": [
-      "grupo novo: locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByPlaceholder('Escreva para o grupo')\n",
       "Client Id property `webClientId` must be defined to use Google auth on this platform."
     ]
   },
   {
     "tag": "dark-412",
     "errors": [
-      "grupo novo: locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByPlaceholder('Escreva para o grupo')\n",
       "Client Id property `webClientId` must be defined to use Google auth on this platform."
     ]
   },
   {
     "tag": "light-1280",
     "errors": [
-      "grupo novo: locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByPlaceholder('Escreva para o grupo')\n",
       "Client Id property `webClientId` must be defined to use Google auth on this platform."
     ]
   }
