@@ -3,7 +3,6 @@ import { useMemo, type ReactElement } from 'react';
 import {
   ActivityIndicator,
   FlatList,
-  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -14,8 +13,9 @@ import {
 
 import { BrandEnter, useEnterOnce } from '@/components/brand-enter';
 import { PersonAlertIcon } from '@/components/person-alert-icon';
+import { PersonPhoto } from '@/components/person-photo';
 import { Radius, type BrandColors } from '@/constants/brand';
-import { WideLayoutBreakpoint } from '@/constants/theme';
+import { Elevation, WideLayoutBreakpoint } from '@/constants/theme';
 import type { PessoasDesaparecidasController } from '@/features/pessoas-desaparecidas/pessoas-desaparecidas.controller';
 import { useBrand, useBrandColorScheme } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
@@ -134,7 +134,7 @@ function DetailCard({
       >
         <View style={styles.cardPhoto}>
           {person.photoUri ? (
-            <Image source={{ uri: person.photoUri }} style={styles.photoImage} resizeMode="cover" />
+            <PersonPhoto uri={person.photoUri} style={styles.photoImage} />
           ) : (
             <MaterialCommunityIcons name="account" size={isWide ? 56 : 48} color={brand.avatarIcon} />
           )}
@@ -196,7 +196,7 @@ function PhotoTile({
       >
         <View style={styles.tilePhoto}>
           {person.photoUri ? (
-            <Image source={{ uri: person.photoUri }} style={styles.photoImage} resizeMode="cover" />
+            <PersonPhoto uri={person.photoUri} style={styles.photoImage} />
           ) : (
             <MaterialCommunityIcons name="account" size={32} color={brand.avatarIcon} />
           )}
@@ -246,6 +246,7 @@ function makeStyles(brand: BrandColors, columns: number, isWide: boolean) {
       backgroundColor: brand.cardInfo,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: brand.divider,
+      ...Elevation.card(brand),
     },
     cardPhoto: {
       width: isWide ? 120 : 96,

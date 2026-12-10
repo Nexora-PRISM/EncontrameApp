@@ -1066,7 +1066,6 @@ export const es: Readonly<Record<string, string>> = {
     'Sofia es una inteligencia artificial creada para conversar y ofrecer apoyo. No es psicóloga, terapeuta ni médica y no reemplaza la atención humana profesional. No realiza diagnósticos, tratamientos ni atención de emergencia.',
   'Em emergência no Brasil': 'En una emergencia en Brasil',
   // features/sofia-theme/sections/sofia-theme-picker-section.tsx
-  'Aparência': 'Apariencia',
   'Tema claro': 'Tema claro',
   'Claro': 'Claro',
   'Tema escuro': 'Tema oscuro',
@@ -1399,4 +1398,65 @@ export const es: Readonly<Record<string, string>> = {
   'Contato de segurança infantil': 'Contacto de seguridad infantil',
   'O ponto de contato de segurança infantil da Nexora Prism é {name}. Para questões sobre prevenção de CSAM e conformidade com os padrões de segurança infantil do Google Play, contate {email}.':
     'La persona de contacto de seguridad infantil de Nexora Prism es {name}. Para consultas sobre la prevención del CSAM y el cumplimiento de las normas de seguridad infantil de Google Play, contacta con {email}.',
+  // refino premium (12/2026)
+  'Você já avisou sobre este lugar':
+    'Ya avisaste sobre este lugar',
+  'Já existe um aviso seu igual aqui perto. Ele continua no mapa enquanto for confirmado.':
+    'Ya tienes un aviso igual aquí cerca. Sigue en el mapa mientras otras personas lo confirmen.',
+  'Já existe um aviso igual aqui perto':
+    'Ya existe un aviso igual aquí cerca',
+  'Em vez de publicar outro, confirme o aviso que já existe. Assim o mapa não repete o mesmo relato.':
+    'En lugar de publicar otro, confirma el aviso que ya existe. Así el mapa no repite el mismo relato.',
+  'Confirmar o aviso existente':
+    'Confirmar el aviso existente',
+  'Aviso confirmado':
+    'Aviso confirmado',
+  'Obrigado. A confirmação mantém o aviso no mapa por mais tempo.':
+    'Gracias. La confirmación mantiene el aviso en el mapa por más tiempo.',
+  'Não foi possível confirmar':
+    'No se pudo confirmar',
+  'Confirmado por {count} pessoas':
+    'Confirmado por {count} personas',
+  'Informações divergentes':
+    'Información contradictoria',
+  'Ainda não confirmado':
+    'Aún no confirmado',
+  'Você publicou este aviso. Quem passar pelo lugar pode confirmar ou atualizar.':
+    'Publicaste este aviso. Quien pase por el lugar puede confirmarlo o actualizarlo.',
+  'Relato da comunidade confirmado por outras pessoas, não é ocorrência oficial. Em perigo, use "Pedir ajuda".':
+    'Relato de la comunidad confirmado por otras personas, no es un registro oficial. En peligro, usa "Pedir ayuda".',
+  'Há pessoas dizendo que não está mais assim. Confira antes de evitar o lugar.':
+    'Hay personas que dicen que ya no es así. Verifica antes de evitar el lugar.',
+  'Aparência da Sofia':
+    'Apariencia de Sofia',
+  'Vale só para a conversa com a Sofia. O resto do app segue Configurações › Aparência.':
+    'Solo vale para la conversación con Sofia. El resto de la app sigue Configuración › Apariencia.',
+  'Conteúdo sexual não é permitido no Encontra-me.':
+    'El contenido sexual no está permitido en Encontra-me.',
+  'Conteúdo sexual envolvendo crianças ou adolescentes é crime. Se você tem informação sobre exploração, denuncie no Disque 100.':
+    'El contenido sexual que involucra a niños o adolescentes es un delito. Si tienes información sobre explotación, denúncialo en el Disque 100.',
+  'Ameaças não são permitidas. Se alguém ameaçou você, ligue 190.':
+    'Las amenazas no están permitidas. Si alguien te amenazó, llama al 190.',
+  'Não incentive violência nem "justiça com as próprias mãos". Leve a informação à polícia.':
+    'No incentives la violencia ni la "justicia por mano propia". Lleva la información a la policía.',
+  'Incentivar alguém a se machucar não é permitido.':
+    'Incentivar a alguien a hacerse daño no está permitido.',
+  'Ofensas e discriminação não são permitidas.':
+    'Las ofensas y la discriminación no están permitidas.',
+  'Revise o texto: palavrões e ofensas não são permitidos aqui.':
+    'Revisa el texto: las groserías y ofensas no están permitidas aquí.',
+  'O texto parece ter telefone, e-mail, perfil ou endereço. Divulgar esses dados pode expor você e outras pessoas.':
+    'El texto parece tener teléfono, correo, perfil o dirección. Divulgar estos datos puede exponerte a ti y a otras personas.',
+  'Parece que você está passando por um momento muito difícil. Você não precisa enfrentar isso sozinho(a): o CVV atende 24 horas pelo 188 (ligação gratuita).':
+    'Parece que estás pasando por un momento muy difícil. No tienes que enfrentarlo solo(a): el CVV atiende las 24 horas en el 188 (llamada gratuita).',
+  'Estamos com você':
+    'Estamos contigo',
+  'Enviar mensagem':
+    'Enviar mensaje',
+  'Revise antes de publicar':
+    'Revisa antes de publicar',
+  'Publicar assim mesmo':
+    'Publicar de todos modos',
+  'Revisar':
+    'Revisar',
 };

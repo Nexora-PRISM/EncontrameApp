@@ -52,6 +52,8 @@ export function PessoaDetalheHeroSection({ controller }: PessoaDetalheHeroSectio
               style={styles.photoImage}
               contentFit="contain"
               contentPosition="center"
+              cachePolicy="memory-disk"
+              transition={160}
               accessibilityLabel={person.fullName}
               onLoad={(event) => {
                 const nextWidth = event.source.width;

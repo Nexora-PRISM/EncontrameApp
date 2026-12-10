@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 import { updateHomeState, useHomeSharedState } from '@/features/inicio/home-shared-state';
 import { useBrandTheme } from '@/lib/brand-theme';
 import { useI18n } from '@/lib/i18n';
+import { initialsOf } from '@/lib/initials';
 import type { CategoryFilter } from '@/lib/person-category';
 import { signOut } from '@/lib/sign-out';
 import { isSofiaWelcomeComplete } from '@/lib/sofia-prefs';
@@ -12,15 +13,6 @@ import { useSessionUser } from '@/lib/use-session-user';
 import { useUserLocation } from '@/lib/use-user-location';
 import { useNearbyPeopleQuery } from '@/services/people/people.service';
 import type { Person } from '@/services/people/people.types';
-
-/** Iniciais para o avatar (ex.: "Maria Souza" → "MS"). */
-function initialsOf(name: string | undefined): string {
-  const parts = name?.trim().split(/\s+/).filter(Boolean) ?? [];
-  if (parts.length === 0) return '?';
-  const first = parts[0]?.[0] ?? '';
-  const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? '') : '';
-  return `${first}${last}`.toUpperCase();
-}
 
 /**
  * Header, menu e lista de pessoas próximas do Início. Na web em tela larga eles ficam fixos

@@ -75,6 +75,7 @@ function MapOverlay({
         ref={mapRef}
         pins={controller.pins}
         userLocation={controller.userLocation}
+        onRegionChange={controller.onMapRegionChange}
         mapPadding={mapPadding}
         showLocationFab={false}
         satellite={controller.satellite}
@@ -120,6 +121,7 @@ function MapCard({
           ref={mapRef}
           pins={controller.pins}
           userLocation={controller.userLocation}
+          onRegionChange={controller.onMapRegionChange}
           showLocationFab={false}
           satellite={controller.satellite}
           onMapPress={controller.clearSelection}

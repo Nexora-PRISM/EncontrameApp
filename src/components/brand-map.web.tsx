@@ -72,6 +72,8 @@ type Props = {
   onPress?: () => void;
   onMapPress?: (latitude: number, longitude: number) => void;
   onPinDragEnd?: (id: string, latitude: number, longitude: number) => void;
+  /** Centro da área vista, depois que a pessoa termina de mover o mapa. */
+  onRegionChange?: (center: { latitude: number; longitude: number }) => void;
   rounded?: boolean;
   mapPadding?: MapPadding;
   showLocationFab?: boolean;
@@ -145,6 +147,25 @@ function pinIconSize(pin: MapPin, emphasized: boolean) {
   return emphasized
     ? { width: 40, height: 48, anchorX: 20, anchorY: 20 }
     : { width: 28, height: 36, anchorX: 14, anchorY: 14 };
+}
+
+type MarkerEntry = { marker: GoogleMarker; iconKey: string; posKey: string };
+
+function markerPosKey(pin: MapPin) {
+  return `${pin.latitude.toFixed(6)},${pin.longitude.toFixed(6)}`;
+}
+
+/** Tudo o que muda o desenho do marcador; se não mudou, o ícone não é trocado (sem piscar). */
+function markerIconKey(pin: MapPin, emphasized: boolean) {
+  return [
+    pin.variant ?? 'person',
+    pin.photoUri ?? '',
+    pin.accentColor ?? '',
+    pin.locked ? 1 : 0,
+    emphasized ? 1 : 0,
+    pin.opacity ?? 1,
+    pin.zIndex ?? 1,
+  ].join('|');
 }
 
 function applyMarkerIcon(
@@ -314,6 +335,7 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
     onPress,
     onMapPress,
     onPinDragEnd,
+    onRegionChange,
     rounded = false,
     mapPadding,
     showLocationFab = true,
@@ -335,7 +357,15 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
   const mapRef = useRef<GoogleMap | null>(null);
   const mapsApiRef = useRef<GoogleMapsApi | null>(null);
   const markersRef = useRef<GoogleMarker[]>([]);
+  const markerEntriesRef = useRef(new Map<string, MarkerEntry>());
+  const pinsByIdRef = useRef(new Map<string, MapPin>());
+  const markerBrandRef = useRef<BrandColors | null>(null);
+  const highlightRef = useRef<{ sticky: string | null; hovered: string | null }>({
+    sticky: null,
+    hovered: null,
+  });
   const rippleOverlaysRef = useRef<GoogleOverlayView[]>([]);
+  const rippleEntriesRef = useRef(new Map<string, { key: string; overlay: GoogleOverlayView }>());
   const polylinesRef = useRef<GooglePolyline[]>([]);
   const tooltipRef = useRef<GoogleOverlayView | null>(null);
   const clearHighlightRef = useRef<() => void>(() => undefined);
@@ -343,6 +373,7 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
   const userCircleRef = useRef<GoogleCircle | null>(null);
   const userLocationRef = useRef(userLocation);
   const onPressRef = useRef(onPress);
+  const onRegionChangeRef = useRef(onRegionChange);
   const onMapPressRef = useRef(onMapPress);
   const onPinDragEndRef = useRef(onPinDragEnd);
   const mapPaddingRef = useRef(mapPadding);
@@ -364,6 +395,10 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
   useEffect(() => {
     onMapPressRef.current = onMapPress;
   }, [onMapPress]);
+
+  useEffect(() => {
+    onRegionChangeRef.current = onRegionChange;
+  }, [onRegionChange]);
 
   useEffect(() => {
     onPinDragEndRef.current = onPinDragEnd;
@@ -439,6 +474,15 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
           }),
         );
 
+        listeners.push(
+          gmaps.event.addListener(map, 'idle', () => {
+            const center = map.getCenter?.();
+            if (center) {
+              onRegionChangeRef.current?.({ latitude: center.lat(), longitude: center.lng() });
+            }
+          }),
+        );
+
         if (typeof ResizeObserver !== 'undefined') {
           const observer = new ResizeObserver(() => {
             gmaps.event.trigger(map, 'resize');
@@ -460,8 +504,11 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
       tooltipRef.current = null;
       markersRef.current.forEach((marker) => marker.setMap(null));
       markersRef.current = [];
+      markerEntriesRef.current.clear();
+      markerBrandRef.current = null;
       rippleOverlaysRef.current.forEach((overlay) => overlay.setMap(null));
       rippleOverlaysRef.current = [];
+      rippleEntriesRef.current.clear();
       polylinesRef.current.forEach((line) => line.setMap(null));
       polylinesRef.current = [];
       userMarkerRef.current?.setMap(null);
@@ -483,15 +530,12 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
       return;
     }
 
-    tooltipRef.current?.setMap(null);
-    tooltipRef.current = null;
-    markersRef.current.forEach((marker) => marker.setMap(null));
-    polylinesRef.current.forEach((line) => line.setMap(null));
-    rippleOverlaysRef.current.forEach((overlay) => overlay.setMap(null));
-    rippleOverlaysRef.current = [];
-
-    let stickyId: string | null = null;
-    let hoveredId: string | null = null;
+    // Os marcadores são atualizados no lugar (posição, ícone, ordem) em vez de recriados a cada
+    // mudança da lista: recriar todos — e trocar o ícone de todos ao passar o mouse — fazia as
+    // fotos e os pins piscarem.
+    pinsByIdRef.current = new Map(pins.map((pin) => [pin.id, pin]));
+    const brandChanged = markerBrandRef.current !== brand;
+    markerBrandRef.current = brand;
 
     const hideTooltip = () => {
       tooltipRef.current?.setMap(null);
@@ -510,27 +554,34 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
       }, content);
     };
 
+    /** Troca o ícone só dos marcadores cujo destaque mudou. */
     const setEmphasized = (pinId: string | null) => {
-      markersRef.current.forEach((marker, index) => {
-        const pin = pins[index];
+      markerEntriesRef.current.forEach((entry, id) => {
+        const pin = pinsByIdRef.current.get(id);
         if (!pin) {
           return;
         }
-        applyMarkerIcon(gmaps, marker, pin, brand, pinId === pin.id);
+        const emphasized = id === pinId || Boolean(pin.emphasized);
+        const iconKey = markerIconKey(pin, emphasized);
+        if (entry.iconKey === iconKey) {
+          return;
+        }
+        applyMarkerIcon(gmaps, entry.marker, pin, brand, emphasized);
+        entry.iconKey = iconKey;
       });
     };
 
-    const activeId = () => stickyId ?? hoveredId;
+    const activeId = () => highlightRef.current.sticky ?? highlightRef.current.hovered;
 
     clearHighlightRef.current = () => {
-      stickyId = null;
-      hoveredId = null;
+      highlightRef.current = { sticky: null, hovered: null };
       hideTooltip();
       setEmphasized(null);
     };
 
-    markersRef.current = pins.map((pin) => {
-      const size = pinIconSize(pin, Boolean(pin.emphasized));
+    const createMarker = (pin: MapPin) => {
+      const emphasized = Boolean(pin.emphasized);
+      const size = pinIconSize(pin, emphasized);
       const marker = new gmaps.Marker({
         map,
         position: { lat: pin.latitude, lng: pin.longitude },
@@ -539,28 +590,32 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
         opacity: pin.opacity ?? 1,
         zIndex: pin.zIndex ?? 1,
         icon: {
-          url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(pinIcon(pin, brand, Boolean(pin.emphasized)))}`,
+          url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(pinIcon(pin, brand, emphasized))}`,
           scaledSize: new gmaps.Size(size.width, size.height),
           anchor: new gmaps.Point(size.anchorX, size.anchorY),
         },
       });
+      const id = pin.id;
+      const current = () => pinsByIdRef.current.get(id);
 
       gmaps.event.addListener(marker, 'mouseover', () => {
-        if (onPressRef.current) {
+        const latest = current();
+        if (onPressRef.current || !latest) {
           return;
         }
-        hoveredId = pin.id;
+        highlightRef.current.hovered = id;
         setEmphasized(activeId());
-        showTooltip(pin);
+        showTooltip(latest);
       });
 
       gmaps.event.addListener(marker, 'mouseout', () => {
         if (onPressRef.current) {
           return;
         }
-        hoveredId = null;
+        highlightRef.current.hovered = null;
+        const stickyId = highlightRef.current.sticky;
         if (stickyId) {
-          const stickyPin = pins.find((item) => item.id === stickyId);
+          const stickyPin = pinsByIdRef.current.get(stickyId);
           setEmphasized(stickyId);
           if (stickyPin) {
             showTooltip(stickyPin);
@@ -576,10 +631,14 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
           onPressRef.current();
           return;
         }
-        stickyId = pin.id;
-        setEmphasized(pin.id);
-        showTooltip(pin);
-        pin.onPress?.();
+        const latest = current();
+        if (!latest) {
+          return;
+        }
+        highlightRef.current.sticky = id;
+        setEmphasized(id);
+        showTooltip(latest);
+        latest.onPress?.();
       });
 
       gmaps.event.addListener(marker, 'dragend', () => {
@@ -587,26 +646,82 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
         if (!position) {
           return;
         }
-        onPinDragEndRef.current?.(pin.id, position.lat(), position.lng());
+        onPinDragEndRef.current?.(id, position.lat(), position.lng());
       });
 
-      return marker;
-    });
+      return { marker, iconKey: markerIconKey(pin, emphasized), posKey: markerPosKey(pin) };
+    };
 
-    rippleOverlaysRef.current = pins.flatMap((pin) => {
-      if (!pin.pulse || pin.variant === 'note' || !pin.accentColor) {
-        return [];
+    const seen = new Set<string>();
+    for (const pin of pins) {
+      seen.add(pin.id);
+      const entry = markerEntriesRef.current.get(pin.id);
+      if (!entry) {
+        markerEntriesRef.current.set(pin.id, createMarker(pin));
+        continue;
       }
-      return [
-        attachPinRipple(
-          gmaps,
-          map,
-          { lat: pin.latitude, lng: pin.longitude },
-          pin.accentColor,
-        ),
-      ];
+      const posKey = markerPosKey(pin);
+      if (entry.posKey !== posKey) {
+        entry.marker.setPosition({ lat: pin.latitude, lng: pin.longitude });
+        entry.posKey = posKey;
+      }
+      const emphasized =
+        Boolean(pin.emphasized) ||
+        pin.id === (highlightRef.current.sticky ?? highlightRef.current.hovered);
+      const iconKey = markerIconKey(pin, emphasized);
+      if (brandChanged || entry.iconKey !== iconKey) {
+        applyMarkerIcon(gmaps, entry.marker, pin, brand, emphasized);
+        entry.iconKey = iconKey;
+      } else {
+        entry.marker.setOpacity?.(pin.opacity ?? 1);
+        entry.marker.setZIndex?.(pin.zIndex ?? 1);
+      }
+      entry.marker.setTitle?.(pin.tooltip ? '' : (pin.label ?? ''));
+      entry.marker.setDraggable?.(Boolean(pin.draggable) && !onPressRef.current);
+    }
+    markerEntriesRef.current.forEach((entry, id) => {
+      if (!seen.has(id)) {
+        entry.marker.setMap(null);
+        markerEntriesRef.current.delete(id);
+      }
     });
+    markersRef.current = Array.from(markerEntriesRef.current.values()).map((entry) => entry.marker);
 
+    const stickyId = highlightRef.current.sticky;
+    if (stickyId && !seen.has(stickyId)) {
+      highlightRef.current.sticky = null;
+      hideTooltip();
+    }
+
+    // Ondas de quem está sendo procurado: também mantidas, para a animação não reiniciar.
+    const rippleSeen = new Set<string>();
+    for (const pin of pins) {
+      if (!pin.pulse || pin.variant === 'note' || !pin.accentColor) {
+        continue;
+      }
+      const key = `${markerPosKey(pin)}|${pin.accentColor}`;
+      rippleSeen.add(pin.id);
+      const existing = rippleEntriesRef.current.get(pin.id);
+      if (existing && existing.key === key) {
+        continue;
+      }
+      existing?.overlay.setMap(null);
+      rippleEntriesRef.current.set(pin.id, {
+        key,
+        overlay: attachPinRipple(gmaps, map, { lat: pin.latitude, lng: pin.longitude }, pin.accentColor),
+      });
+    }
+    rippleEntriesRef.current.forEach((entry, id) => {
+      if (!rippleSeen.has(id)) {
+        entry.overlay.setMap(null);
+        rippleEntriesRef.current.delete(id);
+      }
+    });
+    rippleOverlaysRef.current = Array.from(rippleEntriesRef.current.values()).map(
+      (entry) => entry.overlay,
+    );
+
+    polylinesRef.current.forEach((line) => line.setMap(null));
     polylinesRef.current = polylines.map((line) => {
       const path = line.coordinates.map((point) => ({
         lat: point.latitude,
@@ -627,13 +742,6 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
             },
       );
     });
-
-    return () => {
-      hideTooltip();
-      clearHighlightRef.current = () => undefined;
-      rippleOverlaysRef.current.forEach((overlay) => overlay.setMap(null));
-      rippleOverlaysRef.current = [];
-    };
   }, [brand, pins, polylines, status]);
 
   useEffect(() => {

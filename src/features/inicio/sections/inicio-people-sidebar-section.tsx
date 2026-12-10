@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
-  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -13,6 +12,7 @@ import {
 import { BrandEnter, useEnterOnce } from '@/components/brand-enter';
 import { PersonAlertIcon } from '@/components/person-alert-icon';
 import { StatusRipple } from '@/components/status-ripple';
+import { PersonPhoto } from '@/components/person-photo';
 import { Radius, type BrandColors, type ColorSchemeName } from '@/constants/brand';
 import { Spacing } from '@/constants/theme';
 import type { HomeShellController } from '@/features/inicio/home-shell.controller';
@@ -140,7 +140,7 @@ function SidebarPersonRow({
         >
           <View style={styles.photo}>
             {person.photoUri ? (
-              <Image source={{ uri: person.photoUri }} style={styles.photoImage} resizeMode="cover" />
+              <PersonPhoto uri={person.photoUri} style={styles.photoImage} />
             ) : (
               <MaterialCommunityIcons name="account" size={26} color={brand.avatarIcon} />
             )}

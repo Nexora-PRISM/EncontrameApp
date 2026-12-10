@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 
 import { confirmAction, showAlert } from '@/lib/dialog';
 import { useT } from '@/lib/i18n';
+import { reviewBeforePublishing } from '@/lib/moderation-messages';
 import { useSessionUser } from '@/lib/use-session-user';
 import {
   useGroupChatHistoryQuery,
@@ -107,6 +108,11 @@ export function useGrupoChatController() {
   const handleSend = useCallback(async (raw: string) => {
     const text = raw.trim();
     if (!text) return;
+    // Antes de publicar: ofensa, ameaça e conteúdo sexual não entram; dados pessoais pedem revisão;
+    // quem fala do próprio sofrimento recebe acolhimento (CVV 188) e decide se envia.
+    if (!(await reviewBeforePublishing(text, 'community'))) {
+      throw new Error('moderation');
+    }
 
     const optimisticMessage: GroupChatMessage = {
       id: `me-${Date.now()}`,

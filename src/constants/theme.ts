@@ -4,7 +4,9 @@
 
 import '@/global.css';
 
-import { Platform } from 'react-native';
+import { Platform, type ViewStyle } from 'react-native';
+
+import type { BrandColors } from '@/constants/brand';
 
 export const Fonts = Platform.select({
   ios: {
@@ -120,3 +122,36 @@ export type ControlMetrics = {
 export function controlMetrics(compact: boolean): ControlMetrics {
   return compact ? CompactControl : ComfortControl;
 }
+
+/** Cor com transparência a partir de um token hex da marca (`#RRGGBB`). */
+function withAlpha(hex: string, alpha: number): string {
+  const raw = hex.replace('#', '');
+  if (raw.length !== 6) return hex;
+  const r = Number.parseInt(raw.slice(0, 2), 16);
+  const g = Number.parseInt(raw.slice(2, 4), 16);
+  const b = Number.parseInt(raw.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+/**
+ * Sombras da marca em três níveis, sempre discretas (sombra em camadas, tom marinho).
+ * `card`: cartões e grupos de lista · `raised`: botões cheios · `floating`: folhas, menus e cartões sobre o mapa.
+ * Usa `boxShadow` (iOS, Android e web na nova arquitetura).
+ */
+export const Elevation = {
+  card(brand: BrandColors): ViewStyle {
+    return {
+      boxShadow: `0px 1px 2px ${withAlpha(brand.navyDeep, 0.05)}, 0px 6px 16px ${withAlpha(brand.navyDeep, 0.06)}`,
+    };
+  },
+  raised(brand: BrandColors): ViewStyle {
+    return {
+      boxShadow: `0px 1px 2px ${withAlpha(brand.navyDeep, 0.12)}, 0px 4px 12px ${withAlpha(brand.navyDeep, 0.12)}`,
+    };
+  },
+  floating(brand: BrandColors): ViewStyle {
+    return {
+      boxShadow: `0px 2px 6px ${withAlpha(brand.navyDeep, 0.12)}, 0px 14px 32px ${withAlpha(brand.navyDeep, 0.18)}`,
+    };
+  },
+} as const;

@@ -1,6 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
   runOnJS,
@@ -16,8 +16,9 @@ import Animated, {
 import { BrandEnter, useEnterOnce } from '@/components/brand-enter';
 import { PhotoRing } from '@/components/photo-ring';
 import { StatusRipple } from '@/components/status-ripple';
+import { PersonPhoto } from '@/components/person-photo';
 import { Radius, type BrandColors } from '@/constants/brand';
-import { PageGutter } from '@/constants/theme';
+import { Elevation, PageGutter } from '@/constants/theme';
 import { ALERTS_RIPPLE_ROOM, type AlertViewMode } from '@/features/inicio/alerts-sheet';
 import type { InicioController } from '@/features/inicio/inicio.controller';
 import { useHomeChrome } from '@/features/inicio/home-chrome';
@@ -255,7 +256,7 @@ function AlertAvatar({
       >
         <View style={[styles.avatar, { borderColor: statusColor }]}>
           {person.photoUri ? (
-            <Image source={{ uri: person.photoUri }} style={styles.avatarImage} resizeMode="cover" />
+            <PersonPhoto uri={person.photoUri} style={styles.avatarImage} />
           ) : (
             <MaterialCommunityIcons name={categoryIcon(category)} size={28} color={brand.avatarIcon} />
           )}
@@ -317,7 +318,7 @@ function AlertCard({
           urgent={isPersonAlertStatus(person.statusId, person.statusDescription)}
         >
           {person.photoUri ? (
-            <Image source={{ uri: person.photoUri }} style={styles.photoImage} resizeMode="cover" />
+            <PersonPhoto uri={person.photoUri} style={styles.photoImage} />
           ) : (
             <MaterialCommunityIcons name={categoryIcon(category)} size={28} color={brand.avatarIcon} />
           )}
@@ -553,6 +554,7 @@ function makeStyles(brand: BrandColors, ink: string, muted: string, glass: strin
       padding: 12,
       borderRadius: Radius.lg,
       backgroundColor: brand.surface,
+      ...Elevation.card(brand),
     },
     cardWide: {
       width: '100%',

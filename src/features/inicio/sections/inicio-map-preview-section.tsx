@@ -1,15 +1,17 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useMemo } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BrandButton } from '@/components/brand-button';
 import { BrandEnter } from '@/components/brand-enter';
 import { PhotoRing } from '@/components/photo-ring';
+import { PersonPhoto } from '@/components/person-photo';
 import { Radius, type BrandColors } from '@/constants/brand';
 import type { InicioController } from '@/features/inicio/inicio.controller';
 import { useBrand, useBrandColorScheme } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
 import { hexToRgba } from '@/lib/map-style';
+import { safetyNoteVerification, type SafetyNoteVerification } from '@/lib/safety-note-rules';
 import {
   categoryColor,
   categoryIcon,
@@ -102,7 +104,7 @@ function PersonPreview({ person, ...props }: PreviewProps & { person: Person }) 
           color={accent}
         >
           {person.photoUri ? (
-            <Image source={{ uri: person.photoUri }} style={styles.photo} resizeMode="cover" />
+            <PersonPhoto uri={person.photoUri} style={styles.photo} />
           ) : (
             <MaterialCommunityIcons name={categoryIcon(category)} size={30} color={brand.avatarIcon} />
           )}
@@ -143,6 +145,21 @@ function PersonPreview({ person, ...props }: PreviewProps & { person: Person }) 
   );
 }
 
+const VERIFICATION_TAG: Record<
+  SafetyNoteVerification,
+  { icon: keyof typeof MaterialCommunityIcons.glyphMap; style: 'verifyUnconfirmed' | 'verifyConfirmed' | 'verifyDisputed' }
+> = {
+  unconfirmed: { icon: 'progress-question', style: 'verifyUnconfirmed' },
+  confirmed: { icon: 'check-decagram-outline', style: 'verifyConfirmed' },
+  disputed: { icon: 'scale-unbalanced', style: 'verifyDisputed' },
+};
+
+function verificationColor(verification: SafetyNoteVerification, brand: BrandColors) {
+  if (verification === 'confirmed') return brand.statusEncontrado;
+  if (verification === 'disputed') return brand.orangeText;
+  return brand.textMuted;
+}
+
 function NotePreview({ note, ...props }: PreviewProps & { note: SafetyNote }) {
   const t = useT();
   const { controller, brand, styles } = props;
@@ -150,6 +167,9 @@ function NotePreview({ note, ...props }: PreviewProps & { note: SafetyNote }) {
   const period = safetyNotePeriodInfo(note.period);
   const confirmed = note.myVote === 'confirm';
   const outdated = note.myVote === 'outdated';
+  // Todo aviso é relato da comunidade: o selo diz se outras pessoas confirmaram ou contestaram.
+  const verification = safetyNoteVerification(note);
+  const verificationTag = VERIFICATION_TAG[verification];
 
   return (
     <>
@@ -169,6 +189,20 @@ function NotePreview({ note, ...props }: PreviewProps & { note: SafetyNote }) {
                 {period.hint ? `${t(period.label)} · ${period.hint}` : t(period.label)}
               </Text>
             </View>
+            <View style={[styles.tag, styles[verificationTag.style]]}>
+              <MaterialCommunityIcons
+                name={verificationTag.icon}
+                size={13}
+                color={verificationColor(verification, brand)}
+              />
+              <Text style={[styles.tagText, { color: verificationColor(verification, brand) }]}>
+                {verification === 'confirmed'
+                  ? t('Confirmado por {count} pessoas', { count: note.confirmations })
+                  : verification === 'disputed'
+                    ? t('Informações divergentes')
+                    : t('Ainda não confirmado')}
+              </Text>
+            </View>
           </View>
         </View>
         <CloseButton {...props} />
@@ -186,29 +220,39 @@ function NotePreview({ note, ...props }: PreviewProps & { note: SafetyNote }) {
         })}
       </Text>
 
-      <View style={styles.actions}>
-        <VoteButton
-          icon="check-circle-outline"
-          label={t('Continua assim')}
-          active={confirmed}
-          disabled={controller.votingSafetyNote}
-          onPress={() => controller.voteSafetyNote('confirm')}
-          brand={brand}
-          styles={styles}
-        />
-        <VoteButton
-          icon="close-circle-outline"
-          label={t('Não está mais assim')}
-          active={outdated}
-          disabled={controller.votingSafetyNote}
-          onPress={() => controller.voteSafetyNote('outdated')}
-          brand={brand}
-          styles={styles}
-        />
-      </View>
+      {note.mine ? (
+        <Text style={styles.footnote}>
+          {t('Você publicou este aviso. Quem passar pelo lugar pode confirmar ou atualizar.')}
+        </Text>
+      ) : (
+        <View style={styles.actions}>
+          <VoteButton
+            icon="check-circle-outline"
+            label={t('Continua assim')}
+            active={confirmed}
+            disabled={controller.votingSafetyNote}
+            onPress={() => controller.voteSafetyNote('confirm')}
+            brand={brand}
+            styles={styles}
+          />
+          <VoteButton
+            icon="close-circle-outline"
+            label={t('Não está mais assim')}
+            active={outdated}
+            disabled={controller.votingSafetyNote}
+            onPress={() => controller.voteSafetyNote('outdated')}
+            brand={brand}
+            styles={styles}
+          />
+        </View>
+      )}
       <View style={styles.footerRow}>
         <Text style={[styles.footnote, styles.footnoteFlex]}>
-          {t('Relato da comunidade, não verificado. Em perigo, use "Pedir ajuda".')}
+          {verification === 'confirmed'
+            ? t('Relato da comunidade confirmado por outras pessoas, não é ocorrência oficial. Em perigo, use "Pedir ajuda".')
+            : verification === 'disputed'
+              ? t('Há pessoas dizendo que não está mais assim. Confira antes de evitar o lugar.')
+              : t('Relato da comunidade, não verificado. Em perigo, use "Pedir ajuda".')}
         </Text>
         <Pressable
           onPress={controller.reportSafetyNote}
@@ -332,6 +376,17 @@ function makeStyles(brand: BrandColors) {
     },
     periodTag: {
       backgroundColor: brand.divider,
+    },
+    verifyUnconfirmed: {
+      backgroundColor: brand.fieldBackground,
+      borderWidth: 1,
+      borderColor: brand.divider,
+    },
+    verifyConfirmed: {
+      backgroundColor: hexToRgba(brand.statusEncontrado, 0.14),
+    },
+    verifyDisputed: {
+      backgroundColor: brand.attentionSoft,
     },
     tagText: {
       fontSize: 12,

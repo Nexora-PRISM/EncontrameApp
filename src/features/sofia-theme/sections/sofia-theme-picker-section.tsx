@@ -32,7 +32,10 @@ export function SofiaThemePickerSection({ controller }: Props) {
         <View style={styles.previewDot} />
       </View>
 
-      <Text style={styles.sectionTitle}>{t('Aparência')}</Text>
+      <Text style={styles.sectionTitle}>{t('Aparência da Sofia')}</Text>
+      <Text style={styles.sectionHint}>
+        {t('Vale só para a conversa com a Sofia. O resto do app segue Configurações › Aparência.')}
+      </Text>
       <View style={styles.segment}>
         <Pressable
           onPress={() => controller.setScheme('light')}
@@ -158,6 +161,12 @@ function makeStyles(brand: BrandColors) {
       fontWeight: '600',
       color: brand.textDark,
       opacity: 0.9,
+    },
+    sectionHint: {
+      fontSize: 13,
+      lineHeight: 18,
+      color: brand.textMuted,
+      marginTop: -10,
     },
     segment: {
       flexDirection: 'row',

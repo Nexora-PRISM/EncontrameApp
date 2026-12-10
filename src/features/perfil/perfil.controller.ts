@@ -1,19 +1,11 @@
 import { type Href, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 
+import { initialsOf } from '@/lib/initials';
 import { useSafeBack } from '@/lib/safe-back';
 import { isSofiaWelcomeComplete } from '@/lib/sofia-prefs';
 import { useSessionUser } from '@/lib/use-session-user';
 import { listLocalPending } from '@/services/people/people.local.store';
-
-/** Iniciais para o avatar (ex.: "Maria Souza" → "MS"). */
-function initialsOf(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return '?';
-  const first = parts[0]?.[0] ?? '';
-  const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? '') : '';
-  return `${first}${last}`.toUpperCase();
-}
 
 /** Cadastro feito sem conta neste aparelho, aguardando revisão e envio. */
 export interface LocalDraftSummary {
