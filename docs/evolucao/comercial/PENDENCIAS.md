@@ -17,14 +17,17 @@
 | Parcerias com organizações citadas no pedido | Negociação e contrato; nenhuma é apresentada como parceira |
 | Publicar | Autorização dos sócios |
 
-## Não feito nesta etapa (de propósito)
+## Resolvido na `evolucao-next` (demonstração)
 
-- **Marcador no mapa**: o mapa atual não podia ser alterado. A camada (`lib/comercial/mapa.ts`) está testada, mas
-  mostrar empresas no mapa precisa de um marcador próprio no `BrandMap` (no web, o único marcador sem foto é o
-  losango "!" dos avisos de segurança, que não pode ser usado por anúncio).
-- **Vídeo** enviado pela empresa (o criador aceita só imagens até existir armazenamento de vídeo).
-- **Criação de benefícios pelo portal** (as regras `validateBenefit` estão prontas e testadas; o formulário não).
-- **Equipe da empresa** (convidar editores e leitores): papéis e permissões prontos em `permissoes.ts`; tela "Em breve".
+- Marcador próprio de local no `BrandMap` (variantes opcionais `place` e `cluster`), usado só em "Perto de você".
+- Criação de benefícios pelo portal, com análise da equipe.
+- Equipe da empresa (convites para editor e somente leitura).
+- Documentos de verificação obrigatórios antes do envio.
+
+## Não feito (de propósito)
+
+- **Vídeo** enviado pela empresa: precisa de uma biblioteca nova de vídeo (`expo-video`) e de armazenamento na API.
+  Instalar pacote não foi possível neste ambiente e a regra é não acrescentar dependência sem necessidade.
 - **Contestação** de anúncio reprovado pela empresa: hoje é pelo suporte por e-mail.
 - Seção "Empresas" na Central de Ajuda (só quando ativar, para não descrever recurso que não está no ar).
 

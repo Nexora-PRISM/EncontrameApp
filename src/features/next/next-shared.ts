@@ -38,3 +38,12 @@ export function useDateTime() {
     return Number.isNaN(date.getTime()) ? iso : new Intl.DateTimeFormat(language, { dateStyle: 'short', timeStyle: 'short' }).format(date);
   };
 }
+
+/** Só a data, curta, no idioma do app. */
+export function useShortDate() {
+  const { language } = useI18n();
+  return (iso: string) => {
+    const date = new Date(iso);
+    return Number.isNaN(date.getTime()) ? iso : new Intl.DateTimeFormat(language, { dateStyle: 'short' }).format(date);
+  };
+}

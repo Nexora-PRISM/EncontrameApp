@@ -13,7 +13,7 @@ O app não fala com nenhum serviço novo sem contrato. Os contratos ficam:
 | Método | Caminho | Módulo | Resposta |
 |---|---|---|---|
 | GET | `/Notification/inbox?page=` | Central de alertas | lista paginada |
-| POST | `/Notification/inbox/{id}/read` | Central de alertas | 204 |
+| POST | `/Notification/inbox/read` `{ ids }` (lista vazia = todos) | Central de alertas | central atualizada |
 | PUT | `/Notification/preferences` | Central de alertas | preferências |
 | GET | `/SightingReport/{caseId}/groups` | Avistamentos (equipe) | grupos de relatos |
 | GET | `/MissingPerson/mine` · `/MissingPerson/{id}/guardian-view` | Painel da família | casos e visão do responsável |
@@ -22,9 +22,13 @@ O app não fala com nenhum serviço novo sem contrato. Os contratos ficam:
 | GET/DELETE | `/Auth/sessions` · `/Auth/sessions/{id}` | Segurança | sessões |
 | GET | `/Auth/access-log` | Segurança | acessos |
 | POST | `/Auth/passkey/register` · `/Auth/passkey/login` | Segurança | WebAuthn |
-| POST | `/Assistant/message` | Assistente | `{ reply, suggestion? }` |
+| POST | `/Assistant/message` `{ text }` | Assistente | `{ text, route, routeLabel, refused, details }`; `route` só da lista permitida |
 | GET | `/Transparency/summary` | Transparência | totais com `measured`/`estimated` |
 | GET | `/SearchNetwork/regions` | Mapa | contagens por região |
+
+O app de `evolucao-next` já chama estes caminhos pelo repositório axios (`src/services/next/next.axios.repository.ts`)
+quando a chave está ligada e os mocks desligados. Nenhum foi testado contra servidor: a API ainda não os tem. Tipos de
+resposta em `src/services/next/next.types.ts`; regras que a API deve repetir em `src/lib/next/` (testadas).
 
 Regras de sempre: `X-App-Key`, JWT quando há conta, "recebido" só com número e hora devolvidos pelo servidor,
 leituras nunca abrem o modal de erro, ações usam o modal global.

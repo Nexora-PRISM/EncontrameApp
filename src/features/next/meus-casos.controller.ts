@@ -1,7 +1,7 @@
 import { type Href, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 
-import { nextFail, useDateTime, useRelativeTime } from '@/features/next/next-shared';
+import { nextFail, useDateTime, useRelativeTime, useShortDate } from '@/features/next/next-shared';
 import { showAlert } from '@/lib/dialog';
 import { env } from '@/lib/env';
 import { tr } from '@/lib/i18n';
@@ -15,7 +15,7 @@ export function useMeusCasosController() {
   const router = useRouter();
   const goBack = useSafeBack('/novidades-next' as Href);
   const query = useGuardianCasesQuery();
-  const formatDate = useDateTime();
+  const formatDate = useShortDate();
   const items = query.data ?? [];
   return {
     enabled: env.nextEnabled,
@@ -45,6 +45,7 @@ export function useMeuCasoController() {
   const query = useGuardianCaseQuery(id);
   const actions = useNextActions();
   const formatDate = useDateTime();
+  const formatDay = useShortDate();
   const relative = useRelativeTime();
   const [type, setType] = useState<GuardianRequestType | null>(null);
   const [text, setText] = useState('');
@@ -66,6 +67,7 @@ export function useMeuCasoController() {
     detail,
     counts: sightingCounts(detail?.sightings ?? []),
     formatDate,
+    formatDay,
     relative,
     openCase: () => {
       if (personPath) router.push(personPath as Href);

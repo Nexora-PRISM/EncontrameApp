@@ -10,8 +10,10 @@ fonte), **meta proposta** ou **não medido**. Nada foi estimado como se fosse me
 | Publicada (`main`) | `273c1ba` | **4,2 MB** | 1.860 | 37 |
 | Evolução antes do comercial (`evolucao-comercial`) | `8d227db` | **5,2 MB** | 2.037 | 38 |
 | Evolução com o ecossistema comercial | `c6af23a` | **5,5 MB** | 2.088 | 38 |
+| Evolução com as demonstrações do NEXT e as pendências do comercial (`evolucao-next`) | `443505c` | **5,7 MB** | 2.121 | 38 |
 
-Leitura: o comercial acrescentou cerca de **0,3 MB** (≈ 6%) ao pacote web e **nenhuma dependência**. Toda a linha de
+Leitura: o comercial acrescentou cerca de **0,3 MB** (≈ 6%) ao pacote web e **nenhuma dependência**; as cinco
+demonstrações do NEXT e as pendências do comercial, mais **0,2 MB** (33 módulos), também sem dependência nova. Toda a linha de
 evolução soma cerca de 1,3 MB à versão publicada, porque o web carrega o app inteiro num arquivo só.
 
 ## Não medido (exige build nativo e aparelho)
