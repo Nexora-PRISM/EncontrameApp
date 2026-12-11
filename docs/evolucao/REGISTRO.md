@@ -5,6 +5,19 @@ Cada etapa tem commits próprios na branch `evolucao`. Para ver os commits de um
 
 ---
 
+## Demonstrações do NEXT e pendências do comercial (11/12/2026, branch `evolucao-next`)
+
+Branch criada a partir da `evolucao-comercial` (`4857e95`). Nada publicado, nada na `main`.
+
+- Encontra-me NEXT em demonstração (`EXPO_PUBLIC_ENABLE_NEXT`): `/novidades-next`, `/central-alertas`, `/meus-casos`,
+  `/meus-casos/<id>`, `/mapa-inteligente`, `/assistente`, `/transparencia`. Entrada única no menu ("Novidades em
+  teste"). Detalhes em `next/NOVAS_FUNCIONALIDADES.md`.
+- Comercial: documentos de verificação, benefício criado pela empresa com análise da equipe, equipe da empresa e mapa
+  em "Perto de você" (`comercial/FUNCIONALIDADES.md`).
+- Instagram @nexoraprism_ no Sobre e no rodapé do menu.
+- Testes: 223 no `npm test` (30 novos). Prints em `evolucao-next-prints`.
+- Não feito: vídeo enviado pela empresa (exige biblioteca nova de vídeo e armazenamento na API).
+
 ## Ecossistema comercial e Encontra-me NEXT (11/12/2026, branch `evolucao-comercial`)
 
 - Encontra-me Empresas atrás de `EXPO_PUBLIC_ENABLE_COMMERCIAL` (desligada em produção): stories, publicações,

@@ -48,15 +48,15 @@ Legenda usada em todos os documentos:
 
 | Módulo | Situação | Carregamento | Documento |
 |---|---|---|---|
-| Mapa inteligente | Publicado (base) + Proposto (camadas, agrupamento, 3D) | Essencial leve; camadas sob demanda | [modulos/mapa-inteligente.md](modulos/mapa-inteligente.md) |
-| Assistente inteligente | Publicado (Sofia) + Proposto (orientação) | Sob demanda; IA no servidor | [modulos/assistente-ia.md](modulos/assistente-ia.md) |
-| Central de alertas | Publicado (notificações) + Proposto (histórico, região, sons) | Essencial | [modulos/central-de-alertas.md](modulos/central-de-alertas.md) |
+| Mapa inteligente | Publicado (base) + Demonstração em `evolucao-next` (camadas, filtro, agrupamento) + Proposto (3D) | Essencial leve; camadas sob demanda | [modulos/mapa-inteligente.md](modulos/mapa-inteligente.md) |
+| Assistente inteligente | Publicado (Sofia) + Demonstração em `evolucao-next` (orientação com respostas prontas, sem IA) | Sob demanda; IA no servidor | [modulos/assistente-ia.md](modulos/assistente-ia.md) |
+| Central de alertas | Publicado (notificações) + Demonstração em `evolucao-next` (histórico, região, frequência, sons) | Essencial | [modulos/central-de-alertas.md](modulos/central-de-alertas.md) |
 | Central de avistamentos | Pronto em evolução + Proposto (duplicados) | Essencial | [modulos/central-de-avistamentos.md](modulos/central-de-avistamentos.md) |
-| Painel da família | Proposto | Sob demanda (só responsáveis) | [modulos/painel-da-familia.md](modulos/painel-da-familia.md) |
+| Painel da família | Demonstração em `evolucao-next` | Sob demanda (só responsáveis) | [modulos/painel-da-familia.md](modulos/painel-da-familia.md) |
 | Compartilhamento e QR Code | Pronto em evolução (cartaz) + Proposto (link curto) | Sob demanda | [modulos/compartilhamento-qr.md](modulos/compartilhamento-qr.md) |
 | Conexão limitada | Publicado (faixa, sessão) + Proposto (cache e fila) | Essencial | [modulos/conexao-limitada.md](modulos/conexao-limitada.md) |
 | Segurança e identidade | Publicado (biometria) + Proposto (sessões, passkeys) | Essencial | [modulos/seguranca-identidade.md](modulos/seguranca-identidade.md) |
 | Encontra-me Connect | Publicado (atalho Android, links) + Proposto | Externo ao app principal | [modulos/connect.md](modulos/connect.md) |
-| Transparência | Proposto | Sob demanda (página pública) | [modulos/transparencia.md](modulos/transparencia.md) |
+| Transparência | Demonstração em `evolucao-next` | Sob demanda (página pública) | [modulos/transparencia.md](modulos/transparencia.md) |
 | Menu e experiência premium | Publicado (redesenho) + Proposto (agrupamento) | Essencial | [modulos/menu-e-experiencia.md](modulos/menu-e-experiencia.md) |
 | Empresas, Parceiros, Impacto, Benefícios, Monetização, Painel comercial | Pronto em evolução (`evolucao-comercial`) | Sob demanda, atrás de chave | [../comercial/README.md](../comercial/README.md) |

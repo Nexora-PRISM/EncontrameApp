@@ -6,10 +6,11 @@ externo** · **Depende de credenciais** · **Depende de aprovação jurídica** 
 | Área | Situação | Detalhe |
 |---|---|---|
 | Integridade da aplicação atual | Testado e aprovado | A `main` não foi alterada; nenhum commit, merge ou deploy nela nesta etapa |
-| Isolamento dos novos módulos | Testado e aprovado | Teste automático do módulo comercial (importações e telas sensíveis) |
-| Regras de negócio | Testado e aprovado | 193 testes (`npm test`), local e no GitHub |
-| Compatibilidade (tipos, lint, traduções, build web) | Testado e aprovado | Checagem automática do GitHub na `evolucao-comercial` |
-| Demonstração | Testado e aprovado | Teste de fumaça: 182 verificações ok; 1 falha anterior a esta etapa (cartaz, texto "QR") |
+| Isolamento dos novos módulos | Testado e aprovado | Testes automáticos do comercial e do NEXT: só os próprios módulos os importam; Início, emergência, casos e notificações não tocam neles; o NEXT não depende do comercial |
+| Regras de negócio | Testado e aprovado | 223 testes (`npm test`), local e no GitHub (`evolucao-next`, `443505c`) |
+| Compatibilidade (tipos, lint, traduções, build web) | Testado e aprovado | Checagem automática do GitHub na `evolucao-comercial` e na `evolucao-next` |
+| Demonstração | Testado e aprovado | Teste de fumaça na `evolucao-next`: 90 de 91 telas ok, incluindo as 7 rotas do NEXT; a falha é anterior (cartaz, texto "QR"). Fluxos do NEXT também no teste `next-demonstracao` |
+| Mapa inteligente e "Perto de você" no navegador | Não testado (visual) | A checagem não tem chave do Google Maps, então o mapa aparece como "Defina a chave"; filtros, camadas, agrupamento e contagens foram conferidos pela regra e pela tela |
 | Responsividade | Testado e aprovado (parcial) | Prints em 412 px (claro e escuro) e 1280 px; tablet não |
 | Desempenho | Testado (só web) | Pacote web medido (`PERFORMANCE_BUDGET.md`); Android não medido |
 | Formatação | Testado e reprovado | Passo informativo; diferenças de formatação já existiam e aumentaram |

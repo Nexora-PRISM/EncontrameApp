@@ -18,9 +18,13 @@ decisão separada.
 | `EXPO_PUBLIC_ENABLE_SUPPORTERS` | Nossos apoiadores | API de apoiadores e marcas autorizadas |
 | `EXPO_PUBLIC_ENABLE_TRIP_SHARING` | Trajeto compartilhado e link de acompanhamento | API de trajeto, jurídico |
 | `EXPO_PUBLIC_ENABLE_COMMERCIAL` | Ecossistema comercial | API comercial, jurídico, pagamentos (ver `../comercial/IMPLEMENTACAO_FUTURA.md`) |
+| `EXPO_PUBLIC_ENABLE_NEXT` | Demonstrações do NEXT: central de alertas, painel da família, mapa inteligente, assistente e transparência | Endpoints de [API.md](API.md), regra de responsável, aprovação dos números, jurídico |
 | `EXPO_PUBLIC_ENABLE_EMERGENCY_ALERT` · `EXPO_PUBLIC_ENABLE_PUSH_NOTIFICATIONS` | Já existem na `main` | API |
 
-## Módulos propostos (sem código)
+## Módulos propostos
+
+Central de alertas, painel da família, mapa inteligente, assistente e transparência já têm demonstração em
+`evolucao-next` (chave `EXPO_PUBLIC_ENABLE_NEXT`). Os outros continuam sem código.
 
 | Módulo | Para ativar |
 |---|---|

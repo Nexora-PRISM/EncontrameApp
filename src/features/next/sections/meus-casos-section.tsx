@@ -45,15 +45,16 @@ export function MeusCasosSection({ controller: c }: { controller: MeusCasosContr
             <View style={styles.caseIcon}>
               <MaterialCommunityIcons name="account-search-outline" size={22} color={brand.onPrimary} />
             </View>
-            <View style={styles.flex}>
-              <Text style={shared.title} numberOfLines={1}>
+            <View style={[styles.flex, styles.caseTexts]}>
+              <Text style={shared.title} numberOfLines={2}>
                 {item.name}
               </Text>
               <Text style={shared.small}>
                 {item.city} · {t('desde {date}', { date: c.formatDate(item.since) })}
               </Text>
+              <StatusPill label={t(CASE_STATUS_LABEL[item.status])} tone={item.status === 'encontrado' ? 'ok' : 'wait'} />
             </View>
-            <StatusPill label={t(CASE_STATUS_LABEL[item.status])} tone={item.status === 'encontrado' ? 'ok' : 'wait'} />
+            <MaterialCommunityIcons name="chevron-right" size={22} color={brand.textMuted} />
           </Pressable>
         ))}
       </LoadState>
@@ -86,7 +87,7 @@ export function MeuCasoSection({ controller: c }: { controller: MeuCasoControlle
             </View>
             <Text style={styles.name}>{d.name}</Text>
             <Text style={shared.small}>
-              {d.city} · {t('desde {date}', { date: c.formatDate(d.since) })}
+              {d.city} · {t('desde {date}', { date: c.formatDay(d.since) })}
             </Text>
             <View style={styles.buttons}>
               <BrandButton label={t('Ver o caso')} variant="blue" onPress={c.openCase} containerStyle={styles.flex} />
@@ -208,6 +209,7 @@ function makeStyles(brand: BrandColors) {
     flex: { flex: 1 },
     pressed: { opacity: 0.85 },
     caseRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+    caseTexts: { gap: 4 },
     caseIcon: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', backgroundColor: brand.navy },
     name: { fontSize: 22, fontWeight: '800', color: brand.textDark },
     buttons: { flexDirection: 'row', gap: 10, marginTop: 4 },
