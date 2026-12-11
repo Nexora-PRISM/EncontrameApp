@@ -215,8 +215,9 @@ async function run(scheme, width) {
     await shot(page, `${p}-20-documentos-antes`, 500);
     await tapRole(page, 'button', 'Enviar para verificação');
     await page.waitForTimeout(1200);
+    // Depois do primeiro envio, o botão do cartão vira "Enviado": o documento do responsável passa a ser o 2º "Enviar".
     await upload(page, 'Enviar', { name: 'cartao-cnpj.png', mimeType: 'image/png', buffer: DOC }, 0);
-    await upload(page, 'Enviar', { name: 'documento.png', mimeType: 'image/png', buffer: DOC }, 0);
+    await upload(page, 'Enviar', { name: 'documento.png', mimeType: 'image/png', buffer: DOC }, 1);
     await page.getByText('Documentos de verificação').first().scrollIntoViewIfNeeded();
     await shot(page, `${p}-21-documentos-enviados`, 500);
     await tapRole(page, 'button', 'Enviar para verificação');
