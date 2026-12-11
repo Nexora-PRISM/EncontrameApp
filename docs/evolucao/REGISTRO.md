@@ -5,6 +5,18 @@ Cada etapa tem commits próprios na branch `evolucao`. Para ver os commits de um
 
 ---
 
+## Ecossistema comercial e Encontra-me NEXT (11/12/2026, branch `evolucao-comercial`)
+
+- Encontra-me Empresas atrás de `EXPO_PUBLIC_ENABLE_COMMERCIAL` (desligada em produção): stories, publicações,
+  carrossel e enquete; página da empresa; Benefícios; Empresas perto de você (lista); Impacto social; Encontra-me
+  Parceiros; Configurações e atividades; portal da empresa com CNPJ e criador de anúncios em 10 etapas; painel
+  `/equipe/comercial`. Regras testadas em `src/lib/comercial`, serviço com demonstração e contrato axios.
+- Entradas só com a chave: menu do Início ("Empresas e benefícios") e Painel da equipe ("Comercial"). Mapa, alertas,
+  notificações e "Pedir ajuda" não foram alterados.
+- Documentação: `comercial/` (14 documentos e SQL proposto, nunca executado na API) e `next/` (19 documentos e 11
+  módulos do Prompt Mestre).
+- Commits: `385fc22`, `c6af23a`, `5cd12c3`, `0f3eb13` e o de documentação final. Detalhes em `comercial/HISTORICO.md`.
+
 ## Link de acompanhamento e assinatura com link para o site (11/12/2026, branch `evolucao-comercial`)
 
 - Link de acompanhamento sem conta: criado só pela própria pessoa, mandado pelo WhatsApp, mostra o deslocamento até a

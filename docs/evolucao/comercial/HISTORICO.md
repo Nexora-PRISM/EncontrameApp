@@ -9,7 +9,12 @@ Tudo na branch `evolucao-comercial` (criada a partir da `evolucao-trajeto`, comm
 | 11/12/2026 | `8d227db` | Correção de tipos e do estado do link (checagem verde) |
 | 11/12/2026 | `385fc22` | Ecossistema comercial: regras, serviço com demonstração, 10 telas, entradas no menu e no Painel da equipe, 506 traduções, testes |
 | 11/12/2026 | `c6af23a` | Correção apontada pela checagem (ref na renderização e estilo do fundo das janelas) e primeiros documentos |
-| 11/12/2026 | (este commit) | Documentação completa desta pasta e do Encontra-me NEXT, resultado dos testes |
+| 11/12/2026 | `5cd12c3` | Documentação desta pasta e do Encontra-me NEXT; teste de fumaça na ordem certa |
+| 11/12/2026 | `0f3eb13` | Polimento visual depois da revisão dos prints; orçamento de desempenho |
+| 11/12/2026 | (último commit da branch) | Resultado final dos testes |
+
+Branch só de revisão: `evolucao-comercial-prints` (prints das telas comerciais gerados pelo GitHub). Não vai para a
+`main` e pode ser apagada pelo dono do app quando não for mais útil.
 
 Backend relacionado: branch `api-node-comercial` da API em Node.js (só o link de acompanhamento; a API comercial não
 foi criada).

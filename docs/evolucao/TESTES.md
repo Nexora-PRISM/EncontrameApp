@@ -1,5 +1,12 @@
 # Relatório de testes
 
+## Ecossistema comercial — branch `evolucao-comercial` (11/12/2026)
+
+Resultado completo em `comercial/TESTES.md`. Resumo: 193 de 193 testes, traduções completas, tipos, lint e build web
+aprovados na checagem do GitHub (depois de uma correção no primeiro envio), 10 telas novas no teste de fumaça (182
+verificações ok; a falha do cartaz "QR" já existia), prints revisados, SQL validado só num banco local descartável.
+Não testado em aparelho, com leitor de tela nem contra API (que não existe).
+
 ## Compartilhar meu trajeto e Sinal de Alerta — branch `evolucao-trajeto` (06/11/2026)
 
 Checagem automática do GitHub no commit `1977b87`: **job verde**, todos os passos (o de formatação continua só
