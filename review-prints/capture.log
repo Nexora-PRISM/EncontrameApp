@@ -1,0 +1,70 @@
+print: light-412-01-next-hub
+print: light-412-02-central-avisos
+print: light-412-03-central-preferencias
+print: light-412-04-central-preferencias-rolado
+print: light-412-05-meus-casos
+print: light-412-06-painel-caso
+print: light-412-07-painel-caso-rolado
+[light-412] aviso: Pedido registrado na demonstração | Protocolo fictício EM-20261211-Q101. Nada foi enviado à equipe; na versão real, a equipe responde por aqui.
+print: light-412-08-painel-pedido
+print: light-412-09-mapa-inteligente
+print: light-412-10-mapa-camadas
+print: light-412-11-assistente
+print: light-412-12-assistente-conversa
+print: light-412-13-transparencia
+print: light-412-14-transparencia-rolado
+print: light-412-15-sobre-instagram
+print: light-412-16-menu-novidades
+print: light-412-17-menu-rodape
+print: light-412-18-locais-mapa
+[light-412] aviso: Cadastro salvo | Complete os dados e envie para verificação.
+print: light-412-19-portal-salvo
+print: light-412-20-documentos-antes
+[light-412] aviso: Faltam documentos | Envie o cartão CNPJ e o documento do responsável antes de enviar.
+print: light-412-21-documentos-enviados
+[light-412] aviso: Faltam documentos | Envie o cartão CNPJ e o documento do responsável antes de enviar.
+[light-412] aviso: Convite registrado só na demonstração | Nenhum e-mail foi enviado.
+print: light-412-22-equipe
+print: light-412-23-beneficios-bloqueado
+print: light-412-24-admin
+passo "admin: aprovar empresa e ver benefícios" parou: locator.click: Timeout 30000ms exceeded.
+print: dark-412-01-next-hub
+print: dark-412-02-central-avisos
+print: dark-412-03-central-preferencias
+print: dark-412-04-central-preferencias-rolado
+print: dark-412-05-meus-casos
+print: dark-412-06-painel-caso
+print: dark-412-07-painel-caso-rolado
+[dark-412] aviso: Pedido registrado na demonstração | Protocolo fictício EM-20261211-Q101. Nada foi enviado à equipe; na versão real, a equipe responde por aqui.
+print: dark-412-08-painel-pedido
+print: dark-412-09-mapa-inteligente
+print: dark-412-10-mapa-camadas
+print: dark-412-11-assistente
+print: dark-412-12-assistente-conversa
+print: dark-412-13-transparencia
+print: dark-412-14-transparencia-rolado
+print: dark-412-15-sobre-instagram
+print: dark-412-16-menu-novidades
+print: dark-412-17-menu-rodape
+print: dark-412-18-locais-mapa
+[dark-412] aviso: Cadastro salvo | Complete os dados e envie para verificação.
+print: dark-412-19-portal-salvo
+print: dark-412-20-documentos-antes
+[dark-412] aviso: Faltam documentos | Envie o cartão CNPJ e o documento do responsável antes de enviar.
+print: dark-412-21-documentos-enviados
+[dark-412] aviso: Faltam documentos | Envie o cartão CNPJ e o documento do responsável antes de enviar.
+[dark-412] aviso: Convite registrado só na demonstração | Nenhum e-mail foi enviado.
+print: dark-412-22-equipe
+print: dark-412-23-beneficios-bloqueado
+print: dark-412-24-admin
+passo "admin: aprovar empresa e ver benefícios" parou: locator.click: Timeout 30000ms exceeded.
+print: light-1280-01-next-hub
+print: light-1280-02-central-avisos
+print: light-1280-05-meus-casos
+print: light-1280-06-painel-caso
+print: light-1280-09-mapa-inteligente
+print: light-1280-11-assistente
+print: light-1280-13-transparencia
+print: light-1280-15-sobre-instagram
+print: light-1280-16-menu-novidades
+print: light-1280-17-menu-rodape
