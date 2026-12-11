@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { type ReactNode, useMemo } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { BrandButton } from '@/components/brand-button';
 import { type BrandColors, Radius } from '@/constants/brand';
@@ -78,16 +78,19 @@ export function ChoiceChips<T extends string>({
   selected,
   onToggle,
   label,
+  inline = false,
 }: {
   options: { value: T; label: string }[];
   selected: readonly T[];
   onToggle: (value: T) => void;
   label: string;
+  /** Uma linha só, que rola para o lado (abas e filtros), em vez de quebrar em várias linhas. */
+  inline?: boolean;
 }) {
   const brand = useBrand();
   const styles = useMemo(() => makeStyles(brand), [brand]);
-  return (
-    <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel={label}>
+  const chips = (
+    <View style={[styles.chips, inline && styles.chipsInline]} accessibilityRole="radiogroup" accessibilityLabel={label}>
       {options.map((option) => {
         const active = selected.includes(option.value);
         return (
@@ -103,6 +106,12 @@ export function ChoiceChips<T extends string>({
         );
       })}
     </View>
+  );
+  if (!inline) return chips;
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+      {chips}
+    </ScrollView>
   );
 }
 
@@ -221,6 +230,7 @@ function makeStyles(brand: BrandColors) {
     placeholderCaption: { fontSize: 15, fontWeight: '700', color: brand.textDark, textAlign: 'center' },
     placeholderNote: { fontSize: 12, color: brand.textMuted, textAlign: 'center' },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+    chipsInline: { flexWrap: 'nowrap', paddingRight: 8 },
     chip: {
       borderRadius: Radius.pill,
       borderWidth: 1,

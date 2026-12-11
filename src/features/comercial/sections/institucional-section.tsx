@@ -7,7 +7,7 @@ import { SettingsGroup, SettingsRow } from '@/components/settings-list';
 import { SupportersGrid } from '@/components/supporters-grid';
 import { openSupporterSite } from '@/features/apoiadores/use-supporter-site';
 import type { ImpactoController, ParceirosController } from '@/features/comercial/institucional.controller';
-import { ChoiceChips, CommercialOff, DemoBadge, DemoNotice, LoadState, makeCommercialStyles } from '@/features/comercial/sections/comercial-ui';
+import { ChoiceChips, CommercialOff, DemoNotice, LoadState, makeCommercialStyles } from '@/features/comercial/sections/comercial-ui';
 import { ORGANIZATION_KIND_LABEL, PARTNER_MODALITY_HINT, PARTNER_MODALITY_LABEL, PROPOSAL_TYPE_LABEL } from '@/lib/comercial/rotulos';
 import { useBrand } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
@@ -33,7 +33,6 @@ export function ImpactoSection({ controller: c }: { controller: ImpactoControlle
       >
         {c.items.map((item) => (
           <View key={item.id} style={shared.card}>
-            {item.demo ? <DemoBadge /> : null}
             <Text style={shared.title}>{item.title}</Text>
             <Text style={shared.body}>{item.summary}</Text>
             <Text style={shared.small}>

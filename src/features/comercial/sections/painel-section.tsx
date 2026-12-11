@@ -9,7 +9,7 @@ import type { PainelController, PainelTab } from '@/features/comercial/painel.co
 import { ChoiceChips, CommercialOff, CompanyAvatar, DemoNotice, LoadState, makeCommercialStyles, StatusPill } from '@/features/comercial/sections/comercial-ui';
 import { PLAN_FEATURES } from '@/lib/comercial/assinaturas';
 import type { CampaignStatus } from '@/lib/comercial/campanhas';
-import type { CompanyStatus } from '@/lib/comercial/empresas';
+import { COMPANY_DOCUMENTS, type CompanyStatus } from '@/lib/comercial/empresas';
 import { formatBRL } from '@/lib/comercial/financeiro';
 import {
   AD_FORMAT_LABEL,
@@ -207,8 +207,8 @@ function CompanyForm({ c, shared, styles }: { c: PainelController; shared: Share
       </View>
 
       <SettingsGroup title={t('Documentos de verificação')} footer={t('O envio de documentos depende da API do portal e ainda não está disponível.')}>
-        {(c.company?.documents ?? []).map((doc) => (
-          <SettingsRow key={doc.kind} icon="file-document-outline" label={t(COMPANY_DOCUMENT_LABEL[doc.kind])} unavailable />
+        {COMPANY_DOCUMENTS.map((kind) => (
+          <SettingsRow key={kind} icon="file-document-outline" label={t(COMPANY_DOCUMENT_LABEL[kind])} unavailable />
         ))}
       </SettingsGroup>
 

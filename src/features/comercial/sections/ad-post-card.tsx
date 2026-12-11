@@ -54,10 +54,12 @@ export function AdPostCard({ ad, handlers }: { ad: SponsoredAd; handlers?: Handl
                 <MaterialCommunityIcons name="check-decagram" size={16} color={brand.blue} accessibilityLabel={t('Empresa verificada')} />
               ) : null}
             </View>
-            <SponsoredTag />
+            <View style={styles.metaRow}>
+              <SponsoredTag />
+              {ad.demo ? <DemoBadge /> : null}
+            </View>
           </View>
         </Pressable>
-        {ad.demo ? <DemoBadge /> : null}
         {!preview ? (
           <Pressable
             onPress={() => handlers?.more(ad)}
@@ -186,7 +188,8 @@ function makeStyles(brand: BrandColors) {
     },
     header: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12 },
     companyRow: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
-    companyText: { flex: 1, gap: 1 },
+    companyText: { flex: 1, gap: 3 },
+    metaRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     nameRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
     name: { flexShrink: 1, fontSize: 15, fontWeight: '700', color: brand.textDark },
     more: { padding: 2 },
