@@ -23,7 +23,7 @@ type Props = {
  */
 export function NexoraSignature({ tone = 'auto', size = 'md', style, linkToSite = true }: Props) {
   const brand = useBrand();
-  const { t } = useT();
+  const t = useT();
   const styles = useMemo(() => makeStyles(brand, tone, size), [brand, tone, size]);
 
   const content = (

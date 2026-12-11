@@ -30,22 +30,24 @@ export function useTripLink(trip: TripView | null) {
   const format = useTripFormat();
   const now = useTicker();
   const buildMessage = useTrackingMessage();
-  const [stored, setStored] = useState<StoredTripLink | null>(null);
+  /** Link lido deste aparelho, junto com o trajeto a que pertence (outro trajeto = nenhum link). */
+  const [loaded, setLoaded] = useState<{ tripId: string; link: StoredTripLink | null } | null>(null);
   const [busy, setBusy] = useState(false);
 
   const tripId = trip?.id ?? null;
   const owner = trip?.role === 'owner';
   const linkCreatedAt = trip?.link?.createdAt ?? null;
+  const stored = owner && loaded && loaded.tripId === tripId ? loaded.link : null;
+  const setStored = (link: StoredTripLink | null) => {
+    if (tripId) setLoaded({ tripId, link });
+  };
 
   useEffect(() => {
     let cancelled = false;
-    if (!tripId || !owner) {
-      setStored(null);
-      return;
-    }
+    if (!tripId || !owner) return;
     void getTripLink(tripId)
       .then((value) => {
-        if (!cancelled) setStored(value);
+        if (!cancelled) setLoaded({ tripId, link: value });
       })
       .catch(() => undefined);
     return () => {

@@ -43,18 +43,16 @@ export function useLiveShare() {
   const [arrivalMinutes, setArrivalMinutes] = useState(String(TRIP_DEFAULT_ARRIVAL_MIN));
   const [error, setError] = useState<string | undefined>();
   const [preparing, setPreparing] = useState(false);
-  const [stored, setStored] = useState<StoredTripLink | null>(null);
+  const [loaded, setLoaded] = useState<{ tripId: string; link: StoredTripLink | null } | null>(null);
   const activeId = active?.id ?? null;
+  const stored = loaded && loaded.tripId === activeId ? loaded.link : null;
 
   useEffect(() => {
     let cancelled = false;
-    if (!activeId) {
-      setStored(null);
-      return;
-    }
+    if (!activeId) return;
     void getTripLink(activeId)
       .then((value) => {
-        if (!cancelled) setStored(value);
+        if (!cancelled) setLoaded({ tripId: activeId, link: value });
       })
       .catch(() => undefined);
     return () => {
@@ -69,7 +67,7 @@ export function useLiveShare() {
     const created = await actions.createLink.mutateAsync(tripId);
     const next = { tripId, token: created.token, createdAt: created.createdAt };
     await saveTripLink(next);
-    setStored(next);
+    setLoaded({ tripId, link: next });
     return trackingLink(next.token, env.webUrl);
   };
 
@@ -114,7 +112,7 @@ export function useLiveShare() {
       if (!view.linkToken) return null;
       const next = { tripId: view.id, token: view.linkToken, createdAt: view.startedAt };
       await saveTripLink(next);
-      setStored(next);
+      setLoaded({ tripId: view.id, link: next });
       await enableTripNotifications().catch(() => undefined);
       await startTripTracking({ tripId: view.id, until: view.shareUntil });
       const url = trackingLink(view.linkToken, env.webUrl);
