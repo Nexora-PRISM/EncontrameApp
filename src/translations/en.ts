@@ -3275,4 +3275,1016 @@ export const en: Readonly<Record<string, string>> = {
     'Follow my trip',
   'Acompanhar trajeto':
     'Follow trip',
+  'Desligar a área comercial para todos?':
+    'Turn off the business area for everyone?',
+  'Ligar a área comercial para todos?':
+    'Turn on the business area for everyone?',
+  'Confirmar a decisão sobre {name}?':
+    'Confirm the decision about {name}?',
+  'Confirmar a decisão sobre "{title}"?':
+    'Confirm the decision about "{title}"?',
+  'Confira os valores do plano.':
+    'Check the plan values.',
+  'Limite de imagens':
+    'Image limit',
+  'Este formato aceita até {count} imagens.':
+    'This format accepts up to {count} images.',
+  'Sem a localização, informe a cidade ou a região.':
+    'Without your location, enter the city or region.',
+  'Informe a cidade ou a região.':
+    'Enter the city or region.',
+  'Demonstração':
+    'Demo',
+  'Numa empresa real, isto abriria {what}. Esta empresa é fictícia.':
+    'For a real business, this would open {what}. This business is fictional.',
+  'o site da empresa':
+    'the business website',
+  'O link abre fora do Encontra-me.':
+    'The link opens outside Encontra-me.',
+  'o WhatsApp da empresa':
+    'the business WhatsApp',
+  'Olá! Encontrei vocês no Encontra-me.':
+    'Hi! I found you on Encontra-me.',
+  'Não foi possível abrir o WhatsApp':
+    'Could not open WhatsApp',
+  'o endereço no app de mapas':
+    'the address in the maps app',
+  'Olá! Quero participar ou apoiar a campanha "{title}".':
+    'Hi! I want to take part in or support the campaign "{title}".',
+  'Escolha o tipo de proposta, o tipo de organização e informe o nome da organização.':
+    'Choose the proposal type and organization type, and enter the organization name.',
+  'Proposta de parceria — Encontra-me Parceiros':
+    'Partnership proposal — Encontra-me Partners',
+  'Organização':
+    'Organization',
+  'Tipo de organização':
+    'Organization type',
+  'Tipo de proposta':
+    'Proposal type',
+  'Num local real, isto abriria o endereço no app de mapas. Este local é fictício.':
+    'For a real place, this would open the address in the maps app. This place is fictional.',
+  'Cadastro salvo':
+    'Registration saved',
+  'As mudanças foram salvas.':
+    'Your changes were saved.',
+  'Complete os dados e envie para verificação.':
+    'Complete the details and send them for verification.',
+  'Salve antes de enviar':
+    'Save before sending',
+  'Há mudanças que ainda não foram salvas.':
+    'There are changes that have not been saved yet.',
+  'Cadastro incompleto':
+    'Incomplete registration',
+  'Complete os campos obrigatórios e envie o logotipo.':
+    'Fill in the required fields and upload the logo.',
+  'Enviar para verificação?':
+    'Send for verification?',
+  'A equipe confere CNPJ, responsável e dados de contato. Enquanto isso, o cadastro não pode ser editado.':
+    'The team checks the CNPJ, the person in charge and the contact details. Meanwhile, the registration cannot be edited.',
+  'Encerrar a campanha?':
+    'End the campaign?',
+  'Ela sai do ar e não pode ser retomada.':
+    'It goes offline and cannot be resumed.',
+  'Olá! Preciso de ajuda com o portal da empresa no Encontra-me.':
+    'Hi! I need help with the business portal on Encontra-me.',
+  'Abrir a página de {name}':
+    'Open {name}\'s page',
+  'Empresa verificada':
+    'Verified business',
+  'Mais opções do anúncio':
+    'More ad options',
+  'Carrossel com {count} imagens':
+    'Carousel with {count} images',
+  'Descurtir':
+    'Unlike',
+  'Curtir':
+    'Like',
+  'Compartilhar':
+    'Share',
+  'Remover dos salvos':
+    'Remove from saved',
+  'Salvar':
+    'Save',
+  'Enquete: {question}':
+    'Poll: {question}',
+  '{count} respostas · a empresa vê só o total, nunca quem respondeu':
+    '{count} answers · the business only sees the total, never who answered',
+  'Empresas':
+    'Businesses',
+  'Campanhas':
+    'Campaigns',
+  'Denúncias':
+    'Reports',
+  'Planos':
+    'Plans',
+  'Financeiro':
+    'Finance',
+  'Aprovar':
+    'Approve',
+  'Pedir correção':
+    'Request correction',
+  'Pedir alterações':
+    'Request changes',
+  'Reprovar':
+    'Reject',
+  'Suspender':
+    'Suspend',
+  'Reativar':
+    'Reactivate',
+  'Anúncio':
+    'Ad',
+  'Benefício':
+    'Benefit',
+  'Ativação comercial':
+    'Business area activation',
+  'Ligada':
+    'On',
+  'Desligada':
+    'Off',
+  'Desligada, nada comercial aparece para as pessoas, mesmo aprovado. Seu papel: {role}.':
+    'While off, nothing commercial is shown to people, even if approved. Your role: {role}.',
+  'Desligar área comercial':
+    'Turn off business area',
+  'Ligar área comercial':
+    'Turn on business area',
+  'Seções do painel':
+    'Panel sections',
+  'Não foi possível carregar.':
+    'Could not load.',
+  'Nenhuma empresa para analisar.':
+    'No businesses to review.',
+  'CNPJ: {cnpj}':
+    'CNPJ: {cnpj}',
+  'Enviado em {date}':
+    'Sent on {date}',
+  'E-mail gratuito: confira com mais cuidado.':
+    'Free email provider: check more carefully.',
+  'Nenhuma campanha enviada.':
+    'No campaigns submitted.',
+  'Nenhuma denúncia.':
+    'No reports.',
+  'Retirar do ar':
+    'Take down',
+  'Retirado':
+    'Taken down',
+  'Mantido':
+    'Kept',
+  'Preço a definir.':
+    'Price to be defined.',
+  '{value} por mês':
+    '{value} per month',
+  '{count} campanhas ativas':
+    '{count} active campaigns',
+  'Preço mensal (R$)':
+    'Monthly price (R$)',
+  'Campanhas ativas':
+    'Active campaigns',
+  'Salvar plano':
+    'Save plan',
+  'Nenhum preço é fixado no código. Recursos de segurança nunca entram em plano pago.':
+    'No price is fixed in the code. Safety features are never part of a paid plan.',
+  'Nenhuma parceria registrada.':
+    'No partnerships recorded.',
+  'Contrato assinado':
+    'Contract signed',
+  'Sem contrato':
+    'No contract',
+  'Marca autorizada':
+    'Brand authorized',
+  'Marca não autorizada':
+    'Brand not authorized',
+  'Aparece na página pública':
+    'Shown on the public page',
+  'Não aparece em público':
+    'Not shown publicly',
+  'Só aparece em público quem tem contrato assinado, marca autorizada e parceria ativa no período.':
+    'Only partners with a signed contract, an authorized brand and an active partnership in the period are shown publicly.',
+  'Nenhum meio de pagamento está ligado. Não há receita, cobrança nem repasse para mostrar.':
+    'No payment method is connected. There is no revenue, billing or payout to show.',
+  'Receitas e cobranças':
+    'Revenue and billing',
+  'Conciliação de pagamentos':
+    'Payment reconciliation',
+  'Nenhuma decisão registrada ainda.':
+    'No decisions recorded yet.',
+  'Anúncios ficam só em Empresas, Benefícios e Empresas perto de você. Nunca em alertas, casos, no mapa, nas notificações ou no "Pedir ajuda".':
+    'Ads only appear in Businesses, Benefits and Businesses near you. Never in alerts, cases, the map, notifications or "Get help".',
+  'Todo anúncio é identificado como "Patrocinado" e passa pela análise da equipe antes de aparecer.':
+    'Every ad is labeled "Sponsored" and is reviewed by the team before it appears.',
+  'Nada de vídeo obrigatório, som automático ou janela que interrompe.':
+    'No forced videos, autoplay sound or interrupting pop-ups.',
+  'Desaparecimentos, alertas e avistamentos nunca viram propaganda.':
+    'Disappearances, alerts and sightings are never used for advertising.',
+  'Anúncios não podem imitar avisos de segurança nem usar o vermelho do "Pedir ajuda".':
+    'Ads cannot imitate safety notices or use the red of "Get help".',
+  'Empresas veem só números somados. Nunca nomes, contatos, localização exata ou quem viu.':
+    'Businesses only see totals. Never names, contacts, exact location or who viewed.',
+  'Não há segmentação por casos, família, idade, saúde, crianças ou localização em segundo plano.':
+    'There is no targeting by cases, family, age, health, children or background location.',
+  'Dados pessoais nunca são vendidos.':
+    'Personal data is never sold.',
+  'Não foi possível carregar sua atividade.':
+    'Could not load your activity.',
+  'Você ainda não salvou anúncios.':
+    'You haven\'t saved any ads yet.',
+  'Você ainda não curtiu anúncios.':
+    'You haven\'t liked any ads yet.',
+  'Você ainda não segue empresas.':
+    'You don\'t follow any businesses yet.',
+  'Você ainda não salvou benefícios.':
+    'You haven\'t saved any benefits yet.',
+  'Sua atividade':
+    'Your activity',
+  'Salvos':
+    'Saved',
+  'Curtidas':
+    'Likes',
+  'Empresas que você segue':
+    'Businesses you follow',
+  'Benefícios salvos':
+    'Saved benefits',
+  'Anúncios':
+    'Ads',
+  'Desligado, você vê anúncios só pela região. Ligado, os interesses que você marcar também contam. Nada mais sobre você é usado.':
+    'Off: you see ads based only on region. On: the interests you select also count. Nothing else about you is used.',
+  'Anúncios por interesses':
+    'Interest-based ads',
+  'Regras de publicidade':
+    'Advertising rules',
+  'Seus interesses':
+    'Your interests',
+  'Não foi possível carregar suas preferências.':
+    'Could not load your preferences.',
+  'Encontra-me':
+    'Encontra-me',
+  'Benefícios':
+    'Benefits',
+  'Empresas perto de você':
+    'Businesses near you',
+  'Impacto social':
+    'Social impact',
+  'Encontra-me Parceiros':
+    'Encontra-me Partners',
+  'Para empresas':
+    'For businesses',
+  'Portal da empresa':
+    'Business portal',
+  'Cadastro, campanhas e resultados.':
+    'Registration, campaigns and results.',
+  'Privacidade':
+    'Privacy',
+  'Seus dados nunca são vendidos':
+    'Your data is never sold',
+  'Empresas recebem só números somados.':
+    'Businesses only receive totals.',
+  'Segurança é sempre gratuita':
+    'Safety is always free',
+  'Alertas, "Pedir ajuda", avistamentos e cadastro de desaparecimento nunca são pagos. Não há assinatura para pessoas.':
+    'Alerts, "Get help", sightings and reporting a disappearance are never paid. There is no subscription for people.',
+  'Válido de {start} até {end}':
+    'Valid from {start} to {end}',
+  '{count} restantes':
+    '{count} left',
+  'Ver regras':
+    'See rules',
+  'Salvar benefício':
+    'Save benefit',
+  '{percent}% de desconto':
+    '{percent}% off',
+  'Quem oferece e cumpre o benefício é a empresa. O Encontra-me confere o cadastro da empresa, mas não vende nada.':
+    'The business offers and honors the benefit. Encontra-me checks the business registration but does not sell anything.',
+  'Denunciar este benefício':
+    'Report this benefit',
+  'Cupons e vantagens de empresas verificadas. É opcional: nenhum recurso de segurança do app depende disto.':
+    'Coupons and perks from verified businesses. It\'s optional: no safety feature of the app depends on this.',
+  'Benefícios fictícios: não valem em nenhuma loja real.':
+    'Fictional benefits: not valid at any real store.',
+  'Filtrar por tipo':
+    'Filter by type',
+  'Não foi possível carregar os benefícios.':
+    'Could not load the benefits.',
+  'Nenhum benefício disponível agora.':
+    'No benefits available right now.',
+  'Benefícios vencidos, esgotados ou denunciados como golpe saem da lista automaticamente.':
+    'Expired, sold-out or scam-reported benefits leave the list automatically.',
+  'A enquete precisa de uma pergunta e de 2 a 4 opções.':
+    'The poll needs a question and 2 to 4 options.',
+  'Escolha o objetivo da campanha.':
+    'Choose the campaign goal.',
+  'Não foi possível carregar o portal.':
+    'Could not load the portal.',
+  'Campanhas ficam disponíveis depois que a empresa é verificada.':
+    'Campaigns become available after the business is verified.',
+  'O plano da empresa não inclui campanhas.':
+    'The business plan does not include campaigns.',
+  'Etapa {n} de {total}':
+    'Step {n} of {total}',
+  'Imagem opcional na campanha interativa.':
+    'Image is optional in an interactive campaign.',
+  'Use imagens verticais (em pé).':
+    'Use vertical (portrait) images.',
+  'Use imagens da sua própria empresa. Até 1,5 MB cada.':
+    'Use images from your own business. Up to 1.5 MB each.',
+  'Remover imagem':
+    'Remove image',
+  'Adicionar imagens':
+    'Add images',
+  'Vídeos ficam para quando a API puder guardar vídeos. Nenhum vídeo toca com som sozinho.':
+    'Videos will come when the API can store them. No video plays sound on its own.',
+  'Título':
+    'Title',
+  'Texto':
+    'Text',
+  'Descrição (opcional)':
+    'Description (optional)',
+  'Enquete':
+    'Poll',
+  'Pergunta':
+    'Question',
+  'Opção {n}':
+    'Option {n}',
+  'Não pergunte dados pessoais, saúde, família ou localização.':
+    'Don\'t ask for personal data, health, family or location.',
+  'Botão de ação':
+    'Action button',
+  'Endereço (https://)':
+    'Address (https://)',
+  'WhatsApp da empresa com DDD':
+    'Business WhatsApp with area code',
+  'Objetivo':
+    'Goal',
+  'UF':
+    'State',
+  'Bairro ou região (opcional)':
+    'Neighborhood or region (optional)',
+  'Raio (opcional)':
+    'Radius (optional)',
+  'Raio em km (1 a {max})':
+    'Radius in km (1 to {max})',
+  'Centro definido (aproximado, cerca de 100 m).':
+    'Center set (approximate, about 100 m).',
+  'Usar minha localização como centro':
+    'Use my location as the center',
+  'Interesses (opcional)':
+    'Interests (optional)',
+  'Interesses':
+    'Interests',
+  'Interesses só valem para quem ligou anúncios por interesses. Não existe segmentação por casos, família, idade, saúde ou crianças.':
+    'Interests only apply to people who turned on interest-based ads. There is no targeting by cases, family, age, health or children.',
+  'Início (DD/MM/AAAA)':
+    'Start (DD/MM/YYYY)',
+  'Fim (DD/MM/AAAA)':
+    'End (DD/MM/YYYY)',
+  'Orçamento total (R$)':
+    'Total budget (R$)',
+  'O valor real depende da tabela de preços que a Nexora Prism ainda vai definir. Nada é cobrado nesta versão.':
+    'The actual amount depends on the price table Nexora Prism will still define. Nothing is charged in this version.',
+  'Assim o anúncio aparece em Empresas.':
+    'This is how the ad appears in Businesses.',
+  'Pronto para enviar':
+    'Ready to send',
+  'A equipe confere o conteúdo, as imagens, o link e a região. Você recebe a resposta no portal. Nada aparece antes da aprovação.':
+    'The team checks the content, images, link and region. You get the answer in the portal. Nothing appears before approval.',
+  'Enviado para análise':
+    'Sent for review',
+  'A equipe pode aprovar, pedir alterações ou reprovar, sempre com o motivo.':
+    'The team may approve, request changes or reject, always with a reason.',
+  'Depois da aprovação':
+    'After approval',
+  'A campanha entra no ar na data de início e sai sozinha no fim. Você pode pausar ou encerrar no portal.':
+    'The campaign goes live on the start date and ends on its own. You can pause or end it in the portal.',
+  'Enquanto a Nexora Prism não ativar a área comercial, nenhum anúncio aparece para as pessoas, mesmo aprovado.':
+    'Until Nexora Prism turns on the business area, no ad is shown to people, even if approved.',
+  'Enviar para análise':
+    'Send for review',
+  'Voltar ao portal':
+    'Back to the portal',
+  'Dado de demonstração, fictício':
+    'Fictional demo data',
+  'Espaço reservado para imagem: {caption}':
+    'Image placeholder: {caption}',
+  'Vídeo de demonstração · {seconds} s · começa sem som':
+    'Demo video · {seconds} s · starts muted',
+  'Imagem de demonstração':
+    'Demo image',
+  'Não foi possível carregar esta empresa.':
+    'Could not load this business.',
+  'Empresa não encontrada.':
+    'Business not found.',
+  'Seguindo':
+    'Following',
+  'Seguir':
+    'Follow',
+  'Como chegar':
+    'Directions',
+  'Site':
+    'Website',
+  'Publicações':
+    'Posts',
+  'Nenhuma publicação no ar agora.':
+    'No posts live right now.',
+  'Denunciar esta empresa':
+    'Report this business',
+  'Perto de você':
+    'Near you',
+  'Configurações e atividades':
+    'Settings and activity',
+  'Publicidade de empresas verificadas, separada do resto do app. Alertas, casos e o "Pedir ajuda" nunca têm anúncios.':
+    'Advertising from verified businesses, kept separate from the rest of the app. Alerts, cases and "Get help" never have ads.',
+  'Empresas, anúncios e números desta área são fictícios, só para demonstrar como vai funcionar.':
+    'Businesses, ads and numbers in this area are fictional, just to show how it will work.',
+  'Stories patrocinados':
+    'Sponsored stories',
+  'Abrir story de {name}':
+    'Open {name}\'s story',
+  'Não foi possível carregar as empresas.':
+    'Could not load the businesses.',
+  'Ainda não há anúncios na sua região.':
+    'There are no ads in your region yet.',
+  'Campanhas de conscientização, prevenção e mobilização comunitária feitas com organizações e empresas apoiadoras.':
+    'Awareness, prevention and community mobilization campaigns run with supporting organizations and businesses.',
+  'Campanhas e números desta tela são fictícios.':
+    'Campaigns and numbers on this screen are fictional.',
+  'Não foi possível carregar as campanhas.':
+    'Could not load the campaigns.',
+  'Nenhuma campanha de impacto no momento.':
+    'No impact campaigns at the moment.',
+  'Organização: {name}':
+    'Organizer: {name}',
+  'Apoio: {names}':
+    'Support: {names}',
+  'Quero participar':
+    'I want to take part',
+  'Resultados só aparecem com a fonte informada. Estimativas são identificadas como estimativas.':
+    'Results only appear with their source. Estimates are labeled as estimates.',
+  'Organizações que apoiam o Encontra-me com contrato e autorização de uso da marca. Apoiar não dá acesso a dados de casos nem de quem usa o app.':
+    'Organizations that support Encontra-me with a contract and brand-use authorization. Supporting does not give access to case data or to data about people who use the app.',
+  'Não foi possível carregar os parceiros.':
+    'Could not load the partners.',
+  'Ainda não há parceiros publicados.':
+    'No partners published yet.',
+  'Organizações fictícias, só para demonstrar a página.':
+    'Fictional organizations, just to demonstrate the page.',
+  'Formas de apoiar':
+    'Ways to support',
+  'Enviar proposta':
+    'Send a proposal',
+  'Nome da organização':
+    'Organization name',
+  'Mensagem (opcional)':
+    'Message (optional)',
+  'Preparar e-mail da proposta':
+    'Prepare the proposal email',
+  'Abre o seu app de e-mail com a proposta pronta. Ela só chega à equipe quando você enviar.':
+    'Opens your email app with the proposal ready. It only reaches the team when you send it.',
+  'Empresas verificadas e serviços úteis da região. Esta lista é separada do mapa de alertas.':
+    'Verified businesses and useful services in the region. This list is separate from the alerts map.',
+  'Locais e endereços fictícios.':
+    'Fictional places and addresses.',
+  'Não foi possível carregar os locais.':
+    'Could not load the places.',
+  'Nenhuma empresa cadastrada na região.':
+    'No businesses registered in the region.',
+  'Serviço útil (nunca é patrocinado)':
+    'Useful service (never sponsored)',
+  'Serviços':
+    'Services',
+  'Ver empresa':
+    'View business',
+  'Complete o cadastro e envie para verificação.':
+    'Complete the registration and send it for verification.',
+  'A equipe está conferindo o cadastro. Você recebe a resposta aqui.':
+    'The team is checking the registration. You\'ll get the answer here.',
+  'Empresa verificada. Você já pode criar campanhas.':
+    'Business verified. You can now create campaigns.',
+  'A equipe pediu correções. Ajuste e envie de novo.':
+    'The team asked for corrections. Adjust and send again.',
+  'O cadastro foi reprovado. Veja o motivo e fale com o suporte se precisar.':
+    'The registration was rejected. See the reason and contact support if needed.',
+  'A empresa está suspensa e nada dela aparece no app. Fale com o suporte.':
+    'The business is suspended and nothing from it appears in the app. Contact support.',
+  'Plano':
+    'Plan',
+  'Portal de demonstração: nada é enviado, cobrado ou publicado de verdade.':
+    'Demo portal: nothing is actually sent, charged or published.',
+  'Seções do portal':
+    'Portal sections',
+  'Cadastre sua empresa para anunciar no Encontra-me. A equipe confere cada cadastro antes de qualquer publicação.':
+    'Register your business to advertise on Encontra-me. The team checks each registration before anything is published.',
+  'Motivo: {reason}':
+    'Reason: {reason}',
+  'Ajuda':
+    'Help',
+  'Abre o seu app de e-mail com a mensagem pronta.':
+    'Opens your email app with the message ready.',
+  'O cadastro está em análise ou suspenso e não pode ser editado agora.':
+    'The registration is under review or suspended and cannot be edited now.',
+  'Dados da empresa':
+    'Business details',
+  'Nome fantasia':
+    'Trade name',
+  'Razão social':
+    'Legal name',
+  'CNPJ':
+    'CNPJ',
+  'Endereço':
+    'Address',
+  'Site (opcional, https://)':
+    'Website (optional, https://)',
+  'Descrição':
+    'Description',
+  'Responsável e contato':
+    'Person in charge and contact',
+  'Nome do responsável':
+    'Name of the person in charge',
+  'E-mail da empresa':
+    'Business email',
+  'Telefone com DDD':
+    'Phone with area code',
+  'Enviar logotipo':
+    'Upload logo',
+  'PNG, JPG ou WebP, até 300 KB. Use só a marca da sua própria empresa.':
+    'PNG, JPG or WebP, up to 300 KB. Use only your own business\'s brand.',
+  'Documentos de verificação':
+    'Verification documents',
+  'O envio de documentos depende da API do portal e ainda não está disponível.':
+    'Document upload depends on the portal API and is not available yet.',
+  'Salvar cadastro':
+    'Save registration',
+  'Enviar para verificação':
+    'Send for verification',
+  'O CNPJ é conferido pela equipe. Nada aparece para as pessoas antes da verificação.':
+    'The team checks the CNPJ. Nothing is shown to people before verification.',
+  'Nova campanha':
+    'New campaign',
+  'Nenhuma campanha ainda.':
+    'No campaigns yet.',
+  'De {start} até {end}':
+    'From {start} to {end}',
+  'Orçamento {value}':
+    'Budget {value}',
+  'Ocultar resultados':
+    'Hide results',
+  'Ver resultados':
+    'See results',
+  'Não foi possível carregar os resultados.':
+    'Could not load the results.',
+  'Impressões':
+    'Impressions',
+  'Alcance':
+    'Reach',
+  'Cliques':
+    'Clicks',
+  'Interações':
+    'Interactions',
+  'Salvamentos':
+    'Saves',
+  'Compartilhamentos':
+    'Shares',
+  'Visitas ao perfil':
+    'Profile visits',
+  'Acessos ao site':
+    'Website visits',
+  'Conversas':
+    'Conversations',
+  'Demonstração: números calculados só com as interações feitas neste aparelho.':
+    'Demo: numbers calculated only from interactions on this device.',
+  '{count} eventos descartados (repetidos, rápidos demais ou automáticos).':
+    '{count} events discarded (repeated, too fast or automated).',
+  'menos de 10 pessoas':
+    'fewer than 10 people',
+  'Você vê só números somados. Nunca nomes, contatos ou localização de quem viu.':
+    'You only see totals. Never names, contacts or location of who viewed.',
+  'Plano {name}':
+    '{name} plan',
+  'Preço a definir pela Nexora Prism.':
+    'Price to be defined by Nexora Prism.',
+  'Até {campaigns} campanhas ativas, {units} unidades e {team} pessoas na equipe.':
+    'Up to {campaigns} active campaigns, {units} locations and {team} team members.',
+  'Pagamentos':
+    'Payments',
+  'Nenhum meio de pagamento está ligado. Nada é cobrado nesta versão.':
+    'No payment method is connected. Nothing is charged in this version.',
+  'Assinatura do plano':
+    'Plan subscription',
+  'Faturas':
+    'Invoices',
+  'Pix, cartão e boleto':
+    'Pix, card and boleto',
+  'Equipe da empresa':
+    'Business team',
+  'Convidar pessoas da empresa':
+    'Invite people from the business',
+  'Opções do anúncio':
+    'Ad options',
+  'Por que estou vendo este anúncio?':
+    'Why am I seeing this ad?',
+  'Denunciar anúncio':
+    'Report ad',
+  '{name} escolheu mostrar este anúncio para a região onde você está ou que você escolheu.':
+    '{name} chose to show this ad in the region where you are or that you selected.',
+  'Se você ligou "anúncios por interesses" em Configurações e atividades, os interesses que você marcou também contam. Fora isso, nada sobre você é usado.':
+    'If you turned on "interest-based ads" in Settings and activity, the interests you selected also count. Apart from that, nothing about you is used.',
+  'Nunca usamos casos, alertas, avistamentos, pessoas que você procura, sua família, sua saúde ou sua localização em segundo plano para escolher anúncios. As empresas veem só números somados, nunca quem viu.':
+    'We never use cases, alerts, sightings, people you are looking for, your family, your health or your background location to choose ads. Businesses only see totals, never who viewed.',
+  'Motivo da denúncia':
+    'Reason for the report',
+  'Detalhes (opcional)':
+    'Details (optional)',
+  'Conte o que aconteceu, sem dados pessoais de ninguém.':
+    'Tell us what happened, without anyone\'s personal data.',
+  'A empresa não fica sabendo quem denunciou.':
+    'The business does not learn who reported it.',
+  'Enviar denúncia':
+    'Send report',
+  'Avançar':
+    'Next',
+  'Num anúncio real, este botão abriria {what}. Esta empresa é fictícia.':
+    'In a real ad, this button would open {what}. This business is fictional.',
+  'O link abre fora do Encontra-me. É publicidade da empresa.':
+    'The link opens outside Encontra-me. It is the business\'s advertising.',
+  'Olá! Vi o anúncio de vocês no Encontra-me.':
+    'Hi! I saw your ad on Encontra-me.',
+  'Escolha o motivo.':
+    'Choose the reason.',
+  'Denúncia registrada só na demonstração':
+    'Report recorded only in the demo',
+  'Nada foi enviado à equipe: os dados desta área são fictícios.':
+    'Nothing was sent to the team: the data in this area is fictional.',
+  'Recebemos sua denúncia':
+    'We received your report',
+  'A equipe vai analisar. Suspeita de golpe tira o conteúdo do ar até a análise. Quem denunciou não é mostrado à empresa.':
+    'The team will review it. Suspected scams are taken down until reviewed. The business is not shown who reported it.',
+  'Denúncia não confirmada':
+    'Report not confirmed',
+  'Não recebemos a confirmação. Tente de novo em alguns instantes.':
+    'We did not receive confirmation. Try again in a moment.',
+  'Empresas e benefícios':
+    'Businesses and benefits',
+  'DEMONSTRAÇÃO':
+    'DEMO',
+  'Patrocinado':
+    'Sponsored',
+  'Verificado':
+    'Verified',
+  'Pendente de correção':
+    'Correction pending',
+  'Reprovado':
+    'Rejected',
+  'Suspenso':
+    'Suspended',
+  'Alimentação':
+    'Food',
+  'Saúde e bem-estar':
+    'Health and wellness',
+  'Educação':
+    'Education',
+  'Comércio':
+    'Retail',
+  'Transporte':
+    'Transportation',
+  'Tecnologia':
+    'Technology',
+  'Organização social':
+    'Social organization',
+  'Cartão CNPJ':
+    'CNPJ card',
+  'Contrato social ou requerimento de empresário':
+    'Articles of incorporation or sole-proprietor registration',
+  'Documento do responsável':
+    'ID of the person in charge',
+  'Comprovante de endereço da empresa':
+    'Proof of business address',
+  'E-mail gratuito: a equipe confere com mais cuidado.':
+    'Free email provider: the team checks more carefully.',
+  'Responsável pela empresa':
+    'Business owner',
+  'Editor de anúncios':
+    'Ad editor',
+  'Somente leitura':
+    'Read only',
+  'Equipe comercial':
+    'Business team',
+  'Equipe de moderação':
+    'Moderation team',
+  'Equipe financeira':
+    'Finance team',
+  'Administração Nexora Prism':
+    'Nexora Prism administration',
+  'Publicação':
+    'Post',
+  'Story':
+    'Story',
+  'Carrossel':
+    'Carousel',
+  'Campanha interativa':
+    'Interactive campaign',
+  'Destaque em "Perto de você"':
+    'Highlight in "Near you"',
+  'Uma imagem com texto, no feed de Empresas.':
+    'One image with text, in the Businesses feed.',
+  'Até 5 imagens verticais em tela cheia, por 24 horas.':
+    'Up to 5 full-screen vertical images, for 24 hours.',
+  'De 2 a 10 imagens que a pessoa passa para o lado.':
+    '2 to 10 images that people swipe through.',
+  'Publicação com uma enquete simples (sem dados pessoais).':
+    'Post with a simple poll (no personal data).',
+  'O endereço aparece em destaque na lista de empresas perto (nunca no mapa de alertas).':
+    'The address is highlighted in the nearby businesses list (never on the alerts map).',
+  'Conhecer a empresa':
+    'Learn about the business',
+  'Acessar promoção':
+    'Open promotion',
+  'Visitar o site':
+    'Visit the website',
+  'Conversar no WhatsApp':
+    'Chat on WhatsApp',
+  'Ver benefício':
+    'See benefit',
+  'Participar':
+    'Take part',
+  'Escreva o título.':
+    'Write the title.',
+  'Título com até 60 letras.':
+    'Title up to 60 characters.',
+  'Escreva o texto do anúncio.':
+    'Write the ad text.',
+  'Texto com até 280 letras.':
+    'Text up to 280 characters.',
+  'Descrição com até 600 letras.':
+    'Description up to 600 characters.',
+  'Adicione pelo menos uma imagem.':
+    'Add at least one image.',
+  'O carrossel precisa de 2 a 10 imagens.':
+    'The carousel needs 2 to 10 images.',
+  'O story aceita até 5 imagens.':
+    'A story accepts up to 5 images.',
+  'Imagens do story precisam ser verticais.':
+    'Story images must be vertical.',
+  'Vídeo com até 30 segundos.':
+    'Video up to 30 seconds.',
+  'Escolha o botão de ação.':
+    'Choose the action button.',
+  'Use um endereço que comece com https://.':
+    'Use an address that starts with https://.',
+  'Informe o WhatsApp com DDD.':
+    'Enter the WhatsApp number with area code.',
+  'Anúncios não podem usar desaparecimentos, alertas ou casos.':
+    'Ads cannot use disappearances, alerts or cases.',
+  'Anúncios não podem imitar avisos de segurança do app.':
+    'Ads cannot imitate the app\'s safety notices.',
+  'Promessas como "grátis", "garantido" ou "100%" serão conferidas pela equipe.':
+    'Claims like "free", "guaranteed" or "100%" will be checked by the team.',
+  'Rascunho':
+    'Draft',
+  'Alterações solicitadas':
+    'Changes requested',
+  'Aprovada':
+    'Approved',
+  'Reprovada':
+    'Rejected',
+  'Agendada':
+    'Scheduled',
+  'Suspensa':
+    'Suspended',
+  'Tornar a marca conhecida':
+    'Brand awareness',
+  'Visitas ao estabelecimento':
+    'Store visits',
+  'Conversas no WhatsApp':
+    'WhatsApp conversations',
+  'Divulgar serviços':
+    'Promote services',
+  'Divulgar promoções':
+    'Promote offers',
+  'Campanha social':
+    'Social campaign',
+  'Divulgar eventos':
+    'Promote events',
+  'Formato':
+    'Format',
+  'Imagens':
+    'Images',
+  'Conteúdo':
+    'Content',
+  'Região':
+    'Region',
+  'Período e orçamento':
+    'Period and budget',
+  'Prévia':
+    'Preview',
+  'Envio':
+    'Submission',
+  'Análise':
+    'Review',
+  'O início não pode ser no passado.':
+    'The start cannot be in the past.',
+  'O fim precisa ser depois do início.':
+    'The end must be after the start.',
+  'A campanha precisa de pelo menos 1 dia.':
+    'The campaign needs at least 1 day.',
+  'A campanha pode durar até 90 dias.':
+    'The campaign can last up to 90 days.',
+  'Orçamento mínimo de R$ 10,00.':
+    'Minimum budget of R$ 10.00.',
+  'Orçamento acima do limite.':
+    'Budget above the limit.',
+  'Use datas no formato DD/MM/AAAA.':
+    'Use dates in the DD/MM/YYYY format.',
+  'Esta segmentação não é permitida.':
+    'This targeting is not allowed.',
+  'Informe o estado, a cidade, a região ou um raio.':
+    'Enter the state, city, region or a radius.',
+  'O raio vai de 1 a 50 km.':
+    'The radius goes from 1 to 50 km.',
+  'Para usar raio, escolha o ponto central.':
+    'To use a radius, choose the center point.',
+  'Interesse inválido.':
+    'Invalid interest.',
+  'Esporte':
+    'Sports',
+  'Cultura':
+    'Culture',
+  'Compras':
+    'Shopping',
+  'Voluntariado':
+    'Volunteering',
+  'Cupom':
+    'Coupon',
+  'Desconto':
+    'Discount',
+  'Oferta':
+    'Offer',
+  'Serviço gratuito':
+    'Free service',
+  'Condição especial':
+    'Special terms',
+  'Promoção por tempo limitado':
+    'Limited-time promotion',
+  'Ainda não começou':
+    'Not started yet',
+  'Disponível':
+    'Available',
+  'Esgotado':
+    'Sold out',
+  'Expirado':
+    'Expired',
+  'Oferta vencida ou indisponível':
+    'Expired or unavailable offer',
+  'Propaganda enganosa':
+    'Misleading advertising',
+  'Conteúdo inadequado':
+    'Inappropriate content',
+  'Suspeita de golpe':
+    'Suspected scam',
+  'Patrocinador institucional':
+    'Institutional sponsor',
+  'Parceiro estratégico':
+    'Strategic partner',
+  'Apoiador social':
+    'Social supporter',
+  'Parceiro tecnológico':
+    'Technology partner',
+  'Parceiro de divulgação':
+    'Outreach partner',
+  'Apoiador de campanhas':
+    'Campaign supporter',
+  'Parceiro regional':
+    'Regional partner',
+  'Apoia a manutenção do Encontra-me como um todo.':
+    'Supports keeping Encontra-me running as a whole.',
+  'Constrói junto ações de longo prazo.':
+    'Builds long-term actions together.',
+  'Apoia a causa com recursos ou voluntariado.':
+    'Supports the cause with resources or volunteering.',
+  'Cede tecnologia, infraestrutura ou conhecimento técnico.':
+    'Provides technology, infrastructure or technical expertise.',
+  'Ajuda a levar o app e as campanhas a mais pessoas.':
+    'Helps bring the app and campaigns to more people.',
+  'Apoia campanhas específicas de prevenção e conscientização.':
+    'Supports specific prevention and awareness campaigns.',
+  'Apoia a presença do Encontra-me numa cidade ou região.':
+    'Supports Encontra-me\'s presence in a city or region.',
+  'Prospecção':
+    'Prospecting',
+  'Em negociação':
+    'In negotiation',
+  'Patrocínio anual':
+    'Annual sponsorship',
+  'Patrocínio de campanhas':
+    'Campaign sponsorship',
+  'Apoio tecnológico':
+    'Technology support',
+  'Financiamento de infraestrutura':
+    'Infrastructure funding',
+  'Expansão regional':
+    'Regional expansion',
+  'Programas de impacto social':
+    'Social impact programs',
+  'Empresa privada':
+    'Private company',
+  'Instituição financeira':
+    'Financial institution',
+  'Fundação':
+    'Foundation',
+  'Instituição pública':
+    'Public institution',
+  'Organização de proteção':
+    'Protection organization',
+  'Empresa de tecnologia':
+    'Technology company',
+  'Operadora de telecomunicações':
+    'Telecom operator',
+  'Instituição de pesquisa':
+    'Research institution',
+  'Organização de responsabilidade social':
+    'Social responsibility organization',
+  'Logotipo na página de parceiros':
+    'Logo on the partners page',
+  'Relatório de impacto':
+    'Impact report',
+  'Menção em campanha':
+    'Mention in a campaign',
+  'Participação em evento':
+    'Participation in an event',
+  'Selo de apoiador':
+    'Supporter badge',
+  'Básico':
+    'Basic',
+  'Pro':
+    'Pro',
+  'Premium':
+    'Premium',
+  'Perfil da empresa':
+    'Business profile',
+  'Fotos':
+    'Photos',
+  'Presença em "Perto de você"':
+    'Presence in "Near you"',
+  'Promoções e benefícios':
+    'Offers and benefits',
+  'Estatísticas':
+    'Statistics',
+  'Campanhas avançadas':
+    'Advanced campaigns',
+  'Várias unidades':
+    'Multiple locations',
+  'Relatórios completos':
+    'Full reports',
+  'Gestão da equipe':
+    'Team management',
+  'O preço não pode ser negativo.':
+    'The price cannot be negative.',
+  'Os limites precisam ser números inteiros (unidades e equipe a partir de 1).':
+    'Limits must be whole numbers (locations and team from 1).',
+  'Todo plano inclui o perfil da empresa.':
+    'Every plan includes the business profile.',
+  'Comercial':
+    'Business',
+  'Empresas, campanhas, denúncias, planos, parceiros e histórico.':
+    'Businesses, campaigns, reports, plans, partners and history.',
+  'Anúncio não encontrado.':
+    'Ad not found.',
+  'Período da campanha terminou.':
+    'The campaign period has ended.',
+  'Seu papel na equipe não permite esta ação.':
+    'Your team role does not allow this action.',
+  'Escreva a justificativa (pelo menos 10 letras).':
+    'Write the justification (at least 10 characters).',
+  'Cadastre a empresa primeiro.':
+    'Register the business first.',
+  'Seu papel na empresa não permite esta ação.':
+    'Your role in the business does not allow this action.',
+  'Campanha não encontrada.':
+    'Campaign not found.',
+  'Opção inválida.':
+    'Invalid option.',
+  'Benefício não encontrado.':
+    'Benefit not found.',
+  'Dados alterados: envie de novo para verificação.':
+    'Details changed: send for verification again.',
+  'Complete o cadastro (todos os campos obrigatórios e o logotipo) antes de enviar.':
+    'Complete the registration (all required fields and the logo) before sending.',
+  'Este cadastro não pode ser enviado agora.':
+    'This registration cannot be sent now.',
+  'Confira a região da campanha.':
+    'Check the campaign region.',
+  'Esta ação é da equipe.':
+    'This action belongs to the team.',
+  'A empresa precisa estar verificada para enviar campanhas.':
+    'The business must be verified to submit campaigns.',
+  'Confira o conteúdo do anúncio.':
+    'Check the ad content.',
+  'Confira o período e o orçamento.':
+    'Check the period and budget.',
+  'O plano da empresa chegou ao limite de campanhas ativas.':
+    'The business plan has reached its active campaign limit.',
+  'Esta ação não vale para o estado atual da campanha.':
+    'This action does not apply to the campaign\'s current status.',
+  'Esta ação não vale para o estado atual da empresa.':
+    'This action does not apply to the business\'s current status.',
+  'Empresa suspensa pela equipe.':
+    'Business suspended by the team.',
+  'Denúncia não encontrada.':
+    'Report not found.',
 };

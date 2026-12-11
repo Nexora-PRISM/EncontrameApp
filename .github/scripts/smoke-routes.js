@@ -36,6 +36,23 @@ const SUPPORTER_ROUTES = [
   { path: '/equipe/apoiadores', expect: 'Marca Exemplo E' },
 ];
 
+/**
+ * Atualização futura (ecossistema comercial, EXPO_PUBLIC_ENABLE_COMMERCIAL): empresas, benefícios, impacto,
+ * parceiros, portal da empresa e painel da equipe, todos com dados fictícios marcados como DEMONSTRAÇÃO.
+ */
+const COMMERCIAL_ROUTES = [
+  { path: '/empresas', expect: 'Padaria Pão da Praça' },
+  { path: '/empresas/c1', expect: 'Café da manhã completo' },
+  { path: '/beneficios', expect: '10% no café da manhã' },
+  { path: '/empresas/locais', expect: 'Ponto de informação' },
+  { path: '/impacto', expect: 'Semana de prevenção nas escolas' },
+  { path: '/parceiros', expect: 'Formas de apoiar' },
+  { path: '/configuracoes-e-atividades', expect: 'Sua atividade' },
+  { path: '/empresas/painel', expect: 'Cadastre sua empresa para anunciar' },
+  { path: '/empresas/painel/nova', expect: 'Cadastre a empresa primeiro' },
+  { path: '/equipe/comercial', expect: 'Ativação comercial' },
+];
+
 /** Central de Inteligência: rotas abertas. */
 const CENTRAL_PUBLIC_ROUTES = [
   { path: '/pista-confidencial?caso=p2', expect: 'O que você sabe' },
@@ -145,6 +162,9 @@ async function check(page, errors, label, route, expect) {
 
     // Nossos apoiadores: telas e cadastro pelo Painel da equipe, até aparecer na página pública.
     for (const route of SUPPORTER_ROUTES) await check(page, errors, route.path, route.path, route.expect);
+
+    // Ecossistema comercial (atualização futura): telas abrem com os dados de demonstração.
+    for (const route of COMMERCIAL_ROUTES) await check(page, errors, route.path, route.path, route.expect);
     const acceptDialog = (dialog) => void dialog.accept().catch(() => undefined);
     page.on('dialog', acceptDialog);
     try {

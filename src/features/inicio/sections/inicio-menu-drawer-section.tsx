@@ -263,6 +263,17 @@ export function InicioMenuDrawerSection({ controller }: InicioMenuDrawerSectionP
               },
             ]
           : []),
+        ...(env.commercialEnabled
+          ? [
+              {
+                key: 'businesses',
+                label: t('Empresas e benefícios'),
+                icon: 'storefront-outline' as const,
+                color: brand.categoryAdult,
+                onPress: controller.goToBusinesses,
+              },
+            ]
+          : []),
       ],
     },
     {

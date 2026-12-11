@@ -23,6 +23,10 @@ const PROTECTED_PREFIXES = [
   '/central-tecnica',
   // Evolução: compartilhar trajeto (inclusive o convite, que só se aceita com conta).
   '/trajeto',
+  // Atualização futura (ecossistema comercial): portal da empresa e atividade da conta. Empresas, benefícios,
+  // impacto e parceiros continuam abertos, sem conta.
+  '/empresas/painel',
+  '/configuracoes-e-atividades',
 ] as const;
 
 /** Destinos internos permitidos após o login (protegidas + início). */

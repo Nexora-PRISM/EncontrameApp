@@ -128,6 +128,8 @@ export function useHomeShellController() {
     goToIdSheets: () => goTo(() => router.push('/ficha' as Href)),
     /** Nossos apoiadores (EXPO_PUBLIC_ENABLE_SUPPORTERS). */
     goToSupporters: () => goTo(() => router.push('/apoiadores' as Href)),
+    /** Atualização futura: Empresas e benefícios (EXPO_PUBLIC_ENABLE_COMMERCIAL, desligado em produção). */
+    goToBusinesses: () => goTo(() => router.push('/empresas' as Href)),
     /** Evolução: Encontra-me Vision (rede de câmeras participantes). */
     goToVision: () => goTo(() => router.push('/vision' as Href)),
     /** Evolução: pista confidencial (Central de Inteligência, ambiente público). */

@@ -84,6 +84,7 @@ jobs:
           EXPO_PUBLIC_ENABLE_CONFIDENTIAL_TIPS: 'true'
           EXPO_PUBLIC_ENABLE_SUPPORTERS: 'true'
           EXPO_PUBLIC_ENABLE_TRIP_SHARING: 'true'
+          EXPO_PUBLIC_ENABLE_COMMERCIAL: 'true'
           EXPO_PUBLIC_WEB_URL: 'https://encontrame.nexoraprism.com.br'
 
       - name: Prints das telas (celular, claro e escuro)

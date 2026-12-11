@@ -41,6 +41,9 @@ export function useEquipeController() {
     /** Nossos apoiadores: cadastro, publicação e ordem das marcas (EXPO_PUBLIC_ENABLE_SUPPORTERS). */
     supportersEnabled: env.supportersEnabled,
     goToSupporters: () => router.push('/equipe/apoiadores' as Href),
+    /** Atualização futura: painel do ecossistema comercial (EXPO_PUBLIC_ENABLE_COMMERCIAL). */
+    commercialEnabled: env.commercialEnabled,
+    goToCommercial: () => router.push('/equipe/comercial' as Href),
     /** Sinais de Alerta de trajeto compartilhado (EXPO_PUBLIC_ENABLE_TRIP_SHARING). */
     tripSharingEnabled: env.tripSharingEnabled,
     goToTripAlerts: () => router.push('/equipe/trajetos' as Href),

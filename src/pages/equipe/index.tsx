@@ -51,14 +51,24 @@ export default function EquipePage() {
                 />
               ) : null}
             </SettingsGroup>
-            {c.supportersEnabled ? (
+            {c.supportersEnabled || c.commercialEnabled ? (
               <SettingsGroup title={t('Institucional')}>
-                <SettingsRow
-                  icon="handshake-outline"
-                  label={t('Nossos apoiadores')}
-                  description={t('Cadastrar marcas, confirmar a autorização, publicar e ordenar.')}
-                  onPress={c.goToSupporters}
-                />
+                {c.supportersEnabled ? (
+                  <SettingsRow
+                    icon="handshake-outline"
+                    label={t('Nossos apoiadores')}
+                    description={t('Cadastrar marcas, confirmar a autorização, publicar e ordenar.')}
+                    onPress={c.goToSupporters}
+                  />
+                ) : null}
+                {c.commercialEnabled ? (
+                  <SettingsRow
+                    icon="storefront-outline"
+                    label={t('Comercial')}
+                    description={t('Empresas, campanhas, denúncias, planos, parceiros e histórico.')}
+                    onPress={c.goToCommercial}
+                  />
+                ) : null}
               </SettingsGroup>
             ) : null}
             <View style={styles.caseBox}>

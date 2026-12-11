@@ -3294,4 +3294,1016 @@ export const es: Readonly<Record<string, string>> = {
     'Sigue mi trayecto',
   'Acompanhar trajeto':
     'Seguir trayecto',
+  'Desligar a área comercial para todos?':
+    '¿Desactivar el área comercial para todos?',
+  'Ligar a área comercial para todos?':
+    '¿Activar el área comercial para todos?',
+  'Confirmar a decisão sobre {name}?':
+    '¿Confirmar la decisión sobre {name}?',
+  'Confirmar a decisão sobre "{title}"?':
+    '¿Confirmar la decisión sobre "{title}"?',
+  'Confira os valores do plano.':
+    'Revisa los valores del plan.',
+  'Limite de imagens':
+    'Límite de imágenes',
+  'Este formato aceita até {count} imagens.':
+    'Este formato acepta hasta {count} imágenes.',
+  'Sem a localização, informe a cidade ou a região.':
+    'Sin la ubicación, indica la ciudad o la región.',
+  'Informe a cidade ou a região.':
+    'Indica la ciudad o la región.',
+  'Demonstração':
+    'Demostración',
+  'Numa empresa real, isto abriria {what}. Esta empresa é fictícia.':
+    'En una empresa real, esto abriría {what}. Esta empresa es ficticia.',
+  'o site da empresa':
+    'el sitio de la empresa',
+  'O link abre fora do Encontra-me.':
+    'El enlace se abre fuera de Encontra-me.',
+  'o WhatsApp da empresa':
+    'el WhatsApp de la empresa',
+  'Olá! Encontrei vocês no Encontra-me.':
+    '¡Hola! Los encontré en Encontra-me.',
+  'Não foi possível abrir o WhatsApp':
+    'No fue posible abrir WhatsApp',
+  'o endereço no app de mapas':
+    'la dirección en la app de mapas',
+  'Olá! Quero participar ou apoiar a campanha "{title}".':
+    '¡Hola! Quiero participar o apoyar la campaña "{title}".',
+  'Escolha o tipo de proposta, o tipo de organização e informe o nome da organização.':
+    'Elige el tipo de propuesta y de organización, e indica el nombre de la organización.',
+  'Proposta de parceria — Encontra-me Parceiros':
+    'Propuesta de alianza — Encontra-me Socios',
+  'Organização':
+    'Organización',
+  'Tipo de organização':
+    'Tipo de organización',
+  'Tipo de proposta':
+    'Tipo de propuesta',
+  'Num local real, isto abriria o endereço no app de mapas. Este local é fictício.':
+    'En un lugar real, esto abriría la dirección en la app de mapas. Este lugar es ficticio.',
+  'Cadastro salvo':
+    'Registro guardado',
+  'As mudanças foram salvas.':
+    'Los cambios se guardaron.',
+  'Complete os dados e envie para verificação.':
+    'Completa los datos y envíalos a verificación.',
+  'Salve antes de enviar':
+    'Guarda antes de enviar',
+  'Há mudanças que ainda não foram salvas.':
+    'Hay cambios que todavía no se guardaron.',
+  'Cadastro incompleto':
+    'Registro incompleto',
+  'Complete os campos obrigatórios e envie o logotipo.':
+    'Completa los campos obligatorios y sube el logotipo.',
+  'Enviar para verificação?':
+    '¿Enviar a verificación?',
+  'A equipe confere CNPJ, responsável e dados de contato. Enquanto isso, o cadastro não pode ser editado.':
+    'El equipo revisa el CNPJ, el responsable y los datos de contacto. Mientras tanto, el registro no se puede editar.',
+  'Encerrar a campanha?':
+    '¿Finalizar la campaña?',
+  'Ela sai do ar e não pode ser retomada.':
+    'Sale del aire y no se puede reanudar.',
+  'Olá! Preciso de ajuda com o portal da empresa no Encontra-me.':
+    '¡Hola! Necesito ayuda con el portal de empresas de Encontra-me.',
+  'Abrir a página de {name}':
+    'Abrir la página de {name}',
+  'Empresa verificada':
+    'Empresa verificada',
+  'Mais opções do anúncio':
+    'Más opciones del anuncio',
+  'Carrossel com {count} imagens':
+    'Carrusel con {count} imágenes',
+  'Descurtir':
+    'Ya no me gusta',
+  'Curtir':
+    'Me gusta',
+  'Compartilhar':
+    'Compartir',
+  'Remover dos salvos':
+    'Quitar de guardados',
+  'Salvar':
+    'Guardar',
+  'Enquete: {question}':
+    'Encuesta: {question}',
+  '{count} respostas · a empresa vê só o total, nunca quem respondeu':
+    '{count} respuestas · la empresa solo ve el total, nunca quién respondió',
+  'Empresas':
+    'Empresas',
+  'Campanhas':
+    'Campañas',
+  'Denúncias':
+    'Denuncias',
+  'Planos':
+    'Planes',
+  'Financeiro':
+    'Finanzas',
+  'Aprovar':
+    'Aprobar',
+  'Pedir correção':
+    'Pedir corrección',
+  'Pedir alterações':
+    'Pedir cambios',
+  'Reprovar':
+    'Rechazar',
+  'Suspender':
+    'Suspender',
+  'Reativar':
+    'Reactivar',
+  'Anúncio':
+    'Anuncio',
+  'Benefício':
+    'Beneficio',
+  'Ativação comercial':
+    'Activación comercial',
+  'Ligada':
+    'Activada',
+  'Desligada':
+    'Desactivada',
+  'Desligada, nada comercial aparece para as pessoas, mesmo aprovado. Seu papel: {role}.':
+    'Desactivada, nada comercial aparece para las personas, aunque esté aprobado. Tu rol: {role}.',
+  'Desligar área comercial':
+    'Desactivar área comercial',
+  'Ligar área comercial':
+    'Activar área comercial',
+  'Seções do painel':
+    'Secciones del panel',
+  'Não foi possível carregar.':
+    'No fue posible cargar.',
+  'Nenhuma empresa para analisar.':
+    'Ninguna empresa para revisar.',
+  'CNPJ: {cnpj}':
+    'CNPJ: {cnpj}',
+  'Enviado em {date}':
+    'Enviado el {date}',
+  'E-mail gratuito: confira com mais cuidado.':
+    'Correo gratuito: revisa con más cuidado.',
+  'Nenhuma campanha enviada.':
+    'Ninguna campaña enviada.',
+  'Nenhuma denúncia.':
+    'Ninguna denuncia.',
+  'Retirar do ar':
+    'Retirar',
+  'Retirado':
+    'Retirado',
+  'Mantido':
+    'Mantenido',
+  'Preço a definir.':
+    'Precio por definir.',
+  '{value} por mês':
+    '{value} al mes',
+  '{count} campanhas ativas':
+    '{count} campañas activas',
+  'Preço mensal (R$)':
+    'Precio mensual (R$)',
+  'Campanhas ativas':
+    'Campañas activas',
+  'Salvar plano':
+    'Guardar plan',
+  'Nenhum preço é fixado no código. Recursos de segurança nunca entram em plano pago.':
+    'Ningún precio está fijado en el código. Las funciones de seguridad nunca entran en un plan pago.',
+  'Nenhuma parceria registrada.':
+    'Ninguna alianza registrada.',
+  'Contrato assinado':
+    'Contrato firmado',
+  'Sem contrato':
+    'Sin contrato',
+  'Marca autorizada':
+    'Marca autorizada',
+  'Marca não autorizada':
+    'Marca no autorizada',
+  'Aparece na página pública':
+    'Aparece en la página pública',
+  'Não aparece em público':
+    'No aparece en público',
+  'Só aparece em público quem tem contrato assinado, marca autorizada e parceria ativa no período.':
+    'Solo aparece en público quien tiene contrato firmado, marca autorizada y alianza activa en el período.',
+  'Nenhum meio de pagamento está ligado. Não há receita, cobrança nem repasse para mostrar.':
+    'Ningún medio de pago está conectado. No hay ingresos, cobros ni transferencias para mostrar.',
+  'Receitas e cobranças':
+    'Ingresos y cobros',
+  'Conciliação de pagamentos':
+    'Conciliación de pagos',
+  'Nenhuma decisão registrada ainda.':
+    'Ninguna decisión registrada todavía.',
+  'Anúncios ficam só em Empresas, Benefícios e Empresas perto de você. Nunca em alertas, casos, no mapa, nas notificações ou no "Pedir ajuda".':
+    'Los anuncios solo aparecen en Empresas, Beneficios y Empresas cerca de ti. Nunca en alertas, casos, el mapa, las notificaciones ni en "Pedir ayuda".',
+  'Todo anúncio é identificado como "Patrocinado" e passa pela análise da equipe antes de aparecer.':
+    'Todo anuncio se identifica como "Patrocinado" y pasa por la revisión del equipo antes de aparecer.',
+  'Nada de vídeo obrigatório, som automático ou janela que interrompe.':
+    'Nada de videos obligatorios, sonido automático ni ventanas que interrumpen.',
+  'Desaparecimentos, alertas e avistamentos nunca viram propaganda.':
+    'Las desapariciones, alertas y avistamientos nunca se convierten en publicidad.',
+  'Anúncios não podem imitar avisos de segurança nem usar o vermelho do "Pedir ajuda".':
+    'Los anuncios no pueden imitar avisos de seguridad ni usar el rojo de "Pedir ayuda".',
+  'Empresas veem só números somados. Nunca nomes, contatos, localização exata ou quem viu.':
+    'Las empresas solo ven totales. Nunca nombres, contactos, ubicación exacta ni quién vio.',
+  'Não há segmentação por casos, família, idade, saúde, crianças ou localização em segundo plano.':
+    'No hay segmentación por casos, familia, edad, salud, niños ni ubicación en segundo plano.',
+  'Dados pessoais nunca são vendidos.':
+    'Los datos personales nunca se venden.',
+  'Não foi possível carregar sua atividade.':
+    'No fue posible cargar tu actividad.',
+  'Você ainda não salvou anúncios.':
+    'Todavía no guardaste anuncios.',
+  'Você ainda não curtiu anúncios.':
+    'Todavía no te gustó ningún anuncio.',
+  'Você ainda não segue empresas.':
+    'Todavía no sigues empresas.',
+  'Você ainda não salvou benefícios.':
+    'Todavía no guardaste beneficios.',
+  'Sua atividade':
+    'Tu actividad',
+  'Salvos':
+    'Guardados',
+  'Curtidas':
+    'Me gusta',
+  'Empresas que você segue':
+    'Empresas que sigues',
+  'Benefícios salvos':
+    'Beneficios guardados',
+  'Anúncios':
+    'Anuncios',
+  'Desligado, você vê anúncios só pela região. Ligado, os interesses que você marcar também contam. Nada mais sobre você é usado.':
+    'Desactivado: ves anuncios solo por región. Activado: los intereses que marques también cuentan. No se usa nada más sobre ti.',
+  'Anúncios por interesses':
+    'Anuncios por intereses',
+  'Regras de publicidade':
+    'Reglas de publicidad',
+  'Seus interesses':
+    'Tus intereses',
+  'Não foi possível carregar suas preferências.':
+    'No fue posible cargar tus preferencias.',
+  'Encontra-me':
+    'Encontra-me',
+  'Benefícios':
+    'Beneficios',
+  'Empresas perto de você':
+    'Empresas cerca de ti',
+  'Impacto social':
+    'Impacto social',
+  'Encontra-me Parceiros':
+    'Encontra-me Socios',
+  'Para empresas':
+    'Para empresas',
+  'Portal da empresa':
+    'Portal de la empresa',
+  'Cadastro, campanhas e resultados.':
+    'Registro, campañas y resultados.',
+  'Privacidade':
+    'Privacidad',
+  'Seus dados nunca são vendidos':
+    'Tus datos nunca se venden',
+  'Empresas recebem só números somados.':
+    'Las empresas solo reciben totales.',
+  'Segurança é sempre gratuita':
+    'La seguridad siempre es gratuita',
+  'Alertas, "Pedir ajuda", avistamentos e cadastro de desaparecimento nunca são pagos. Não há assinatura para pessoas.':
+    'Las alertas, "Pedir ayuda", los avistamientos y el registro de desapariciones nunca se cobran. No hay suscripción para personas.',
+  'Válido de {start} até {end}':
+    'Válido del {start} al {end}',
+  '{count} restantes':
+    'Quedan {count}',
+  'Ver regras':
+    'Ver reglas',
+  'Salvar benefício':
+    'Guardar beneficio',
+  '{percent}% de desconto':
+    '{percent}% de descuento',
+  'Quem oferece e cumpre o benefício é a empresa. O Encontra-me confere o cadastro da empresa, mas não vende nada.':
+    'Quien ofrece y cumple el beneficio es la empresa. Encontra-me revisa el registro de la empresa, pero no vende nada.',
+  'Denunciar este benefício':
+    'Denunciar este beneficio',
+  'Cupons e vantagens de empresas verificadas. É opcional: nenhum recurso de segurança do app depende disto.':
+    'Cupones y ventajas de empresas verificadas. Es opcional: ninguna función de seguridad de la app depende de esto.',
+  'Benefícios fictícios: não valem em nenhuma loja real.':
+    'Beneficios ficticios: no valen en ninguna tienda real.',
+  'Filtrar por tipo':
+    'Filtrar por tipo',
+  'Não foi possível carregar os benefícios.':
+    'No fue posible cargar los beneficios.',
+  'Nenhum benefício disponível agora.':
+    'Ningún beneficio disponible ahora.',
+  'Benefícios vencidos, esgotados ou denunciados como golpe saem da lista automaticamente.':
+    'Los beneficios vencidos, agotados o denunciados como estafa salen de la lista automáticamente.',
+  'A enquete precisa de uma pergunta e de 2 a 4 opções.':
+    'La encuesta necesita una pregunta y de 2 a 4 opciones.',
+  'Escolha o objetivo da campanha.':
+    'Elige el objetivo de la campaña.',
+  'Não foi possível carregar o portal.':
+    'No fue posible cargar el portal.',
+  'Campanhas ficam disponíveis depois que a empresa é verificada.':
+    'Las campañas quedan disponibles después de verificar la empresa.',
+  'O plano da empresa não inclui campanhas.':
+    'El plan de la empresa no incluye campañas.',
+  'Etapa {n} de {total}':
+    'Paso {n} de {total}',
+  'Imagem opcional na campanha interativa.':
+    'Imagen opcional en la campaña interactiva.',
+  'Use imagens verticais (em pé).':
+    'Usa imágenes verticales.',
+  'Use imagens da sua própria empresa. Até 1,5 MB cada.':
+    'Usa imágenes de tu propia empresa. Hasta 1,5 MB cada una.',
+  'Remover imagem':
+    'Quitar imagen',
+  'Adicionar imagens':
+    'Agregar imágenes',
+  'Vídeos ficam para quando a API puder guardar vídeos. Nenhum vídeo toca com som sozinho.':
+    'Los videos quedan para cuando la API pueda guardarlos. Ningún video suena solo.',
+  'Título':
+    'Título',
+  'Texto':
+    'Texto',
+  'Descrição (opcional)':
+    'Descripción (opcional)',
+  'Enquete':
+    'Encuesta',
+  'Pergunta':
+    'Pregunta',
+  'Opção {n}':
+    'Opción {n}',
+  'Não pergunte dados pessoais, saúde, família ou localização.':
+    'No preguntes datos personales, salud, familia ni ubicación.',
+  'Botão de ação':
+    'Botón de acción',
+  'Endereço (https://)':
+    'Dirección (https://)',
+  'WhatsApp da empresa com DDD':
+    'WhatsApp de la empresa con código de área',
+  'Objetivo':
+    'Objetivo',
+  'UF':
+    'Estado',
+  'Bairro ou região (opcional)':
+    'Barrio o región (opcional)',
+  'Raio (opcional)':
+    'Radio (opcional)',
+  'Raio em km (1 a {max})':
+    'Radio en km (1 a {max})',
+  'Centro definido (aproximado, cerca de 100 m).':
+    'Centro definido (aproximado, unos 100 m).',
+  'Usar minha localização como centro':
+    'Usar mi ubicación como centro',
+  'Interesses (opcional)':
+    'Intereses (opcional)',
+  'Interesses':
+    'Intereses',
+  'Interesses só valem para quem ligou anúncios por interesses. Não existe segmentação por casos, família, idade, saúde ou crianças.':
+    'Los intereses solo valen para quien activó anuncios por intereses. No existe segmentación por casos, familia, edad, salud ni niños.',
+  'Início (DD/MM/AAAA)':
+    'Inicio (DD/MM/AAAA)',
+  'Fim (DD/MM/AAAA)':
+    'Fin (DD/MM/AAAA)',
+  'Orçamento total (R$)':
+    'Presupuesto total (R$)',
+  'O valor real depende da tabela de preços que a Nexora Prism ainda vai definir. Nada é cobrado nesta versão.':
+    'El valor real depende de la tabla de precios que Nexora Prism todavía va a definir. No se cobra nada en esta versión.',
+  'Assim o anúncio aparece em Empresas.':
+    'Así aparece el anuncio en Empresas.',
+  'Pronto para enviar':
+    'Listo para enviar',
+  'A equipe confere o conteúdo, as imagens, o link e a região. Você recebe a resposta no portal. Nada aparece antes da aprovação.':
+    'El equipo revisa el contenido, las imágenes, el enlace y la región. Recibes la respuesta en el portal. Nada aparece antes de la aprobación.',
+  'Enviado para análise':
+    'Enviado a revisión',
+  'A equipe pode aprovar, pedir alterações ou reprovar, sempre com o motivo.':
+    'El equipo puede aprobar, pedir cambios o rechazar, siempre con el motivo.',
+  'Depois da aprovação':
+    'Después de la aprobación',
+  'A campanha entra no ar na data de início e sai sozinha no fim. Você pode pausar ou encerrar no portal.':
+    'La campaña se publica en la fecha de inicio y termina sola al final. Puedes pausarla o finalizarla en el portal.',
+  'Enquanto a Nexora Prism não ativar a área comercial, nenhum anúncio aparece para as pessoas, mesmo aprovado.':
+    'Mientras Nexora Prism no active el área comercial, ningún anuncio aparece para las personas, aunque esté aprobado.',
+  'Enviar para análise':
+    'Enviar a revisión',
+  'Voltar ao portal':
+    'Volver al portal',
+  'Dado de demonstração, fictício':
+    'Dato de demostración, ficticio',
+  'Espaço reservado para imagem: {caption}':
+    'Espacio reservado para imagen: {caption}',
+  'Vídeo de demonstração · {seconds} s · começa sem som':
+    'Video de demostración · {seconds} s · empieza sin sonido',
+  'Imagem de demonstração':
+    'Imagen de demostración',
+  'Não foi possível carregar esta empresa.':
+    'No fue posible cargar esta empresa.',
+  'Empresa não encontrada.':
+    'Empresa no encontrada.',
+  'Seguindo':
+    'Siguiendo',
+  'Seguir':
+    'Seguir',
+  'Como chegar':
+    'Cómo llegar',
+  'Site':
+    'Sitio',
+  'Publicações':
+    'Publicaciones',
+  'Nenhuma publicação no ar agora.':
+    'Ninguna publicación activa ahora.',
+  'Denunciar esta empresa':
+    'Denunciar esta empresa',
+  'Perto de você':
+    'Cerca de ti',
+  'Configurações e atividades':
+    'Configuración y actividad',
+  'Publicidade de empresas verificadas, separada do resto do app. Alertas, casos e o "Pedir ajuda" nunca têm anúncios.':
+    'Publicidad de empresas verificadas, separada del resto de la app. Las alertas, los casos y "Pedir ayuda" nunca tienen anuncios.',
+  'Empresas, anúncios e números desta área são fictícios, só para demonstrar como vai funcionar.':
+    'Las empresas, los anuncios y los números de esta área son ficticios, solo para mostrar cómo va a funcionar.',
+  'Stories patrocinados':
+    'Historias patrocinadas',
+  'Abrir story de {name}':
+    'Abrir la historia de {name}',
+  'Não foi possível carregar as empresas.':
+    'No fue posible cargar las empresas.',
+  'Ainda não há anúncios na sua região.':
+    'Todavía no hay anuncios en tu región.',
+  'Campanhas de conscientização, prevenção e mobilização comunitária feitas com organizações e empresas apoiadoras.':
+    'Campañas de concienciación, prevención y movilización comunitaria hechas con organizaciones y empresas que apoyan.',
+  'Campanhas e números desta tela são fictícios.':
+    'Las campañas y los números de esta pantalla son ficticios.',
+  'Não foi possível carregar as campanhas.':
+    'No fue posible cargar las campañas.',
+  'Nenhuma campanha de impacto no momento.':
+    'Ninguna campaña de impacto por el momento.',
+  'Organização: {name}':
+    'Organización: {name}',
+  'Apoio: {names}':
+    'Apoyo: {names}',
+  'Quero participar':
+    'Quiero participar',
+  'Resultados só aparecem com a fonte informada. Estimativas são identificadas como estimativas.':
+    'Los resultados solo aparecen con la fuente indicada. Las estimaciones se identifican como estimaciones.',
+  'Organizações que apoiam o Encontra-me com contrato e autorização de uso da marca. Apoiar não dá acesso a dados de casos nem de quem usa o app.':
+    'Organizaciones que apoyan Encontra-me con contrato y autorización de uso de la marca. Apoyar no da acceso a datos de casos ni de quienes usan la app.',
+  'Não foi possível carregar os parceiros.':
+    'No fue posible cargar los socios.',
+  'Ainda não há parceiros publicados.':
+    'Todavía no hay socios publicados.',
+  'Organizações fictícias, só para demonstrar a página.':
+    'Organizaciones ficticias, solo para mostrar la página.',
+  'Formas de apoiar':
+    'Formas de apoyar',
+  'Enviar proposta':
+    'Enviar propuesta',
+  'Nome da organização':
+    'Nombre de la organización',
+  'Mensagem (opcional)':
+    'Mensaje (opcional)',
+  'Preparar e-mail da proposta':
+    'Preparar el correo de la propuesta',
+  'Abre o seu app de e-mail com a proposta pronta. Ela só chega à equipe quando você enviar.':
+    'Abre tu app de correo con la propuesta lista. Solo llega al equipo cuando la envías.',
+  'Empresas verificadas e serviços úteis da região. Esta lista é separada do mapa de alertas.':
+    'Empresas verificadas y servicios útiles de la región. Esta lista está separada del mapa de alertas.',
+  'Locais e endereços fictícios.':
+    'Lugares y direcciones ficticios.',
+  'Não foi possível carregar os locais.':
+    'No fue posible cargar los lugares.',
+  'Nenhuma empresa cadastrada na região.':
+    'Ninguna empresa registrada en la región.',
+  'Serviço útil (nunca é patrocinado)':
+    'Servicio útil (nunca es patrocinado)',
+  'Serviços':
+    'Servicios',
+  'Ver empresa':
+    'Ver empresa',
+  'Complete o cadastro e envie para verificação.':
+    'Completa el registro y envíalo a verificación.',
+  'A equipe está conferindo o cadastro. Você recebe a resposta aqui.':
+    'El equipo está revisando el registro. Recibirás la respuesta aquí.',
+  'Empresa verificada. Você já pode criar campanhas.':
+    'Empresa verificada. Ya puedes crear campañas.',
+  'A equipe pediu correções. Ajuste e envie de novo.':
+    'El equipo pidió correcciones. Ajusta y envía de nuevo.',
+  'O cadastro foi reprovado. Veja o motivo e fale com o suporte se precisar.':
+    'El registro fue rechazado. Mira el motivo y habla con soporte si lo necesitas.',
+  'A empresa está suspensa e nada dela aparece no app. Fale com o suporte.':
+    'La empresa está suspendida y nada de ella aparece en la app. Habla con soporte.',
+  'Plano':
+    'Plan',
+  'Portal de demonstração: nada é enviado, cobrado ou publicado de verdade.':
+    'Portal de demostración: nada se envía, cobra ni publica de verdad.',
+  'Seções do portal':
+    'Secciones del portal',
+  'Cadastre sua empresa para anunciar no Encontra-me. A equipe confere cada cadastro antes de qualquer publicação.':
+    'Registra tu empresa para anunciar en Encontra-me. El equipo revisa cada registro antes de cualquier publicación.',
+  'Motivo: {reason}':
+    'Motivo: {reason}',
+  'Ajuda':
+    'Ayuda',
+  'Abre o seu app de e-mail com a mensagem pronta.':
+    'Abre tu app de correo con el mensaje listo.',
+  'O cadastro está em análise ou suspenso e não pode ser editado agora.':
+    'El registro está en revisión o suspendido y no se puede editar ahora.',
+  'Dados da empresa':
+    'Datos de la empresa',
+  'Nome fantasia':
+    'Nombre comercial',
+  'Razão social':
+    'Razón social',
+  'CNPJ':
+    'CNPJ',
+  'Endereço':
+    'Dirección',
+  'Site (opcional, https://)':
+    'Sitio (opcional, https://)',
+  'Descrição':
+    'Descripción',
+  'Responsável e contato':
+    'Responsable y contacto',
+  'Nome do responsável':
+    'Nombre del responsable',
+  'E-mail da empresa':
+    'Correo de la empresa',
+  'Telefone com DDD':
+    'Teléfono con código de área',
+  'Enviar logotipo':
+    'Subir logotipo',
+  'PNG, JPG ou WebP, até 300 KB. Use só a marca da sua própria empresa.':
+    'PNG, JPG o WebP, hasta 300 KB. Usa solo la marca de tu propia empresa.',
+  'Documentos de verificação':
+    'Documentos de verificación',
+  'O envio de documentos depende da API do portal e ainda não está disponível.':
+    'El envío de documentos depende de la API del portal y todavía no está disponible.',
+  'Salvar cadastro':
+    'Guardar registro',
+  'Enviar para verificação':
+    'Enviar a verificación',
+  'O CNPJ é conferido pela equipe. Nada aparece para as pessoas antes da verificação.':
+    'El equipo revisa el CNPJ. Nada aparece para las personas antes de la verificación.',
+  'Nova campanha':
+    'Nueva campaña',
+  'Nenhuma campanha ainda.':
+    'Ninguna campaña todavía.',
+  'De {start} até {end}':
+    'Del {start} al {end}',
+  'Orçamento {value}':
+    'Presupuesto {value}',
+  'Ocultar resultados':
+    'Ocultar resultados',
+  'Ver resultados':
+    'Ver resultados',
+  'Não foi possível carregar os resultados.':
+    'No fue posible cargar los resultados.',
+  'Impressões':
+    'Impresiones',
+  'Alcance':
+    'Alcance',
+  'Cliques':
+    'Clics',
+  'Interações':
+    'Interacciones',
+  'Salvamentos':
+    'Guardados',
+  'Compartilhamentos':
+    'Veces compartido',
+  'Visitas ao perfil':
+    'Visitas al perfil',
+  'Acessos ao site':
+    'Visitas al sitio',
+  'Conversas':
+    'Conversaciones',
+  'Demonstração: números calculados só com as interações feitas neste aparelho.':
+    'Demostración: números calculados solo con las interacciones hechas en este dispositivo.',
+  '{count} eventos descartados (repetidos, rápidos demais ou automáticos).':
+    '{count} eventos descartados (repetidos, demasiado rápidos o automáticos).',
+  'menos de 10 pessoas':
+    'menos de 10 personas',
+  'Você vê só números somados. Nunca nomes, contatos ou localização de quem viu.':
+    'Solo ves totales. Nunca nombres, contactos ni ubicación de quién vio.',
+  'Plano {name}':
+    'Plan {name}',
+  'Preço a definir pela Nexora Prism.':
+    'Precio por definir por Nexora Prism.',
+  'Até {campaigns} campanhas ativas, {units} unidades e {team} pessoas na equipe.':
+    'Hasta {campaigns} campañas activas, {units} unidades y {team} personas en el equipo.',
+  'Pagamentos':
+    'Pagos',
+  'Nenhum meio de pagamento está ligado. Nada é cobrado nesta versão.':
+    'Ningún medio de pago está conectado. No se cobra nada en esta versión.',
+  'Assinatura do plano':
+    'Suscripción al plan',
+  'Faturas':
+    'Facturas',
+  'Pix, cartão e boleto':
+    'Pix, tarjeta y boleto',
+  'Equipe da empresa':
+    'Equipo de la empresa',
+  'Convidar pessoas da empresa':
+    'Invitar personas de la empresa',
+  'Opções do anúncio':
+    'Opciones del anuncio',
+  'Por que estou vendo este anúncio?':
+    '¿Por qué veo este anuncio?',
+  'Denunciar anúncio':
+    'Denunciar anuncio',
+  '{name} escolheu mostrar este anúncio para a região onde você está ou que você escolheu.':
+    '{name} eligió mostrar este anuncio en la región donde estás o que elegiste.',
+  'Se você ligou "anúncios por interesses" em Configurações e atividades, os interesses que você marcou também contam. Fora isso, nada sobre você é usado.':
+    'Si activaste "anuncios por intereses" en Configuración y actividad, los intereses que marcaste también cuentan. Fuera de eso, no se usa nada sobre ti.',
+  'Nunca usamos casos, alertas, avistamentos, pessoas que você procura, sua família, sua saúde ou sua localização em segundo plano para escolher anúncios. As empresas veem só números somados, nunca quem viu.':
+    'Nunca usamos casos, alertas, avistamientos, personas que buscas, tu familia, tu salud ni tu ubicación en segundo plano para elegir anuncios. Las empresas solo ven totales, nunca quién vio.',
+  'Motivo da denúncia':
+    'Motivo de la denuncia',
+  'Detalhes (opcional)':
+    'Detalles (opcional)',
+  'Conte o que aconteceu, sem dados pessoais de ninguém.':
+    'Cuenta qué pasó, sin datos personales de nadie.',
+  'A empresa não fica sabendo quem denunciou.':
+    'La empresa no sabe quién denunció.',
+  'Enviar denúncia':
+    'Enviar denuncia',
+  'Avançar':
+    'Avanzar',
+  'Num anúncio real, este botão abriria {what}. Esta empresa é fictícia.':
+    'En un anuncio real, este botón abriría {what}. Esta empresa es ficticia.',
+  'O link abre fora do Encontra-me. É publicidade da empresa.':
+    'El enlace se abre fuera de Encontra-me. Es publicidad de la empresa.',
+  'Olá! Vi o anúncio de vocês no Encontra-me.':
+    '¡Hola! Vi su anuncio en Encontra-me.',
+  'Escolha o motivo.':
+    'Elige el motivo.',
+  'Denúncia registrada só na demonstração':
+    'Denuncia registrada solo en la demostración',
+  'Nada foi enviado à equipe: os dados desta área são fictícios.':
+    'No se envió nada al equipo: los datos de esta área son ficticios.',
+  'Recebemos sua denúncia':
+    'Recibimos tu denuncia',
+  'A equipe vai analisar. Suspeita de golpe tira o conteúdo do ar até a análise. Quem denunciou não é mostrado à empresa.':
+    'El equipo lo va a revisar. La sospecha de estafa retira el contenido hasta la revisión. A la empresa no se le muestra quién denunció.',
+  'Denúncia não confirmada':
+    'Denuncia no confirmada',
+  'Não recebemos a confirmação. Tente de novo em alguns instantes.':
+    'No recibimos la confirmación. Intenta de nuevo en unos instantes.',
+  'Empresas e benefícios':
+    'Empresas y beneficios',
+  'DEMONSTRAÇÃO':
+    'DEMOSTRACIÓN',
+  'Patrocinado':
+    'Patrocinado',
+  'Verificado':
+    'Verificado',
+  'Pendente de correção':
+    'Corrección pendiente',
+  'Reprovado':
+    'Rechazado',
+  'Suspenso':
+    'Suspendido',
+  'Alimentação':
+    'Alimentación',
+  'Saúde e bem-estar':
+    'Salud y bienestar',
+  'Educação':
+    'Educación',
+  'Comércio':
+    'Comercio',
+  'Transporte':
+    'Transporte',
+  'Tecnologia':
+    'Tecnología',
+  'Organização social':
+    'Organización social',
+  'Cartão CNPJ':
+    'Tarjeta CNPJ',
+  'Contrato social ou requerimento de empresário':
+    'Contrato social o registro de empresario',
+  'Documento do responsável':
+    'Documento del responsable',
+  'Comprovante de endereço da empresa':
+    'Comprobante de domicilio de la empresa',
+  'E-mail gratuito: a equipe confere com mais cuidado.':
+    'Correo gratuito: el equipo revisa con más cuidado.',
+  'Responsável pela empresa':
+    'Responsable de la empresa',
+  'Editor de anúncios':
+    'Editor de anuncios',
+  'Somente leitura':
+    'Solo lectura',
+  'Equipe comercial':
+    'Equipo comercial',
+  'Equipe de moderação':
+    'Equipo de moderación',
+  'Equipe financeira':
+    'Equipo financiero',
+  'Administração Nexora Prism':
+    'Administración Nexora Prism',
+  'Publicação':
+    'Publicación',
+  'Story':
+    'Historia',
+  'Carrossel':
+    'Carrusel',
+  'Campanha interativa':
+    'Campaña interactiva',
+  'Destaque em "Perto de você"':
+    'Destacado en "Cerca de ti"',
+  'Uma imagem com texto, no feed de Empresas.':
+    'Una imagen con texto, en el feed de Empresas.',
+  'Até 5 imagens verticais em tela cheia, por 24 horas.':
+    'Hasta 5 imágenes verticales en pantalla completa, por 24 horas.',
+  'De 2 a 10 imagens que a pessoa passa para o lado.':
+    'De 2 a 10 imágenes que la persona desliza.',
+  'Publicação com uma enquete simples (sem dados pessoais).':
+    'Publicación con una encuesta simple (sin datos personales).',
+  'O endereço aparece em destaque na lista de empresas perto (nunca no mapa de alertas).':
+    'La dirección aparece destacada en la lista de empresas cercanas (nunca en el mapa de alertas).',
+  'Conhecer a empresa':
+    'Conocer la empresa',
+  'Acessar promoção':
+    'Ver promoción',
+  'Visitar o site':
+    'Visitar el sitio',
+  'Conversar no WhatsApp':
+    'Conversar por WhatsApp',
+  'Ver benefício':
+    'Ver beneficio',
+  'Participar':
+    'Participar',
+  'Escreva o título.':
+    'Escribe el título.',
+  'Título com até 60 letras.':
+    'Título de hasta 60 caracteres.',
+  'Escreva o texto do anúncio.':
+    'Escribe el texto del anuncio.',
+  'Texto com até 280 letras.':
+    'Texto de hasta 280 caracteres.',
+  'Descrição com até 600 letras.':
+    'Descripción de hasta 600 caracteres.',
+  'Adicione pelo menos uma imagem.':
+    'Agrega al menos una imagen.',
+  'O carrossel precisa de 2 a 10 imagens.':
+    'El carrusel necesita de 2 a 10 imágenes.',
+  'O story aceita até 5 imagens.':
+    'La historia acepta hasta 5 imágenes.',
+  'Imagens do story precisam ser verticais.':
+    'Las imágenes de la historia deben ser verticales.',
+  'Vídeo com até 30 segundos.':
+    'Video de hasta 30 segundos.',
+  'Escolha o botão de ação.':
+    'Elige el botón de acción.',
+  'Use um endereço que comece com https://.':
+    'Usa una dirección que empiece con https://.',
+  'Informe o WhatsApp com DDD.':
+    'Indica el WhatsApp con código de área.',
+  'Anúncios não podem usar desaparecimentos, alertas ou casos.':
+    'Los anuncios no pueden usar desapariciones, alertas ni casos.',
+  'Anúncios não podem imitar avisos de segurança do app.':
+    'Los anuncios no pueden imitar los avisos de seguridad de la app.',
+  'Promessas como "grátis", "garantido" ou "100%" serão conferidas pela equipe.':
+    'Promesas como "gratis", "garantizado" o "100%" serán revisadas por el equipo.',
+  'Rascunho':
+    'Borrador',
+  'Alterações solicitadas':
+    'Cambios solicitados',
+  'Aprovada':
+    'Aprobada',
+  'Reprovada':
+    'Rechazada',
+  'Agendada':
+    'Programada',
+  'Suspensa':
+    'Suspendida',
+  'Tornar a marca conhecida':
+    'Dar a conocer la marca',
+  'Visitas ao estabelecimento':
+    'Visitas al local',
+  'Conversas no WhatsApp':
+    'Conversaciones por WhatsApp',
+  'Divulgar serviços':
+    'Divulgar servicios',
+  'Divulgar promoções':
+    'Divulgar promociones',
+  'Campanha social':
+    'Campaña social',
+  'Divulgar eventos':
+    'Divulgar eventos',
+  'Formato':
+    'Formato',
+  'Imagens':
+    'Imágenes',
+  'Conteúdo':
+    'Contenido',
+  'Região':
+    'Región',
+  'Período e orçamento':
+    'Período y presupuesto',
+  'Prévia':
+    'Vista previa',
+  'Envio':
+    'Envío',
+  'Análise':
+    'Revisión',
+  'O início não pode ser no passado.':
+    'El inicio no puede ser en el pasado.',
+  'O fim precisa ser depois do início.':
+    'El fin debe ser después del inicio.',
+  'A campanha precisa de pelo menos 1 dia.':
+    'La campaña necesita al menos 1 día.',
+  'A campanha pode durar até 90 dias.':
+    'La campaña puede durar hasta 90 días.',
+  'Orçamento mínimo de R$ 10,00.':
+    'Presupuesto mínimo de R$ 10,00.',
+  'Orçamento acima do limite.':
+    'Presupuesto por encima del límite.',
+  'Use datas no formato DD/MM/AAAA.':
+    'Usa fechas en el formato DD/MM/AAAA.',
+  'Esta segmentação não é permitida.':
+    'Esta segmentación no está permitida.',
+  'Informe o estado, a cidade, a região ou um raio.':
+    'Indica el estado, la ciudad, la región o un radio.',
+  'O raio vai de 1 a 50 km.':
+    'El radio va de 1 a 50 km.',
+  'Para usar raio, escolha o ponto central.':
+    'Para usar radio, elige el punto central.',
+  'Interesse inválido.':
+    'Interés inválido.',
+  'Esporte':
+    'Deporte',
+  'Cultura':
+    'Cultura',
+  'Compras':
+    'Compras',
+  'Voluntariado':
+    'Voluntariado',
+  'Cupom':
+    'Cupón',
+  'Desconto':
+    'Descuento',
+  'Oferta':
+    'Oferta',
+  'Serviço gratuito':
+    'Servicio gratuito',
+  'Condição especial':
+    'Condición especial',
+  'Promoção por tempo limitado':
+    'Promoción por tiempo limitado',
+  'Ainda não começou':
+    'Todavía no empezó',
+  'Disponível':
+    'Disponible',
+  'Esgotado':
+    'Agotado',
+  'Expirado':
+    'Vencido',
+  'Oferta vencida ou indisponível':
+    'Oferta vencida o no disponible',
+  'Propaganda enganosa':
+    'Publicidad engañosa',
+  'Conteúdo inadequado':
+    'Contenido inapropiado',
+  'Suspeita de golpe':
+    'Sospecha de estafa',
+  'Patrocinador institucional':
+    'Patrocinador institucional',
+  'Parceiro estratégico':
+    'Socio estratégico',
+  'Apoiador social':
+    'Apoyo social',
+  'Parceiro tecnológico':
+    'Socio tecnológico',
+  'Parceiro de divulgação':
+    'Socio de difusión',
+  'Apoiador de campanhas':
+    'Apoyo a campañas',
+  'Parceiro regional':
+    'Socio regional',
+  'Apoia a manutenção do Encontra-me como um todo.':
+    'Apoya el mantenimiento de Encontra-me en su conjunto.',
+  'Constrói junto ações de longo prazo.':
+    'Construye acciones de largo plazo en conjunto.',
+  'Apoia a causa com recursos ou voluntariado.':
+    'Apoya la causa con recursos o voluntariado.',
+  'Cede tecnologia, infraestrutura ou conhecimento técnico.':
+    'Aporta tecnología, infraestructura o conocimiento técnico.',
+  'Ajuda a levar o app e as campanhas a mais pessoas.':
+    'Ayuda a llevar la app y las campañas a más personas.',
+  'Apoia campanhas específicas de prevenção e conscientização.':
+    'Apoya campañas específicas de prevención y concienciación.',
+  'Apoia a presença do Encontra-me numa cidade ou região.':
+    'Apoya la presencia de Encontra-me en una ciudad o región.',
+  'Prospecção':
+    'Prospección',
+  'Em negociação':
+    'En negociación',
+  'Patrocínio anual':
+    'Patrocinio anual',
+  'Patrocínio de campanhas':
+    'Patrocinio de campañas',
+  'Apoio tecnológico':
+    'Apoyo tecnológico',
+  'Financiamento de infraestrutura':
+    'Financiamiento de infraestructura',
+  'Expansão regional':
+    'Expansión regional',
+  'Programas de impacto social':
+    'Programas de impacto social',
+  'Empresa privada':
+    'Empresa privada',
+  'Instituição financeira':
+    'Institución financiera',
+  'Fundação':
+    'Fundación',
+  'Instituição pública':
+    'Institución pública',
+  'Organização de proteção':
+    'Organización de protección',
+  'Empresa de tecnologia':
+    'Empresa de tecnología',
+  'Operadora de telecomunicações':
+    'Operadora de telecomunicaciones',
+  'Instituição de pesquisa':
+    'Institución de investigación',
+  'Organização de responsabilidade social':
+    'Organización de responsabilidad social',
+  'Logotipo na página de parceiros':
+    'Logotipo en la página de socios',
+  'Relatório de impacto':
+    'Informe de impacto',
+  'Menção em campanha':
+    'Mención en campaña',
+  'Participação em evento':
+    'Participación en un evento',
+  'Selo de apoiador':
+    'Sello de apoyo',
+  'Básico':
+    'Básico',
+  'Pro':
+    'Pro',
+  'Premium':
+    'Premium',
+  'Perfil da empresa':
+    'Perfil de la empresa',
+  'Fotos':
+    'Fotos',
+  'Presença em "Perto de você"':
+    'Presencia en "Cerca de ti"',
+  'Promoções e benefícios':
+    'Promociones y beneficios',
+  'Estatísticas':
+    'Estadísticas',
+  'Campanhas avançadas':
+    'Campañas avanzadas',
+  'Várias unidades':
+    'Varias unidades',
+  'Relatórios completos':
+    'Informes completos',
+  'Gestão da equipe':
+    'Gestión del equipo',
+  'O preço não pode ser negativo.':
+    'El precio no puede ser negativo.',
+  'Os limites precisam ser números inteiros (unidades e equipe a partir de 1).':
+    'Los límites deben ser números enteros (unidades y equipo desde 1).',
+  'Todo plano inclui o perfil da empresa.':
+    'Todo plan incluye el perfil de la empresa.',
+  'Comercial':
+    'Comercial',
+  'Empresas, campanhas, denúncias, planos, parceiros e histórico.':
+    'Empresas, campañas, denuncias, planes, socios e historial.',
+  'Anúncio não encontrado.':
+    'Anuncio no encontrado.',
+  'Período da campanha terminou.':
+    'El período de la campaña terminó.',
+  'Seu papel na equipe não permite esta ação.':
+    'Tu rol en el equipo no permite esta acción.',
+  'Escreva a justificativa (pelo menos 10 letras).':
+    'Escribe la justificación (al menos 10 caracteres).',
+  'Cadastre a empresa primeiro.':
+    'Registra la empresa primero.',
+  'Seu papel na empresa não permite esta ação.':
+    'Tu rol en la empresa no permite esta acción.',
+  'Campanha não encontrada.':
+    'Campaña no encontrada.',
+  'Opção inválida.':
+    'Opción inválida.',
+  'Benefício não encontrado.':
+    'Beneficio no encontrado.',
+  'Dados alterados: envie de novo para verificação.':
+    'Datos modificados: envía de nuevo a verificación.',
+  'Complete o cadastro (todos os campos obrigatórios e o logotipo) antes de enviar.':
+    'Completa el registro (todos los campos obligatorios y el logotipo) antes de enviar.',
+  'Este cadastro não pode ser enviado agora.':
+    'Este registro no se puede enviar ahora.',
+  'Confira a região da campanha.':
+    'Revisa la región de la campaña.',
+  'Esta ação é da equipe.':
+    'Esta acción es del equipo.',
+  'A empresa precisa estar verificada para enviar campanhas.':
+    'La empresa debe estar verificada para enviar campañas.',
+  'Confira o conteúdo do anúncio.':
+    'Revisa el contenido del anuncio.',
+  'Confira o período e o orçamento.':
+    'Revisa el período y el presupuesto.',
+  'O plano da empresa chegou ao limite de campanhas ativas.':
+    'El plan de la empresa llegó al límite de campañas activas.',
+  'Esta ação não vale para o estado atual da campanha.':
+    'Esta acción no aplica al estado actual de la campaña.',
+  'Esta ação não vale para o estado atual da empresa.':
+    'Esta acción no aplica al estado actual de la empresa.',
+  'Empresa suspensa pela equipe.':
+    'Empresa suspendida por el equipo.',
+  'Denúncia não encontrada.':
+    'Denuncia no encontrada.',
 };

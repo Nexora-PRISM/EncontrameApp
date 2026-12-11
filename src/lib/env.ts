@@ -3,6 +3,8 @@
  * Só variáveis com prefixo EXPO_PUBLIC_ ficam disponíveis no bundle do app.
  * Fonte: env da máquina / Netlify, depois `.env.local` / `.env.production` (ver AGENTS.md).
  */
+import { commercialAreaEnabled } from '@/lib/comercial/ativacao';
+
 export const env = {
   /**
    * Quando true, os services usam os repositórios mockados (sem depender da API).
@@ -123,6 +125,13 @@ export const env = {
   tripSharingEnabled:
     process.env.EXPO_PUBLIC_ENABLE_TRIP_SHARING === 'true' ||
     (__DEV__ && process.env.EXPO_PUBLIC_ENABLE_TRIP_SHARING !== 'false'),
+  /**
+   * Ecossistema comercial (Empresas e benefícios, Parceiros, Impacto social, portal da empresa e painel comercial da
+   * equipe). Em desenvolvimento fica ligado com dados de DEMONSTRAÇÃO; em produção só com
+   * EXPO_PUBLIC_ENABLE_COMMERCIAL=true, depois da API, da revisão jurídica e da decisão comercial da Nexora Prism.
+   * Mesmo ligado, nada patrocinado vai ao ar sem a ativação comercial no servidor (docs/evolucao/comercial).
+   */
+  commercialEnabled: commercialAreaEnabled(process.env.EXPO_PUBLIC_ENABLE_COMMERCIAL, __DEV__),
   /**
    * Endereço público do app web (ex.: https://encontrame.nexoraprism.com.br), sem barra no fim.
    * Quando preenchido, o texto de divulgação de um caso inclui o link da página dele.

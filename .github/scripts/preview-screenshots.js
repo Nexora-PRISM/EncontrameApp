@@ -96,6 +96,15 @@ async function run(scheme) {
       ['/acompanhar/demoAcompanharTrajetoExemplo2026', '31b-acompanhar-link'],
       ['/trajeto/convite/DEMQ2TRAJETX', '32-trajeto-convite'],
       ['/equipe/trajetos', '33-equipe-trajetos'],
+      ['/empresas', '40-empresas'],
+      ['/empresas/c1', '41-empresa'],
+      ['/beneficios', '42-beneficios'],
+      ['/empresas/locais', '43-empresas-perto'],
+      ['/impacto', '44-impacto'],
+      ['/parceiros', '45-parceiros'],
+      ['/configuracoes-e-atividades', '46-configuracoes-e-atividades'],
+      ['/empresas/painel', '47-portal-empresa'],
+      ['/equipe/comercial', '48-equipe-comercial'],
     ]) {
       await page.goto(`${base}${route}`, { waitUntil: 'domcontentloaded' });
       await shot(page, `${scheme}-${name}`, 2000);
