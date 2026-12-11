@@ -1,6 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useMemo, useRef } from 'react';
-import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, type ViewToken } from 'react-native';
+import { useMemo } from 'react';
+import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ContentShell } from '@/components/content-shell';
 import { ScreenHeader } from '@/components/screen-header';
@@ -10,9 +10,9 @@ import { AdPostCard } from '@/features/comercial/sections/ad-post-card';
 import { CommercialOff, CompanyAvatar, DemoNotice, LoadState } from '@/features/comercial/sections/comercial-ui';
 import { AdOptionsSheet, ReportSheet, WhyAdSheet } from '@/features/comercial/sections/sheets';
 import { StoryViewer } from '@/features/comercial/sections/story-viewer';
+import { trackAdImpressions } from '@/features/comercial/use-ad-actions';
 import { useBrand } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
-import type { SponsoredAd } from '@/services/comercial/comercial.types';
 
 type Props = { controller: EmpresasController };
 
@@ -23,14 +23,6 @@ export function EmpresasFeedSection({ controller: c }: Props) {
   const t = useT();
   const brand = useBrand();
   const styles = useMemo(() => makeStyles(brand), [brand]);
-  // A FlatList exige a mesma função de visibilidade durante toda a vida da lista.
-  const seenRef = useRef(c.ads.seen);
-  const onViewable = useRef(({ changed }: { changed: ViewToken[] }) => {
-    for (const token of changed) {
-      if (token.isViewable && token.item) seenRef.current(token.item as SponsoredAd);
-    }
-  }).current;
-
   // Só dois atalhos na tela; o resto (impacto, parceiros, atividade, portal) fica em "Configurações e atividades".
   const shortcuts: { key: string; icon: keyof typeof MaterialCommunityIcons.glyphMap; label: string; onPress: () => void }[] = [
     { key: 'benefits', icon: 'ticket-percent-outline', label: t('Benefícios'), onPress: c.go.benefits },
@@ -120,7 +112,7 @@ export function EmpresasFeedSection({ controller: c }: Props) {
           </ContentShell>
         )}
         viewabilityConfig={VIEWABILITY}
-        onViewableItemsChanged={onViewable}
+        onViewableItemsChanged={trackAdImpressions}
         refreshControl={<RefreshControl refreshing={c.refreshing} onRefresh={c.retry} tintColor={brand.orange} />}
         contentContainerStyle={styles.list}
       />

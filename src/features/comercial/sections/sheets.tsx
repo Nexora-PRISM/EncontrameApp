@@ -144,7 +144,7 @@ export function ReportSheet({ report }: { report: ReportController }) {
 function makeStyles(brand: BrandColors) {
   return StyleSheet.create({
     flex: { flex: 1, justifyContent: 'flex-end' },
-    overlay: { ...StyleSheet.absoluteFillObject, backgroundColor: brand.overlay },
+    overlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: brand.overlay },
     panel: {
       maxHeight: '85%',
       backgroundColor: brand.surface,

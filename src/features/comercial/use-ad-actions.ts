@@ -1,6 +1,7 @@
 import { isAxiosError } from 'axios';
 import * as Linking from 'expo-linking';
 import { type Href, useRouter } from 'expo-router';
+import type { ViewToken } from 'react-native';
 
 import { isSafeHttpsUrl } from '@/lib/comercial/empresas';
 import { confirmAction, showAlert } from '@/lib/dialog';
@@ -22,6 +23,17 @@ export function commercialFail(error: unknown) {
     return;
   }
   if (!isAxiosError(error)) showAlert(tr('Não foi possível concluir'), tr('Tente de novo em alguns instantes.'));
+}
+
+/**
+ * Impressões da lista de anúncios. Função fixa (fora do componente), porque a FlatList não aceita trocar o
+ * `onViewableItemsChanged`; a própria lista só avisa depois de metade do anúncio ficar 1 s na tela.
+ */
+export function trackAdImpressions({ changed }: { changed: ViewToken[] }) {
+  for (const token of changed) {
+    const ad = token.item as SponsoredAd | undefined;
+    if (token.isViewable && ad?.id) trackCommercialEvent({ adId: ad.id, kind: 'impressao', visibleRatio: 0.5, visibleMs: 1000 });
+  }
 }
 
 /** Botões externos de anúncio fictício não abrem nada: avisam o que aconteceria num anúncio real. */
