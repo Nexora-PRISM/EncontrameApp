@@ -260,6 +260,16 @@ async function run(scheme, width) {
     await navigate(page, '/equipe/comercial');
     await tapRole(page, 'button', 'Benefícios');
     await shot(page, `${p}-27-admin-beneficios`, 1200);
+    const benefitCard = page
+      .locator('div')
+      .filter({ hasText: '10% em qualquer serviço (exemplo)' })
+      .filter({ has: page.getByRole('button', { name: 'Aprovar' }) })
+      .last();
+    await benefitCard.getByRole('button', { name: 'Aprovar' }).first().click();
+    await page.waitForTimeout(1200);
+    await shot(page, `${p}-28-admin-beneficio-aprovado`, 300);
+    await navigate(page, '/beneficios');
+    await shot(page, `${p}-29-beneficios-publico`, 1200);
   });
   await browser.close();
 }
