@@ -29,8 +29,12 @@ print: light-412-23-beneficios-bloqueado
 print: light-412-24-admin
 [light-412] aviso: Confirmar a decisão sobre Empresa Exemplo (DEMONSTRAÇÃO)?
 print: light-412-25-admin-aprovado
+[light-412] aviso: Benefício enviado | A equipe confere antes de aparecer para as pessoas.
 print: light-412-26-beneficio-em-analise
 print: light-412-27-admin-beneficios
+[light-412] aviso: Confirmar a decisão sobre "10% em qualquer serviço (exemplo)"?
+print: light-412-28-admin-beneficio-aprovado
+print: light-412-29-beneficios-publico
 print: dark-412-01-next-hub
 print: dark-412-02-central-avisos
 print: dark-412-03-central-preferencias
@@ -62,8 +66,12 @@ print: dark-412-23-beneficios-bloqueado
 print: dark-412-24-admin
 [dark-412] aviso: Confirmar a decisão sobre Empresa Exemplo (DEMONSTRAÇÃO)?
 print: dark-412-25-admin-aprovado
+[dark-412] aviso: Benefício enviado | A equipe confere antes de aparecer para as pessoas.
 print: dark-412-26-beneficio-em-analise
 print: dark-412-27-admin-beneficios
+[dark-412] aviso: Confirmar a decisão sobre "10% em qualquer serviço (exemplo)"?
+print: dark-412-28-admin-beneficio-aprovado
+print: dark-412-29-beneficios-publico
 print: light-1280-01-next-hub
 print: light-1280-02-central-avisos
 print: light-1280-05-meus-casos
