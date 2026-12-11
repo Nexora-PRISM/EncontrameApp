@@ -429,3 +429,38 @@ não participa de um trajeto recebe 404 (nem fica sabendo que ele existe). Regra
 Notificações (`POST /Notification/device`, já existente): tipos `trip-started`, `trip-updated`, `trip-arrived`,
 `trip-ended`, `trip-arrival-check`, `trip-overdue`, `trip-signal-lost`, `trip-alert-raised`, `trip-alert-owner`,
 `trip-alert-staff` e `trip-alert-closed`, com `data: { type, tripId }` e texto genérico.
+
+## Link de acompanhamento sem conta (branch `evolucao-comercial`)
+
+Backend: branch `api-node-comercial` da API (Node.js), migração `20261211-001-trip-link.sql` (tabela nova
+`trip_link`). Variáveis no app: `EXPO_PUBLIC_ENABLE_TRIP_SHARING` e `EXPO_PUBLIC_WEB_URL`.
+Código: `src/services/trips/trips.axios.repository.ts`.
+
+| Endpoint | Quem | O que faz |
+|---|---|---|
+| `POST /Trip` com `"withLink": true` | Dona | Inicia o trajeto com o link; `contactIds` pode ser vazio. A resposta traz `linkToken` (só nela) |
+| `POST /Trip/{id}/link` | Dona | `201 { "token": "…32 caracteres…", "createdAt": "…" }`; desativa o link anterior. Trajeto não ativo: `400 not_active` |
+| `DELETE /Trip/{id}/link` | Dona | `204`; o link deixa de funcionar na hora |
+| `GET /TripLink/{token}` | Público, com `X-App-Key` | Ver abaixo. Token inválido, desconhecido, desativado, trajeto encerrado sem chegada ou vencido: `404` |
+
+`GET /Trip/{id}` passa a trazer, só para a dona, `"link": { "createdAt": "…", "lastViewedAt": "…" | null }` ou `null`.
+
+```json
+{
+  "status": "live",
+  "phase": "active",
+  "ownerFirstName": "Maria",
+  "destinationLabel": "Trabalho, Funcionários",
+  "destination": { "latitude": -19.93, "longitude": -43.93 },
+  "expectedArrivalAt": "2026-12-11T12:30:00Z",
+  "startedAt": "2026-12-11T12:00:00Z",
+  "endedAt": null,
+  "shareUntil": "2026-12-12T00:00:00Z",
+  "signal": "ok",
+  "lastPoint": { "latitude": -19.932, "longitude": -43.932, "accuracyMeters": 15, "recordedAt": "…" },
+  "path": [{ "latitude": -19.932, "longitude": -43.932, "accuracyMeters": 15, "recordedAt": "…" }]
+}
+```
+
+`status`: `live` (a caminho, com posição) ou `arrived` (chegou; `signal`, `lastPoint` e `path` vazios), este por até
+2 h depois da chegada.

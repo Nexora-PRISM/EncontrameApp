@@ -114,6 +114,18 @@ export function TrajetoNovoSection({ controller: c }: Props) {
           </>
         )}
         {c.contactsError ? <Text style={styles.error}>{t('Não foi possível carregar seus contatos.')}</Text> : null}
+        <BrandCheckbox
+          checked={c.withLink}
+          onToggle={c.toggleWithLink}
+          accessibilityLabel={t('Criar também um link de acompanhamento')}
+        >
+          <View style={styles.linkOption}>
+            <Text style={styles.option}>{t('Criar também um link de acompanhamento')}</Text>
+            <Text style={styles.hint}>
+              {t('Para mandar pelo WhatsApp a quem não tem conta: a pessoa toca no link e vê seu deslocamento até você chegar.')}
+            </Text>
+          </View>
+        </BrandCheckbox>
       </View>
 
       <View style={styles.consent} accessible accessibilityRole="summary">
@@ -122,6 +134,9 @@ export function TrajetoNovoSection({ controller: c }: Props) {
           <Text style={styles.consentTitle}>{t('Antes de começar')}</Text>
         </View>
         <Text style={styles.consentItem}>{t('• Só as pessoas marcadas acima veem sua localização, até você chegar, encerrar ou passar 12 horas.')}</Text>
+        {c.withLink ? (
+          <Text style={styles.consentItem}>{t('• Quem tiver o link também vê, sem conta, até você chegar ou encerrar. O link pode ser repassado, e você pode desativá-lo a qualquer momento.')}</Text>
+        ) : null}
         <Text style={styles.consentItem}>{t('• Sua localização nunca aparece para o público nem no mapa do Encontra-me.')}</Text>
         <Text style={styles.consentItem}>{t('• Se você não confirmar a chegada, elas recebem um aviso de atraso e podem acionar o Sinal de Alerta, que vai para a equipe do Encontra-me analisar. O app não chama a polícia sozinho.')}</Text>
         <Text style={styles.consentItem}>{t('• As posições são apagadas 24 horas depois do fim do trajeto. Se houver Sinal de Alerta, ficam guardadas por até 90 dias para a análise.')}</Text>
@@ -162,5 +177,6 @@ function makeStyles(brand: BrandColors) {
     consentTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     consentTitle: { fontSize: 17, fontWeight: '900', color: brand.textDark },
     consentItem: { fontSize: 14, lineHeight: 21, color: brand.textDark },
+    linkOption: { flex: 1, gap: 2 },
   });
 }

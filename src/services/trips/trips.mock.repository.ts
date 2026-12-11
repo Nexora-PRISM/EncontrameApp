@@ -1,6 +1,8 @@
 import {
   alertReason,
   isOpenAlertStatus,
+  LINK_TOKEN_LENGTH,
+  linkPublicState,
   normalizeInviteCode,
   overdueAtMs,
   signalState,
@@ -49,7 +51,21 @@ type MockTrip = {
   points: TripPoint[];
   watcherNames: string[];
   alerts: MockAlert[];
+  /** Link de acompanhamento sem conta (o token fica aqui só no modo demonstração). */
+  link: { token: string; createdAt: string; revokedAt: string | null; lastViewedAt: string | null } | null;
+  /** Trajeto que só existe para demonstrar a página do link (não aparece nas listas). */
+  linkOnly?: boolean;
 };
+
+/** Link de exemplo para ver a página pública no modo demonstração: /acompanhar/demoAcompanharTrajetoExemplo2026. */
+export const DEMO_TRIP_LINK_TOKEN = 'demoAcompanharTrajetoExemplo2026';
+
+const TOKEN_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function demoToken(): string {
+  let token = '';
+  for (let i = 0; i < LINK_TOKEN_LENGTH; i += 1) token += TOKEN_CHARS[Math.floor(Math.random() * TOKEN_CHARS.length)];
+  return token;
+}
 
 const ME = 'Você';
 
@@ -86,9 +102,36 @@ const julia: MockTrip = {
   ],
   watcherNames: [ME, 'Outra pessoa (exemplo)'],
   alerts: [],
+  link: null,
 };
 
-let trips: MockTrip[] = [julia];
+const marina: MockTrip = {
+  id: '90',
+  mine: false,
+  linkOnly: true,
+  ownerName: 'Marina (exemplo)',
+  status: 'active',
+  originLabel: 'Faculdade',
+  origin: { latitude: -19.9322, longitude: -43.9378 },
+  destinationLabel: 'Casa, Santa Efigênia',
+  destination: { latitude: -19.9227, longitude: -43.9218 },
+  expectedArrivalAt: new Date(Date.now() + 18 * MINUTE).toISOString(),
+  toleranceMinutes: 15,
+  shareUntil: new Date(Date.now() + 11 * 60 * MINUTE).toISOString(),
+  startedAt: ago(12),
+  endedAt: null,
+  points: [
+    { latitude: -19.9322, longitude: -43.9378, accuracyMeters: 12, recordedAt: ago(12) },
+    { latitude: -19.9301, longitude: -43.9341, accuracyMeters: 14, recordedAt: ago(8) },
+    { latitude: -19.9279, longitude: -43.9302, accuracyMeters: 15, recordedAt: ago(4) },
+    { latitude: -19.9262, longitude: -43.9271, accuracyMeters: 13, recordedAt: ago(1) },
+  ],
+  watcherNames: [],
+  alerts: [],
+  link: { token: DEMO_TRIP_LINK_TOKEN, createdAt: ago(12), revokedAt: null, lastViewedAt: null },
+};
+
+let trips: MockTrip[] = [julia, marina];
 
 const openAlert = (trip: MockTrip) => trip.alerts.find((a) => isOpenAlertStatus(a.status)) ?? null;
 const latestAlert = (trip: MockTrip) => openAlert(trip) ?? trip.alerts[trip.alerts.length - 1] ?? null;
@@ -152,6 +195,10 @@ function view(trip: MockTrip): TripView {
     lastPoint: visible ? trip.points[trip.points.length - 1] ?? null : null,
     path: visible ? [...trip.points] : [],
     watcherNames: trip.mine ? [...trip.watcherNames] : null,
+    link:
+      trip.mine && trip.link && !trip.link.revokedAt
+        ? { createdAt: trip.link.createdAt, lastViewedAt: trip.link.lastViewedAt }
+        : null,
     otherWatchersCount: trip.mine ? null : Math.max(0, trip.watcherNames.length - 1),
     canRaiseAlert: !trip.mine && reason !== null,
     alertReason: trip.mine ? null : reason,
@@ -242,9 +289,13 @@ export const tripsMockRepository: TripsRepository = {
       points: payload.origin ? [{ ...payload.origin, accuracyMeters: null, recordedAt: new Date(now).toISOString() }] : [],
       watcherNames: chosen.map((c) => c.name),
       alerts: [],
+      link: payload.withLink
+        ? { token: demoToken(), createdAt: new Date(now).toISOString(), revokedAt: null, lastViewedAt: null }
+        : null,
     };
+    if (chosen.length === 0 && !trip.link) throw new TripMockError('invalid');
     trips = [trip, ...trips];
-    return view(trip);
+    return { ...view(trip), linkToken: trip.link?.token ?? null };
   },
   async listMine() {
     await wait();
@@ -267,7 +318,7 @@ export const tripsMockRepository: TripsRepository = {
   async listWatching() {
     await wait();
     return trips
-      .filter((trip) => !trip.mine)
+      .filter((trip) => !trip.mine && !trip.linkOnly)
       .map((trip) => {
         const v = view(trip);
         return {
@@ -315,6 +366,49 @@ export const tripsMockRepository: TripsRepository = {
   async cancel(id) {
     await wait();
     return finish(id, 'cancelled');
+  },
+
+  async createLink(id) {
+    await wait();
+    const trip = find(id);
+    if (!trip.mine) throw new TripMockError('not_found');
+    settle(trip, new Date());
+    if (trip.status !== 'active') throw new TripMockError('not_active');
+    const createdAt = new Date().toISOString();
+    trip.link = { token: demoToken(), createdAt, revokedAt: null, lastViewedAt: null };
+    return { token: trip.link.token, createdAt };
+  },
+  async revokeLink(id) {
+    await wait();
+    const trip = find(id);
+    if (!trip.mine) throw new TripMockError('not_found');
+    if (trip.link && !trip.link.revokedAt) trip.link.revokedAt = new Date().toISOString();
+  },
+  async getPublic(token) {
+    await wait();
+    const now = new Date();
+    const trip = trips.find((item) => item.link?.token === token);
+    if (!trip || !trip.link) throw new TripMockError('not_found');
+    settle(trip, now);
+    const state = linkPublicState(trip, trip.link.revokedAt != null, now);
+    if (!state) throw new TripMockError('not_found');
+    trip.link.lastViewedAt = now.toISOString();
+    const t = times(trip);
+    const live = state === 'live';
+    return {
+      status: state,
+      phase: tripPhase(t, now),
+      ownerFirstName: trip.ownerName.split(/\s+/)[0] ?? trip.ownerName,
+      destinationLabel: trip.destinationLabel,
+      destination: trip.destination,
+      expectedArrivalAt: trip.expectedArrivalAt,
+      startedAt: trip.startedAt,
+      endedAt: trip.endedAt,
+      shareUntil: trip.shareUntil,
+      signal: live ? signalState(t, now) : null,
+      lastPoint: live ? trip.points[trip.points.length - 1] ?? null : null,
+      path: live ? [...trip.points] : [],
+    };
   },
 
   async raiseAlert(id, payload) {

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 
 import type { MapPin, MapPolyline } from '@/components/brand-map';
 import { useTicker, useTripFormat } from '@/features/trajeto/use-trip-format';
+import { useTripLink } from '@/features/trajeto/use-trip-link';
 import { confirmAction, showAlert } from '@/lib/dialog';
 import { env } from '@/lib/env';
 import { useT } from '@/lib/i18n';
@@ -141,9 +142,12 @@ export function useTrajetoDetalheController() {
     return t('Encerrado às {clock}.', { clock: format.clock(trip.endedAt ?? trip.startedAt) });
   })();
 
+  const link = useTripLink(trip ?? null);
+
   return {
     enabled: env.tripSharingEnabled,
     goBack,
+    link,
     now,
     format,
     loading: query.isLoading,

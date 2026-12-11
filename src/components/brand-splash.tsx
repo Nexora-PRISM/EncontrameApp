@@ -74,7 +74,7 @@ export function BrandSplash({ ready, onDone }: Props) {
         <Text style={styles.name}>{AppInfo.name}</Text>
         <Text style={styles.slogan}>{AppInfo.slogan}</Text>
       </View>
-      <NexoraSignature tone="onDark" style={{ paddingBottom: insets.bottom + 28 }} />
+      <NexoraSignature tone="onDark" linkToSite={false} style={{ paddingBottom: insets.bottom + 28 }} />
     </Animated.View>
   );
 }

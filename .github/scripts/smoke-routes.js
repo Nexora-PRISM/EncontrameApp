@@ -219,6 +219,10 @@ async function check(page, errors, label, route, expect) {
       await check(page, errors, '/trajeto/contatos', '/trajeto/contatos', 'Ana (exemplo)');
       await check(page, errors, '/trajeto/convite', '/trajeto/convite/DEMQ2TRAJETX', 'Pessoa de exemplo quer que você acompanhe');
       await check(page, errors, '/equipe/trajetos', '/equipe/trajetos', 'Nenhum alerta aberto.');
+      // Link de acompanhamento sem conta: página pública com primeiro nome e destino; link desconhecido diz que terminou.
+      await check(page, errors, '/acompanhar (link de exemplo)', '/acompanhar/demoAcompanharTrajetoExemplo2026', 'Marina está a caminho de Casa, Santa Efigênia');
+      await check(page, errors, '/acompanhar (link encerrado)', '/acompanhar/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', 'Este acompanhamento terminou');
+      await check(page, errors, 'compartilhar localização › link em tempo real', '/compartilhar-localizacao', 'Mandar também o link para acompanharem até eu chegar');
 
       await check(page, errors, 'trajeto › quem acompanha', '/trajeto/1', 'Trajeto de Júlia (exemplo) para Casa');
       // Atraso aparece como "ainda não confirmou a chegada", nunca como desaparecimento.

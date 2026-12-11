@@ -7,6 +7,7 @@ import { env } from '@/lib/env';
 import { geocodeAddress } from '@/lib/geocode';
 import { useT } from '@/lib/i18n';
 import { useSafeBack } from '@/lib/safe-back';
+import { saveTripLink } from '@/lib/trip-link-store';
 import {
   TRIP_ARRIVAL_OPTIONS_MIN,
   TRIP_DEFAULT_ARRIVAL_MIN,
@@ -51,6 +52,8 @@ export function useTrajetoNovoController() {
   const [toleranceMinutes, setToleranceMinutes] = useState(String(TRIP_DEFAULT_TOLERANCE_MIN));
   const [contactIds, setContactIds] = useState<string[]>([]);
   const [consent, setConsent] = useState(false);
+  /** Link de acompanhamento sem conta (com ele, os contatos de confiança ficam opcionais). */
+  const [withLink, setWithLink] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [locating, setLocating] = useState<'origin' | 'destination' | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -136,12 +139,13 @@ export function useTrajetoNovoController() {
       toleranceMinutes: Number(toleranceMinutes),
       contactIds,
       consent,
+      withLink,
     };
     const problems = validateTripForm(form);
     const next: Errors = {
       originLabel: labelMessage(problems.originLabel),
       destinationLabel: labelMessage(problems.destinationLabel),
-      contactIds: problems.contactIds ? t('Escolha pelo menos uma pessoa.') : undefined,
+      contactIds: problems.contactIds ? t('Escolha pelo menos uma pessoa ou crie o link de acompanhamento.') : undefined,
       consent: problems.consent ? t('Para começar, confirme que entendeu como o compartilhamento funciona.') : undefined,
     };
     setErrors(next);
@@ -159,7 +163,9 @@ export function useTrajetoNovoController() {
           toleranceMinutes: form.toleranceMinutes,
           contactIds,
           consentAcceptedAt: new Date().toISOString(),
+          withLink,
         });
+        if (view.linkToken) await saveTripLink({ tripId: view.id, token: view.linkToken, createdAt: view.startedAt });
         await afterStart(view.id, view.shareUntil);
       } catch (error) {
         const code = tripErrorCode(error);
@@ -214,6 +220,11 @@ export function useTrajetoNovoController() {
     toleranceMinutes,
     setToleranceMinutes,
     toleranceOptions: TRIP_TOLERANCE_OPTIONS_MIN.map((value) => ({ value: String(value), label: `${value} min` })),
+    withLink,
+    toggleWithLink: () => {
+      setWithLink((value) => !value);
+      if (errors.contactIds) setErrors((current) => ({ ...current, contactIds: undefined }));
+    },
     consent,
     toggleConsent: () => {
       setConsent((value) => !value);

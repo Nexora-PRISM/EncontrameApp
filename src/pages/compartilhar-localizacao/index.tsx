@@ -5,7 +5,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ContentShell } from '@/components/content-shell';
 import { ScreenHeader } from '@/components/screen-header';
 import { type BrandColors } from '@/constants/brand';
+import { LiveShareSection } from '@/features/compartilhar-localizacao/sections/live-share-section';
 import { LocationShareSection } from '@/features/compartilhar-localizacao/sections/location-share-section';
+import { useLiveShare } from '@/features/compartilhar-localizacao/use-live-share';
 import { useLocationShare } from '@/features/compartilhar-localizacao/use-location-share';
 import { useBrand } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
@@ -18,7 +20,8 @@ export default function CompartilharLocalizacaoPage() {
   const t = useT();
   const brand = useBrand();
   const styles = useMemo(() => makeStyles(brand), [brand]);
-  const share = useLocationShare({ mode: 'share' });
+  const live = useLiveShare();
+  const share = useLocationShare({ mode: 'share', prepareExtra: live.prepare });
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
@@ -28,6 +31,7 @@ export default function CompartilharLocalizacaoPage() {
           <Text style={styles.intro}>
             {t('Mande onde você está agora para alguém de confiança — por exemplo, ao voltar para casa sozinha ou ao sair com alguém que acabou de conhecer.')}
           </Text>
+          <LiveShareSection live={live} />
           <LocationShareSection share={share} />
         </ContentShell>
       </ScrollView>

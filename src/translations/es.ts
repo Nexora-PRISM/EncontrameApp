@@ -2902,7 +2902,7 @@ export const es: Readonly<Record<string, string>> = {
   'Há Delegacia Virtual, mas a página oficial não diz se ela aceita desaparecimento. Se não aceitar, vá à delegacia.': 'Hay Comisaría Virtual, pero la página oficial no dice si acepta desapariciones. Si no la acepta, ve a la comisaría.',
   // Compartilhar meu trajeto e Sinal de Alerta
   'Como compartilho meu trajeto com alguém de confiança?': '¿Cómo comparto mi trayecto con alguien de confianza?',
-  'No menu, "Trajeto compartilhado" (ou em Chegada segura › Compartilhar com contatos). Primeiro, convide as pessoas em "Contatos e convites": cada uma aceita no app, com a conta dela. Depois, toque em "Compartilhar trajeto", diga de onde sai, para onde vai, em quanto tempo espera chegar e a tolerância, escolha até 5 contatos e confirme que entendeu como funciona. No horário previsto, o app pergunta se você chegou. "Sim, cheguei em segurança" encerra na hora; "Ainda estou em deslocamento" dá mais 15 minutos. Você também pode mudar o destino ou encerrar quando quiser.': 'En el menú, "Trayecto compartido" (o en Llegada segura › Compartir con contactos). Primero, invita a las personas en "Contactos e invitaciones": cada una acepta en la app, con su propia cuenta. Después, toca "Compartir trayecto", di de dónde sales, a dónde vas, en cuánto tiempo esperas llegar y la tolerancia, elige hasta 5 contactos y confirma que entendiste cómo funciona. A la hora prevista, la app pregunta si llegaste. "Sí, llegué bien" lo termina en el momento; "Todavía estoy en camino" suma 15 minutos. También puedes cambiar el destino o terminar cuando quieras.',
+  'No menu, "Trajeto compartilhado" (ou em Chegada segura › Compartilhar com contatos). Primeiro, convide as pessoas em "Contatos e convites": cada uma aceita no app, com a conta dela. Depois, toque em "Compartilhar trajeto", diga de onde sai, para onde vai, em quanto tempo espera chegar e a tolerância, escolha até 5 contatos e confirme que entendeu como funciona. No horário previsto, o app pergunta se você chegou. "Sim, cheguei em segurança" encerra na hora; "Ainda estou em deslocamento" dá mais 15 minutos. Você também pode mudar o destino ou encerrar quando quiser. Para quem não tem conta, marque "Criar também um link de acompanhamento" e mande o link pelo WhatsApp: a pessoa vê seu deslocamento no mapa até você chegar. Você pode desativar o link quando quiser.': 'En el menú, "Trayecto compartido" (o en Llegada segura › Compartir con contactos). Primero, invita a las personas en "Contactos e invitaciones": cada una acepta en la app, con su propia cuenta. Después, toca "Compartir trayecto", di de dónde sales, a dónde vas, en cuánto tiempo esperas llegar y la tolerancia, elige hasta 5 contactos y confirma que entendiste cómo funciona. A la hora prevista, la app pregunta si llegaste. "Sí, llegué bien" lo termina en el momento; "Todavía estoy en camino" suma 15 minutos. También puedes cambiar el destino o terminar cuando quieras. Para quien no tiene cuenta, marca "Crear también un enlace de seguimiento" y envía el enlace por WhatsApp: la persona ve tu trayecto en el mapa hasta que llegues. Puedes desactivar el enlace cuando quieras.',
   'trajeto compartilhar localização tempo real contatos acompanhar caminho casa': 'trayecto compartir ubicación tiempo real contactos acompañar camino casa',
   'Como acompanho o trajeto de alguém?': '¿Cómo acompaño el trayecto de alguien?',
   'Você só acompanha quem enviou um convite e foi aceito por você, e só os trajetos em que essa pessoa escolheu você. Ninguém começa a acompanhar outra pessoa sozinho. Em "Trajeto compartilhado", veja a última localização com o horário, o destino e a previsão. Se a localização parar de atualizar, pode ser bateria, internet ou o celular desligado: tente falar com a pessoa. Quando ela confirma a chegada ou encerra, a localização some.': 'Solo acompañas a quien te envió una invitación que aceptaste, y solo los trayectos en los que esa persona te eligió. Nadie empieza a acompañar a otra persona por su cuenta. En "Trayecto compartido", mira la última ubicación con la hora, el destino y la llegada prevista. Si la ubicación deja de actualizarse, puede ser la batería, internet o el celular apagado: intenta hablar con la persona. Cuando confirma la llegada o termina, la ubicación desaparece.',
@@ -3143,7 +3143,6 @@ export const es: Readonly<Record<string, string>> = {
   'Escolha no máximo 5 pessoas para acompanhar este trajeto.': 'Elige como máximo 5 personas para acompañar este trayecto.',
   'Sua localização não está sendo enviada': 'Tu ubicación no se está enviando',
   'Sem a permissão de localização, seus contatos só veem o horário previsto e o aviso de atraso. Você pode permitir nos ajustes do celular e voltar ao trajeto.': 'Sin el permiso de ubicación, tus contactos solo ven la hora prevista y el aviso de atraso. Puedes permitirlo en los ajustes del celular y volver al trayecto.',
-  'Escolha pelo menos uma pessoa.': 'Elige al menos una persona.',
   'Para começar, confirme que entendeu como o compartilhamento funciona.': 'Para empezar, confirma que entendiste cómo funciona el compartir.',
   'Você já está compartilhando um trajeto': 'Ya estás compartiendo un trayecto',
   'Encerre o trajeto atual antes de começar outro.': 'Termina el trayecto actual antes de empezar otro.',
@@ -3179,4 +3178,120 @@ export const es: Readonly<Record<string, string>> = {
   'Compartilhando seu trajeto': 'Compartiendo tu trayecto',
   'Os contatos que você escolheu veem sua localização até você encerrar.': 'Los contactos que elegiste ven tu ubicación hasta que termines.',
   'Contatos que não conseguiram falar com quem compartilhava um trajeto.': 'Contactos que no lograron hablar con quien compartía un trayecto.',
+  'Abre o site oficial da Nexora Prism.': 'Abre el sitio oficial de Nexora Prism.',
+  // evolução comercial e link de acompanhamento (12/2026)
+  '{name} está a caminho de {destination}':
+    '{name} está en camino a {destination}',
+  '{name} chegou ao destino':
+    '{name} llegó al destino',
+  'Ainda não chegou nenhuma posição. Ela aparece aqui assim que o celular enviar.':
+    'Todavía no llegó ninguna ubicación. Aparece aquí en cuanto el celular la envíe.',
+  'Sem atualização recente: a última posição é de {ago} ({clock}). Pode ser falta de sinal ou o celular sem bateria.':
+    'Sin actualización reciente: la última ubicación es de {ago} ({clock}). Puede ser falta de señal o el celular sin batería.',
+  'Posição atualizada {ago} ({clock}).':
+    'Ubicación actualizada {ago} ({clock}).',
+  'Este recurso ainda não está disponível.':
+    'Este recurso todavía no está disponible.',
+  'Carregando o acompanhamento…':
+    'Cargando el seguimiento…',
+  'Este acompanhamento terminou':
+    'Este seguimiento terminó',
+  'O link não mostra mais a localização: a pessoa chegou, encerrou o compartilhamento ou o prazo acabou.':
+    'El enlace ya no muestra la ubicación: la persona llegó, dejó de compartir o terminó el plazo.',
+  'Não foi possível carregar agora':
+    'No se pudo cargar ahora',
+  'Confira sua internet e tente de novo.':
+    'Revisa tu conexión a internet e inténtalo de nuevo.',
+  'Acompanhamento em tempo real':
+    'Seguimiento en tiempo real',
+  'Chegada confirmada':
+    'Llegada confirmada',
+  'A página se atualiza sozinha a cada 30 segundos.':
+    'La página se actualiza sola cada 30 segundos.',
+  'Se algo parecer errado, tente falar com {name}. Em perigo, ligue 190.':
+    'Si algo parece estar mal, intenta hablar con {name}. En peligro, llama al 190.',
+  'Este link para de mostrar a localização quando a pessoa chega, encerra o compartilhamento ou o prazo acaba. O Encontra-me não avisa a polícia sozinho.':
+    'Este enlace deja de mostrar la ubicación cuando la persona llega, deja de compartir o termina el plazo. Encontra-me no avisa a la policía por sí solo.',
+  'Mandar também o link para acompanharem até eu chegar':
+    'Enviar también el enlace para que me sigan hasta que llegue',
+  'Quem receber toca no link e vê seu deslocamento no mapa, em tempo real, sem precisar de conta. Para quando você chega, encerra ou depois de 12 horas.':
+    'Quien lo reciba toca el enlace y ve tu trayecto en el mapa en tiempo real, sin necesitar cuenta. Se detiene cuando llegas, terminas o después de 12 horas.',
+  'Você já está compartilhando o trajeto para {place}. A mensagem vai com o link desse trajeto.':
+    'Ya estás compartiendo el trayecto a {place}. El mensaje va con el enlace de ese trayecto.',
+  'Para onde você está indo?':
+    '¿A dónde vas?',
+  'Ao enviar, o trajeto começa e sua localização vai sendo atualizada enquanto o app estiver aberto. Quando chegar, abra "Ver meu trajeto" e toque em "Sim, cheguei em segurança".':
+    'Al enviar, el trayecto comienza y tu ubicación se va actualizando mientras la app esté abierta. Cuando llegues, abre "Ver mi trayecto" y toca "Sí, llegué bien".',
+  'Para mandar o link em tempo real, entre na sua conta. Sem conta, a mensagem vai só com a localização de agora.':
+    'Para enviar el enlace en tiempo real, inicia sesión. Sin cuenta, el mensaje va solo con tu ubicación actual.',
+  'Preparando o link…':
+    'Preparando el enlace…',
+  'Ver meu trajeto':
+    'Ver mi trayecto',
+  'Entre para mandar o link em tempo real':
+    'Inicia sesión para enviar el enlace en tiempo real',
+  'O link de acompanhamento precisa da sua conta. Se preferir, desligue a opção e mande só a localização de agora.':
+    'El enlace de seguimiento necesita tu cuenta. Si prefieres, desactiva la opción y envía solo tu ubicación actual.',
+  'Diga para onde você está indo (pelo menos 2 letras).':
+    'Di a dónde vas (al menos 2 letras).',
+  'Onde eu estava ao enviar':
+    'Donde estaba al enviar',
+  'Não foi possível criar o link':
+    'No se pudo crear el enlace',
+  'Sem conexão. Desligue a opção para mandar só a localização de agora, ou tente de novo.':
+    'Sin conexión. Desactiva la opción para enviar solo tu ubicación actual, o inténtalo de nuevo.',
+  'Tente de novo. Se preferir, desligue a opção e mande só a localização de agora.':
+    'Inténtalo de nuevo. Si prefieres, desactiva la opción y envía solo tu ubicación actual.',
+  'Link de acompanhamento':
+    'Enlace de seguimiento',
+  'Quem recebe o link vê seu deslocamento no mapa até você chegar, sem precisar de conta. Mande só para quem você confia: quem tiver o link pode repassá-lo.':
+    'Quien recibe el enlace ve tu trayecto en el mapa hasta que llegues, sin necesitar cuenta. Envíalo solo a quien confías: quien tenga el enlace puede reenviarlo.',
+  'O endereço do app web não está configurado neste build, então não há link para mandar.':
+    'La dirección de la app web no está configurada en esta versión, así que no hay enlace para enviar.',
+  'Enviar pelo WhatsApp':
+    'Enviar por WhatsApp',
+  'O app abre o WhatsApp com a mensagem pronta. Ela só chega quando você tocar em enviar.':
+    'La app abre WhatsApp con el mensaje listo. Solo llega cuando tocas enviar.',
+  'Este link foi criado em outro aparelho. Para enviar daqui, gere um link novo.':
+    'Este enlace se creó en otro dispositivo. Para enviarlo desde aquí, genera un enlace nuevo.',
+  'Gerar link novo':
+    'Generar enlace nuevo',
+  'Gerar link de acompanhamento':
+    'Generar enlace de seguimiento',
+  'Desativar link':
+    'Desactivar enlace',
+  'Criar também um link de acompanhamento':
+    'Crear también un enlace de seguimiento',
+  'Para mandar pelo WhatsApp a quem não tem conta: a pessoa toca no link e vê seu deslocamento até você chegar.':
+    'Para enviar por WhatsApp a quien no tiene cuenta: la persona toca el enlace y ve tu trayecto hasta que llegues.',
+  '• Quem tiver o link também vê, sem conta, até você chegar ou encerrar. O link pode ser repassado, e você pode desativá-lo a qualquer momento.':
+    '• Quien tenga el enlace también lo ve, sin cuenta, hasta que llegues o termines. El enlace puede reenviarse y puedes desactivarlo en cualquier momento.',
+  'Escolha pelo menos uma pessoa ou crie o link de acompanhamento.':
+    'Elige al menos una persona o crea el enlace de seguimiento.',
+  'Estou indo para {destination}. Acompanhe meu trajeto em tempo real até eu chegar: {link}':
+    'Voy a {destination}. Sigue mi trayecto en tiempo real hasta que llegue: {link}',
+  'Nenhum link ativo. Gere um para mandar a quem não tem conta no Encontra-me.':
+    'Ningún enlace activo. Genera uno para enviar a quien no tiene cuenta en Encontra-me.',
+  'Link ativo. Aberto pela última vez {ago} (às {clock}).':
+    'Enlace activo. Abierto por última vez {ago} (a las {clock}).',
+  'Link ativo. Ainda não foi aberto.':
+    'Enlace activo. Todavía no se abrió.',
+  'Gerar um link novo?':
+    '¿Generar un enlace nuevo?',
+  'Quem tem o link anterior deixa de ver seu trajeto na hora.':
+    'Quien tenga el enlace anterior deja de ver tu trayecto al instante.',
+  'Não foi possível gerar o link':
+    'No se pudo generar el enlace',
+  'Este trajeto já terminou.':
+    'Este trayecto ya terminó.',
+  'Desativar o link?':
+    '¿Desactivar el enlace?',
+  'Quem tem o link deixa de ver seu trajeto na hora. Seus contatos de confiança continuam acompanhando.':
+    'Quien tenga el enlace deja de ver tu trayecto al instante. Tus contactos de confianza siguen acompañando.',
+  'Não foi possível desativar o link':
+    'No se pudo desactivar el enlace',
+  'Acompanhe meu trajeto':
+    'Sigue mi trayecto',
+  'Acompanhar trajeto':
+    'Seguir trayecto',
 };

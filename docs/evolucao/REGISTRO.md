@@ -5,6 +5,15 @@ Cada etapa tem commits próprios na branch `evolucao`. Para ver os commits de um
 
 ---
 
+## Link de acompanhamento e assinatura com link para o site (11/12/2026, branch `evolucao-comercial`)
+
+- Link de acompanhamento sem conta: criado só pela própria pessoa, mandado pelo WhatsApp, mostra o deslocamento até a
+  chegada e para sozinho (chegou, encerrou, 12 h, desativado). Página pública `/acompanhar/[token]`, card na tela do
+  trajeto, opção ao começar o trajeto e em Compartilhar localização. Detalhes em `TRAJETO.md`.
+- "Um produto da Nexora Prism" (menu, Sobre, Configurações) abre o site oficial nexoraprism.com.br; na abertura do
+  app continua sem toque.
+- Backend: branch `api-node-comercial` (3 rotas novas, migração só com tabela nova).
+
 ## Compartilhar meu trajeto e Sinal de Alerta (06/11/2026, branch `evolucao-trajeto`)
 
 - Contatos de confiança por convite aceito pela outra pessoa; trajeto iniciado só pela própria pessoa, com até 5

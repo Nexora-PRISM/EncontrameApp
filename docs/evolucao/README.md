@@ -36,6 +36,7 @@ para criar as novas funcionalidades sem tocar no aplicativo que já está no ar.
 | `evolucao` | Onde as etapas são desenvolvidas, uma por vez, cada uma em commits identificáveis. |
 | `evolucao-central` | Central de Inteligência (criada a partir da `evolucao`, como pedido: branch exclusiva para essa revisão). Contém tudo da `evolucao` + a Central. |
 | `evolucao-trajeto` | Compartilhar meu trajeto e Sinal de Alerta (a partir da `evolucao-novidades`). Backend na branch `api-node-trajeto` da API. |
+| `evolucao-comercial` | Link de acompanhamento sem conta, assinatura com link para o site e o ecossistema comercial (Empresas, Parceiros, Impacto social, Benefícios), a partir da `evolucao-trajeto`. Backend na branch `api-node-comercial`. Ver `COMERCIAL.md`. |
 
 Para ver tudo o que mudou em relação à base: `git diff 7cc8304..evolucao --stat`.
 Para desfazer uma etapa: `git revert` dos commits dela (listados em `REGISTRO.md`).

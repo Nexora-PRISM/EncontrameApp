@@ -7,6 +7,7 @@ import { BrandField } from '@/components/brand-field';
 import { BrandMap } from '@/components/brand-map';
 import { SettingsGroup, SettingsRow, SettingsSegmented } from '@/components/settings-list';
 import { Radius, type BrandColors } from '@/constants/brand';
+import { TrajetoLinkSection } from '@/features/trajeto/sections/trajeto-link-section';
 import type { TrajetoDetalheController } from '@/features/trajeto/trajeto-detalhe.controller';
 import { useBrand } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
@@ -70,6 +71,8 @@ export function TrajetoDetalheSection({ controller: c }: Props) {
       ) : null}
 
       {c.isOwner ? <OwnerBlock controller={c} styles={styles} /> : <WatcherBlock controller={c} styles={styles} />}
+
+      {c.isOwner ? <TrajetoLinkSection link={c.link} /> : null}
 
       {c.events.length > 0 ? (
         <View style={styles.block}>

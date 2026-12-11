@@ -1,9 +1,11 @@
 import { useMemo } from 'react';
-import { Image, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Image, Linking, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { type BrandColors } from '@/constants/brand';
 import { AppInfo } from '@/lib/app-info';
 import { useBrand } from '@/lib/brand-theme';
+import { showAlert } from '@/lib/dialog';
+import { useT } from '@/lib/i18n';
 import { hexToRgba } from '@/lib/map-style';
 
 type Props = {
@@ -11,23 +13,21 @@ type Props = {
   tone?: 'auto' | 'onDark';
   size?: 'sm' | 'md';
   style?: StyleProp<ViewStyle>;
+  /** Tocar abre o site oficial (nexoraprism.com.br). Desligado na abertura do app, que some sozinha. */
+  linkToSite?: boolean;
 };
 
 /**
  * Assinatura "Um produto da Nexora Prism" no rodapé, no estilo do "from Meta" dos apps da Meta:
  * linha pequena em cima e a logo da empresa embaixo. Marca: não traduzir.
  */
-export function NexoraSignature({ tone = 'auto', size = 'md', style }: Props) {
+export function NexoraSignature({ tone = 'auto', size = 'md', style, linkToSite = true }: Props) {
   const brand = useBrand();
+  const { t } = useT();
   const styles = useMemo(() => makeStyles(brand, tone, size), [brand, tone, size]);
 
-  return (
-    <View
-      style={[styles.wrap, style]}
-      accessible
-      accessibilityRole="text"
-      accessibilityLabel={AppInfo.companyLine}
-    >
+  const content = (
+    <>
       <Text style={styles.from}>{AppInfo.companyFrom}</Text>
       <View style={styles.row}>
         <Image
@@ -37,7 +37,34 @@ export function NexoraSignature({ tone = 'auto', size = 'md', style }: Props) {
         />
         <Text style={styles.name}>Nexora Prism</Text>
       </View>
-    </View>
+    </>
+  );
+
+  if (!linkToSite) {
+    return (
+      <View style={[styles.wrap, style]} accessible accessibilityRole="text" accessibilityLabel={AppInfo.companyLine}>
+        {content}
+      </View>
+    );
+  }
+
+  const openSite = () => {
+    void Linking.openURL(AppInfo.companySite).catch(() =>
+      showAlert(t('Não foi possível abrir o site'), t('Acesse {site}.', { site: AppInfo.companySite })),
+    );
+  };
+
+  return (
+    <Pressable
+      onPress={openSite}
+      hitSlop={8}
+      style={({ pressed }) => [styles.wrap, pressed && styles.pressed, style]}
+      accessibilityRole="link"
+      accessibilityLabel={AppInfo.companyLine}
+      accessibilityHint={t('Abre o site oficial da Nexora Prism.')}
+    >
+      {content}
+    </Pressable>
   );
 }
 
@@ -49,6 +76,9 @@ function makeStyles(brand: BrandColors, tone: 'auto' | 'onDark', size: 'sm' | 'm
     wrap: {
       alignItems: 'center',
       gap: 4 * scale,
+    },
+    pressed: {
+      opacity: 0.6,
     },
     from: {
       fontSize: 12 * scale,

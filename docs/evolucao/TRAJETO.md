@@ -45,6 +45,37 @@ A "Chegada segura" de antes continua igual no modo "Só me lembrar" (lembrete lo
    ponto (arredondado ~110 m) e liga o caso ao alerta depois de enviado. O caso passa pela moderação como qualquer
    outro.
 
+## Link de acompanhamento sem conta (branch `evolucao-comercial`)
+
+Para mandar pelo WhatsApp a quem não tem conta no Encontra-me: quem recebe toca no link e vê o deslocamento no mapa
+até a chegada. É uma exceção ao "cada contato aceita um convite antes", pedida pelos sócios, com estas proteções:
+
+- **Só a própria pessoa cria** o link (ao começar o trajeto, em "Criar também um link de acompanhamento", na tela do
+  trajeto ou em Compartilhar localização › "Mandar também o link para acompanharem até eu chegar"). O consentimento
+  diz que quem tiver o link vê, sem conta, e que o link pode ser repassado.
+- **Token de 192 bits**, impossível de adivinhar; o servidor guarda só o hash. O token fica neste aparelho para
+  reenviar o mesmo link (`src/lib/trip-link-store.ts`). Um link ativo por trajeto: gerar outro desativa o anterior.
+- **Quem abre o link vê pouco**: primeiro nome, destino, previsão, última posição com o horário real e o caminho. Nunca
+  o nome completo, a origem, os contatos de confiança, os alertas ou o número do trajeto. O link não dá acesso à
+  conta nem às outras telas do trajeto.
+- **Para sozinho**: chegou (mostra só "chegou", sem posição, por 2 h), encerrou, venceu o prazo de 12 h ou a pessoa
+  desativou o link. Link desconhecido ou encerrado diz "Este acompanhamento terminou", sem revelar nada.
+- A pessoa vê na tela do trajeto se o link está ativo e quando foi aberto pela última vez (não há contagem de
+  pessoas, porque o link pode ser repassado).
+- Atraso e falta de sinal aparecem como o que são ("sem atualização recente: a última posição é de há 14 min"); a
+  página nunca diz que a pessoa desapareceu e lembra que o Encontra-me não avisa a polícia sozinho.
+
+| Tela | O que faz |
+|---|---|
+| `/acompanhar/[token]` | Página pública, sem login; consulta a cada 30 s. Demonstração: `/acompanhar/demoAcompanharTrajetoExemplo2026` |
+| `/trajeto/[id]` (dono) | Card "Link de acompanhamento": enviar pelo WhatsApp, escolher no celular, gerar link novo, desativar |
+| `/trajeto/novo` | Opção "Criar também um link de acompanhamento" (com ela, os contatos de confiança ficam opcionais) |
+| `/compartilhar-localizacao` | A mensagem com a localização de agora leva também o link. Sem trajeto ativo, pede destino e previsão e começa um trajeto só com o link; com trajeto ativo, usa o link dele. Exige conta |
+
+Depende de: API `api-node-comercial` (migração `20261211-001-trip-link.sql`, só tabela nova),
+`EXPO_PUBLIC_ENABLE_TRIP_SHARING=true` e `EXPO_PUBLIC_WEB_URL` (sem o endereço do app web não há link para mandar).
+A localização só é atualizada com o app aberto, a menos que o build tenha o segundo plano (veja abaixo).
+
 ## Envio das posições
 
 | Situação | O que acontece |

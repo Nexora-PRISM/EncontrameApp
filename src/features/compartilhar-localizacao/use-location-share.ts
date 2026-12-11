@@ -88,7 +88,17 @@ async function readCurrentLocation(onAsking?: (asking: boolean) => void): Promis
  * SMS ou pelo compartilhamento do celular. Usado na tela "Compartilhar localização" e no
  * resultado do alerta de emergência.
  */
-export function useLocationShare({ mode }: { mode: LocationMessageMode }) {
+export function useLocationShare({
+  mode,
+  prepareExtra,
+}: {
+  mode: LocationMessageMode;
+  /**
+   * Texto a mais no fim da mensagem (ex.: o link para acompanhar em tempo real). `false` não abre nada: a tela
+   * pediu uma correção ou o login.
+   */
+  prepareExtra?: (location: SharedLocation | null) => Promise<string | null | false>;
+}) {
   const t = useT();
   const router = useRouter();
   const [contacts, setContacts] = useState<TrustedContact[]>([]);
@@ -156,6 +166,14 @@ export function useLocationShare({ mode }: { mode: LocationMessageMode }) {
     }
   };
 
+  /** Mensagem final: a localização de agora e, se houver, o texto extra. `null` = não enviar. */
+  const finalMessage = async (): Promise<string | null> => {
+    if (!prepareExtra) return message;
+    const extra = await prepareExtra(locationRef.current);
+    if (extra === false) return null;
+    return extra ? `${message}\n\n${extra}` : message;
+  };
+
   const phoneFor = (contact: TrustedContact) => {
     const phone = toBrazilPhoneWithCountry(contact.phone);
     if (!phone) {
@@ -181,25 +199,24 @@ export function useLocationShare({ mode }: { mode: LocationMessageMode }) {
     },
     sendWhatsApp: (contact: TrustedContact) => {
       const phone = phoneFor(contact);
-      if (phone) {
-        void openApp(
-          whatsappLink(phone, message),
-          t('o WhatsApp com a mensagem para {name}', { name: contact.name }),
-        );
-      }
+      if (!phone) return;
+      void finalMessage().then((text) => {
+        if (text) void openApp(whatsappLink(phone, text), t('o WhatsApp com a mensagem para {name}', { name: contact.name }));
+      });
     },
     sendSms: (contact: TrustedContact) => {
       const phone = phoneFor(contact);
-      if (phone) {
-        void openApp(
-          smsLink(phone, message, Platform.OS),
-          t('o SMS com a mensagem para {name}', { name: contact.name }),
-        );
-      }
+      if (!phone) return;
+      void finalMessage().then((text) => {
+        if (text) void openApp(smsLink(phone, text, Platform.OS), t('o SMS com a mensagem para {name}', { name: contact.name }));
+      });
     },
     shareWithSystem: () => {
-      void shareText(message, t('Minha localização')).then((ok) => {
-        if (ok) setOpened(t('o compartilhamento do celular'));
+      void finalMessage().then((text) => {
+        if (!text) return;
+        void shareText(text, t('Minha localização')).then((ok) => {
+          if (ok) setOpened(t('o compartilhamento do celular'));
+        });
       });
     },
     goToContacts: () => router.push('/contatos-confianca' as Href),

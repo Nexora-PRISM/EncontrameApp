@@ -402,7 +402,7 @@ const ALL_HELP_ARTICLES: HelpArticle[] = [
     category: 'rotas',
     question: msg('Como compartilho meu trajeto com alguém de confiança?'),
     answer:
-      msg('No menu, "Trajeto compartilhado" (ou em Chegada segura › Compartilhar com contatos). Primeiro, convide as pessoas em "Contatos e convites": cada uma aceita no app, com a conta dela. Depois, toque em "Compartilhar trajeto", diga de onde sai, para onde vai, em quanto tempo espera chegar e a tolerância, escolha até 5 contatos e confirme que entendeu como funciona. No horário previsto, o app pergunta se você chegou. "Sim, cheguei em segurança" encerra na hora; "Ainda estou em deslocamento" dá mais 15 minutos. Você também pode mudar o destino ou encerrar quando quiser.'),
+      msg('No menu, "Trajeto compartilhado" (ou em Chegada segura › Compartilhar com contatos). Primeiro, convide as pessoas em "Contatos e convites": cada uma aceita no app, com a conta dela. Depois, toque em "Compartilhar trajeto", diga de onde sai, para onde vai, em quanto tempo espera chegar e a tolerância, escolha até 5 contatos e confirme que entendeu como funciona. No horário previsto, o app pergunta se você chegou. "Sim, cheguei em segurança" encerra na hora; "Ainda estou em deslocamento" dá mais 15 minutos. Você também pode mudar o destino ou encerrar quando quiser. Para quem não tem conta, marque "Criar também um link de acompanhamento" e mande o link pelo WhatsApp: a pessoa vê seu deslocamento no mapa até você chegar. Você pode desativar o link quando quiser.'),
     keywords: msg('trajeto compartilhar localização tempo real contatos acompanhar caminho casa'),
     requires: 'tripSharing',
   },

@@ -2,12 +2,14 @@ import { api } from '@/lib/axios';
 import type { TripAlertReason, TripAlertStatus, TripPhase, TripSignal, TripStatus } from '@/lib/trip-rules';
 import type { TripsRepository } from '@/services/trips/trips.repository';
 import type {
+  PublicTripView,
   StaffTripAlert,
   TripAlertEvent,
   TripAlertSummary,
   TripContact,
   TripCoords,
   TripInvitePreview,
+  TripLinkToken,
   TripPoint,
   TripSummary,
   TripView,
@@ -54,6 +56,16 @@ type ApiView = {
   alertReason?: TripAlertReason | null;
   alert?: ApiAlert | null;
   alertEvents?: TripAlertEvent[];
+  link?: { createdAt: string; lastViewedAt?: string | null } | null;
+  linkToken?: string;
+};
+
+type ApiPublicView = Omit<PublicTripView, 'lastPoint' | 'path' | 'destination' | 'endedAt' | 'signal'> & {
+  destination?: TripCoords | null;
+  endedAt?: string | null;
+  signal?: TripSignal | null;
+  lastPoint?: ApiPoint | null;
+  path?: ApiPoint[];
 };
 
 const mapPoint = (p: ApiPoint): TripPoint => ({
@@ -99,6 +111,7 @@ const mapView = (v: ApiView): TripView => ({
   lastPoint: v.lastPoint ? mapPoint(v.lastPoint) : null,
   path: (v.path ?? []).map(mapPoint),
   watcherNames: v.watchers ? v.watchers.map((w) => w.name) : null,
+  link: v.link ? { createdAt: v.link.createdAt, lastViewedAt: v.link.lastViewedAt ?? null } : null,
   otherWatchersCount: v.otherWatchersCount ?? null,
   canRaiseAlert: v.canRaiseAlert === true,
   alertReason: v.alertReason ?? null,
@@ -143,10 +156,29 @@ export const tripsAxiosRepository: TripsRepository = {
         toleranceMinutes: payload.toleranceMinutes,
         contactIds: payload.contactIds.map(Number),
         consentAcceptedAt: payload.consentAcceptedAt,
+        withLink: payload.withLink === true,
       },
       QUIET,
     );
-    return mapView(data);
+    return { ...mapView(data), linkToken: data.linkToken ?? null };
+  },
+  async createLink(id) {
+    const { data } = await api.post<TripLinkToken>(`${tripPath(id)}/link`, undefined, QUIET);
+    return data;
+  },
+  async revokeLink(id) {
+    await api.delete(`${tripPath(id)}/link`, QUIET);
+  },
+  async getPublic(token) {
+    const { data } = await api.get<ApiPublicView>(`/TripLink/${encodeURIComponent(token)}`, QUIET);
+    return {
+      ...data,
+      destination: data.destination ?? null,
+      endedAt: data.endedAt ?? null,
+      signal: data.signal ?? null,
+      lastPoint: data.lastPoint ? mapPoint(data.lastPoint) : null,
+      path: (data.path ?? []).map(mapPoint),
+    };
   },
   async listMine() {
     const { data } = await api.get<(Omit<TripSummary, 'id'> & { tripId: number })[]>('/Trip/mine', QUIET);

@@ -64,6 +64,8 @@ export type TripView = {
   path: TripPoint[];
   /** Só para quem compartilha: os nomes de quem acompanha. */
   watcherNames: string[] | null;
+  /** Só para quem compartilha: link de acompanhamento sem conta (ativo, criado e último acesso). */
+  link: TripLinkInfo | null;
   /** Só para o contato: quantos outros acompanham. */
   otherWatchersCount: number | null;
   canRaiseAlert: boolean;
@@ -104,6 +106,36 @@ export type TripStartPayload = {
   toleranceMinutes: number;
   contactIds: string[];
   consentAcceptedAt: string;
+  /** Cria também o link de acompanhamento sem conta (com ele, os contatos de confiança são opcionais). */
+  withLink?: boolean;
+};
+
+/** Situação do link de acompanhamento, para quem compartilha. */
+export type TripLinkInfo = { createdAt: string; lastViewedAt: string | null };
+
+/** O link recém-criado. O token só vem nesta resposta (o servidor guarda o hash). */
+export type TripLinkToken = { token: string; createdAt: string };
+
+/** Trajeto iniciado; com `withLink`, traz o token do link. */
+export type TripStarted = TripView & { linkToken: string | null };
+
+/**
+ * O que quem recebe o link vê, sem conta: primeiro nome, destino, previsão e, enquanto está a caminho, a última
+ * posição e o caminho. Depois da chegada, só "chegou" (sem posição).
+ */
+export type PublicTripView = {
+  status: 'live' | 'arrived';
+  phase: TripPhase;
+  ownerFirstName: string;
+  destinationLabel: string;
+  destination: TripCoords | null;
+  expectedArrivalAt: string;
+  startedAt: string;
+  endedAt: string | null;
+  shareUntil: string;
+  signal: TripSignal | null;
+  lastPoint: TripPoint | null;
+  path: TripPoint[];
 };
 
 export type TripUpdatePayload = {

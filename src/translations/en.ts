@@ -2883,7 +2883,7 @@ export const en: Readonly<Record<string, string>> = {
   'Há Delegacia Virtual, mas a página oficial não diz se ela aceita desaparecimento. Se não aceitar, vá à delegacia.': 'There is a Virtual Police Station, but the official page does not say whether it accepts missing person reports. If it does not, go to a police station.',
   // Compartilhar meu trajeto e Sinal de Alerta
   'Como compartilho meu trajeto com alguém de confiança?': 'How do I share my trip with someone I trust?',
-  'No menu, "Trajeto compartilhado" (ou em Chegada segura › Compartilhar com contatos). Primeiro, convide as pessoas em "Contatos e convites": cada uma aceita no app, com a conta dela. Depois, toque em "Compartilhar trajeto", diga de onde sai, para onde vai, em quanto tempo espera chegar e a tolerância, escolha até 5 contatos e confirme que entendeu como funciona. No horário previsto, o app pergunta se você chegou. "Sim, cheguei em segurança" encerra na hora; "Ainda estou em deslocamento" dá mais 15 minutos. Você também pode mudar o destino ou encerrar quando quiser.': 'In the menu, "Shared trip" (or Safe arrival › Share with contacts). First, invite people in "Contacts and invites": each one accepts in the app, with their own account. Then tap "Share trip", say where you are leaving from, where you are going, how long you expect to take and the tolerance, choose up to 5 contacts and confirm you understand how it works. At the expected time, the app asks whether you arrived. "Yes, I arrived safely" ends it right away; "I\'m still on my way" adds 15 minutes. You can also change the destination or end sharing whenever you want.',
+  'No menu, "Trajeto compartilhado" (ou em Chegada segura › Compartilhar com contatos). Primeiro, convide as pessoas em "Contatos e convites": cada uma aceita no app, com a conta dela. Depois, toque em "Compartilhar trajeto", diga de onde sai, para onde vai, em quanto tempo espera chegar e a tolerância, escolha até 5 contatos e confirme que entendeu como funciona. No horário previsto, o app pergunta se você chegou. "Sim, cheguei em segurança" encerra na hora; "Ainda estou em deslocamento" dá mais 15 minutos. Você também pode mudar o destino ou encerrar quando quiser. Para quem não tem conta, marque "Criar também um link de acompanhamento" e mande o link pelo WhatsApp: a pessoa vê seu deslocamento no mapa até você chegar. Você pode desativar o link quando quiser.': 'In the menu, "Shared trip" (or Safe arrival › Share with contacts). First, invite people in "Contacts and invites": each one accepts in the app, with their own account. Then tap "Share trip", say where you are leaving from, where you are going, how long you expect to take and the tolerance, choose up to 5 contacts and confirm you understand how it works. At the expected time, the app asks whether you arrived. "Yes, I arrived safely" ends it right away; "I\'m still on my way" adds 15 minutes. You can also change the destination or end sharing whenever you want. For someone without an account, check "Also create a tracking link" and send the link via WhatsApp: they see your route on the map until you arrive. You can turn the link off whenever you want.',
   'trajeto compartilhar localização tempo real contatos acompanhar caminho casa': 'trip share location real time contacts follow route home',
   'Como acompanho o trajeto de alguém?': 'How do I follow someone\'s trip?',
   'Você só acompanha quem enviou um convite e foi aceito por você, e só os trajetos em que essa pessoa escolheu você. Ninguém começa a acompanhar outra pessoa sozinho. Em "Trajeto compartilhado", veja a última localização com o horário, o destino e a previsão. Se a localização parar de atualizar, pode ser bateria, internet ou o celular desligado: tente falar com a pessoa. Quando ela confirma a chegada ou encerra, a localização some.': 'You only follow people who sent you an invite that you accepted, and only the trips in which that person chose you. Nobody starts following someone else on their own. In "Shared trip", see the last location with its time, the destination and the expected arrival. If the location stops updating, it may be the battery, the internet or a phone that is off: try to reach the person. When they confirm arrival or end sharing, the location disappears.',
@@ -3124,7 +3124,6 @@ export const en: Readonly<Record<string, string>> = {
   'Escolha no máximo 5 pessoas para acompanhar este trajeto.': 'Choose at most 5 people to follow this trip.',
   'Sua localização não está sendo enviada': 'Your location is not being sent',
   'Sem a permissão de localização, seus contatos só veem o horário previsto e o aviso de atraso. Você pode permitir nos ajustes do celular e voltar ao trajeto.': 'Without location permission, your contacts only see the expected time and the delay notice. You can allow it in the phone settings and come back to the trip.',
-  'Escolha pelo menos uma pessoa.': 'Choose at least one person.',
   'Para começar, confirme que entendeu como o compartilhamento funciona.': 'To start, confirm that you understand how sharing works.',
   'Você já está compartilhando um trajeto': 'You are already sharing a trip',
   'Encerre o trajeto atual antes de começar outro.': 'End the current trip before starting another one.',
@@ -3160,4 +3159,120 @@ export const en: Readonly<Record<string, string>> = {
   'Compartilhando seu trajeto': 'Sharing your trip',
   'Os contatos que você escolheu veem sua localização até você encerrar.': 'The contacts you chose see your location until you end sharing.',
   'Contatos que não conseguiram falar com quem compartilhava um trajeto.': 'Contacts who could not reach someone sharing a trip.',
+  'Abre o site oficial da Nexora Prism.': 'Opens the official Nexora Prism website.',
+  // evolução comercial e link de acompanhamento (12/2026)
+  '{name} está a caminho de {destination}':
+    '{name} is on the way to {destination}',
+  '{name} chegou ao destino':
+    '{name} has arrived',
+  'Ainda não chegou nenhuma posição. Ela aparece aqui assim que o celular enviar.':
+    'No location has arrived yet. It shows up here as soon as the phone sends it.',
+  'Sem atualização recente: a última posição é de {ago} ({clock}). Pode ser falta de sinal ou o celular sem bateria.':
+    'No recent update: the last location is from {ago} ({clock}). It may be poor signal or a dead battery.',
+  'Posição atualizada {ago} ({clock}).':
+    'Location updated {ago} ({clock}).',
+  'Este recurso ainda não está disponível.':
+    'This feature is not available yet.',
+  'Carregando o acompanhamento…':
+    'Loading the tracking…',
+  'Este acompanhamento terminou':
+    'This tracking has ended',
+  'O link não mostra mais a localização: a pessoa chegou, encerrou o compartilhamento ou o prazo acabou.':
+    'The link no longer shows the location: the person arrived, stopped sharing or the time limit ended.',
+  'Não foi possível carregar agora':
+    'Could not load right now',
+  'Confira sua internet e tente de novo.':
+    'Check your internet connection and try again.',
+  'Acompanhamento em tempo real':
+    'Real-time tracking',
+  'Chegada confirmada':
+    'Arrival confirmed',
+  'A página se atualiza sozinha a cada 30 segundos.':
+    'The page updates itself every 30 seconds.',
+  'Se algo parecer errado, tente falar com {name}. Em perigo, ligue 190.':
+    'If something seems wrong, try to reach {name}. In danger, call 190.',
+  'Este link para de mostrar a localização quando a pessoa chega, encerra o compartilhamento ou o prazo acaba. O Encontra-me não avisa a polícia sozinho.':
+    'This link stops showing the location when the person arrives, stops sharing or the time limit ends. Encontra-me does not alert the police on its own.',
+  'Mandar também o link para acompanharem até eu chegar':
+    'Also send the link so they can follow me until I arrive',
+  'Quem receber toca no link e vê seu deslocamento no mapa, em tempo real, sem precisar de conta. Para quando você chega, encerra ou depois de 12 horas.':
+    'Whoever receives it taps the link and sees your route on the map in real time, without an account. It stops when you arrive, stop sharing or after 12 hours.',
+  'Você já está compartilhando o trajeto para {place}. A mensagem vai com o link desse trajeto.':
+    'You are already sharing your trip to {place}. The message goes with that trip\'s link.',
+  'Para onde você está indo?':
+    'Where are you going?',
+  'Ao enviar, o trajeto começa e sua localização vai sendo atualizada enquanto o app estiver aberto. Quando chegar, abra "Ver meu trajeto" e toque em "Sim, cheguei em segurança".':
+    'When you send it, the trip starts and your location keeps updating while the app is open. When you arrive, open "See my trip" and tap "Yes, I arrived safely".',
+  'Para mandar o link em tempo real, entre na sua conta. Sem conta, a mensagem vai só com a localização de agora.':
+    'To send the real-time link, sign in. Without an account, the message goes only with your current location.',
+  'Preparando o link…':
+    'Preparing the link…',
+  'Ver meu trajeto':
+    'See my trip',
+  'Entre para mandar o link em tempo real':
+    'Sign in to send the real-time link',
+  'O link de acompanhamento precisa da sua conta. Se preferir, desligue a opção e mande só a localização de agora.':
+    'The tracking link needs your account. If you prefer, turn the option off and send only your current location.',
+  'Diga para onde você está indo (pelo menos 2 letras).':
+    'Say where you are going (at least 2 letters).',
+  'Onde eu estava ao enviar':
+    'Where I was when sending',
+  'Não foi possível criar o link':
+    'Could not create the link',
+  'Sem conexão. Desligue a opção para mandar só a localização de agora, ou tente de novo.':
+    'No connection. Turn the option off to send only your current location, or try again.',
+  'Tente de novo. Se preferir, desligue a opção e mande só a localização de agora.':
+    'Try again. If you prefer, turn the option off and send only your current location.',
+  'Link de acompanhamento':
+    'Tracking link',
+  'Quem recebe o link vê seu deslocamento no mapa até você chegar, sem precisar de conta. Mande só para quem você confia: quem tiver o link pode repassá-lo.':
+    'Whoever gets the link sees your route on the map until you arrive, without an account. Send it only to people you trust: anyone with the link can pass it on.',
+  'O endereço do app web não está configurado neste build, então não há link para mandar.':
+    'The web app address is not configured in this build, so there is no link to send.',
+  'Enviar pelo WhatsApp':
+    'Send via WhatsApp',
+  'O app abre o WhatsApp com a mensagem pronta. Ela só chega quando você tocar em enviar.':
+    'The app opens WhatsApp with the message ready. It only arrives when you tap send.',
+  'Este link foi criado em outro aparelho. Para enviar daqui, gere um link novo.':
+    'This link was created on another device. To send it from here, generate a new link.',
+  'Gerar link novo':
+    'Generate a new link',
+  'Gerar link de acompanhamento':
+    'Generate tracking link',
+  'Desativar link':
+    'Turn off link',
+  'Criar também um link de acompanhamento':
+    'Also create a tracking link',
+  'Para mandar pelo WhatsApp a quem não tem conta: a pessoa toca no link e vê seu deslocamento até você chegar.':
+    'To send via WhatsApp to someone without an account: they tap the link and see your route until you arrive.',
+  '• Quem tiver o link também vê, sem conta, até você chegar ou encerrar. O link pode ser repassado, e você pode desativá-lo a qualquer momento.':
+    '• Anyone with the link also sees it, without an account, until you arrive or stop. The link can be passed on, and you can turn it off at any time.',
+  'Escolha pelo menos uma pessoa ou crie o link de acompanhamento.':
+    'Choose at least one person or create the tracking link.',
+  'Estou indo para {destination}. Acompanhe meu trajeto em tempo real até eu chegar: {link}':
+    'I\'m heading to {destination}. Follow my trip in real time until I arrive: {link}',
+  'Nenhum link ativo. Gere um para mandar a quem não tem conta no Encontra-me.':
+    'No active link. Generate one to send to people without an Encontra-me account.',
+  'Link ativo. Aberto pela última vez {ago} (às {clock}).':
+    'Active link. Last opened {ago} (at {clock}).',
+  'Link ativo. Ainda não foi aberto.':
+    'Active link. Not opened yet.',
+  'Gerar um link novo?':
+    'Generate a new link?',
+  'Quem tem o link anterior deixa de ver seu trajeto na hora.':
+    'Anyone with the previous link stops seeing your trip right away.',
+  'Não foi possível gerar o link':
+    'Could not generate the link',
+  'Este trajeto já terminou.':
+    'This trip has already ended.',
+  'Desativar o link?':
+    'Turn off the link?',
+  'Quem tem o link deixa de ver seu trajeto na hora. Seus contatos de confiança continuam acompanhando.':
+    'Anyone with the link stops seeing your trip right away. Your trusted contacts keep following.',
+  'Não foi possível desativar o link':
+    'Could not turn off the link',
+  'Acompanhe meu trajeto':
+    'Follow my trip',
+  'Acompanhar trajeto':
+    'Follow trip',
 };

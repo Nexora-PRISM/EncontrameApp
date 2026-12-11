@@ -2,6 +2,7 @@ import { env } from '@/lib/env';
 import { tripsAxiosRepository } from '@/services/trips/trips.axios.repository';
 import { tripsMockRepository } from '@/services/trips/trips.mock.repository';
 import type {
+  PublicTripView,
   StaffTripAlert,
   StaffTripAlertDecision,
   TripAlertPayload,
@@ -10,8 +11,10 @@ import type {
   TripContacts,
   TripInvite,
   TripInvitePreview,
+  TripLinkToken,
   TripPoint,
   TripStartPayload,
+  TripStarted,
   TripSummary,
   TripUpdatePayload,
   TripView,
@@ -29,7 +32,7 @@ export interface TripsRepository {
   listContacts(): Promise<TripContacts>;
   removeContact(id: string): Promise<void>;
 
-  start(payload: TripStartPayload): Promise<TripView>;
+  start(payload: TripStartPayload): Promise<TripStarted>;
   listMine(): Promise<TripSummary[]>;
   listWatching(): Promise<TripWatchingItem[]>;
   get(id: string): Promise<TripView>;
@@ -37,6 +40,11 @@ export interface TripsRepository {
   addPoints(id: string, points: TripPoint[]): Promise<{ accepted: number }>;
   arrived(id: string): Promise<TripView>;
   cancel(id: string): Promise<TripView>;
+
+  /** Link de acompanhamento sem conta: criar (desativa o anterior), desativar e abrir (público). */
+  createLink(id: string): Promise<TripLinkToken>;
+  revokeLink(id: string): Promise<void>;
+  getPublic(token: string): Promise<PublicTripView>;
 
   raiseAlert(id: string, payload: TripAlertPayload): Promise<TripAlertReceipt>;
   ownerOk(id: string): Promise<TripView>;

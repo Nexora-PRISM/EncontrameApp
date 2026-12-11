@@ -156,6 +156,8 @@ export type TripForm = {
   toleranceMinutes: number;
   contactIds: string[];
   consent: boolean;
+  /** Link de acompanhamento sem conta: com ele, os contatos de confiança são opcionais. */
+  withLink?: boolean;
 };
 
 function labelError(value: string): TripFormCode | null {
@@ -175,7 +177,7 @@ export function validateTripForm(form: TripForm): Partial<Record<keyof TripForm,
   if (destination) errors.destinationLabel = destination;
   if (!(TRIP_ARRIVAL_OPTIONS_MIN as readonly number[]).includes(form.arrivalMinutes)) errors.arrivalMinutes = 'required';
   if (!(TRIP_TOLERANCE_OPTIONS_MIN as readonly number[]).includes(form.toleranceMinutes)) errors.toleranceMinutes = 'required';
-  if (form.contactIds.length === 0) errors.contactIds = 'required';
+  if (form.contactIds.length === 0 && form.withLink !== true) errors.contactIds = 'required';
   else if (form.contactIds.length > TRIP_MAX_WATCHERS) errors.contactIds = 'limit_reached';
   if (!form.consent) errors.consent = 'required';
   return errors;
@@ -261,6 +263,62 @@ export function parseActiveTripRef(raw: string | null, now: Date): ActiveTripRef
     const until = typeof value.until === 'string' ? value.until : '';
     if (!tripId || !Number.isFinite(time(until)) || time(until) <= now.getTime()) return null;
     return { tripId, until };
+  } catch {
+    return null;
+  }
+}
+
+// ---------------------------------------------------------------- link de acompanhamento (sem conta)
+
+/** Token do link: 32 caracteres base64url (192 bits), gerado pelo servidor. */
+export const LINK_TOKEN_LENGTH = 32;
+/** Depois da chegada, o link ainda mostra "chegou" (sem localização) por este tempo. */
+export const LINK_ARRIVED_WINDOW_HOURS = 2;
+
+export function normalizeLinkToken(raw: string | string[] | null | undefined): string | null {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  const token = String(value ?? '').trim();
+  return new RegExp(`^[A-Za-z0-9_-]{${LINK_TOKEN_LENGTH}}$`).test(token) ? token : null;
+}
+
+/** Endereço público do acompanhamento. Sem o endereço do app web configurado, não há link para mandar. */
+export function trackingLink(token: string, webUrl: string): string | null {
+  const base = webUrl.trim().replace(/\/+$/, '');
+  if (!base || !normalizeLinkToken(token)) return null;
+  return `${base}/acompanhar/${token}`;
+}
+
+export type LinkPublicState = 'live' | 'arrived' | null;
+
+/**
+ * O que o link mostra: `live` (a caminho, com a posição), `arrived` (chegou, sem posição, por pouco tempo) ou
+ * `null` (nada). Espelho da regra da API; o modo demonstração usa esta função.
+ */
+export function linkPublicState(
+  trip: { status: TripStatus; shareUntil: string; endedAt: string | null },
+  revoked: boolean,
+  now: Date,
+): LinkPublicState {
+  if (revoked) return null;
+  if (trip.status === 'active') return now.getTime() < time(trip.shareUntil) ? 'live' : null;
+  if (trip.status === 'arrived' && trip.endedAt) {
+    return now.getTime() - time(trip.endedAt) <= LINK_ARRIVED_WINDOW_HOURS * 60 * MINUTE ? 'arrived' : null;
+  }
+  return null;
+}
+
+/** Link guardado neste aparelho para reenviar (o servidor só guarda o hash). Inválido ou de outro formato: null. */
+export type StoredTripLink = { tripId: string; token: string; createdAt: string };
+
+export function parseStoredTripLink(raw: string | null): StoredTripLink | null {
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw) as Record<string, unknown>;
+    const tripId = typeof value.tripId === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(value.tripId) ? value.tripId : null;
+    const token = typeof value.token === 'string' ? normalizeLinkToken(value.token) : null;
+    const createdAt = typeof value.createdAt === 'string' ? value.createdAt : '';
+    if (!tripId || !token || !Number.isFinite(time(createdAt))) return null;
+    return { tripId, token, createdAt };
   } catch {
     return null;
   }

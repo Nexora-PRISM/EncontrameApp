@@ -94,6 +94,11 @@ export function whatsappLink(phoneWithCountry: string, message: string): string 
   return `https://wa.me/${phoneWithCountry}?text=${encodeURIComponent(message)}`;
 }
 
+/** WhatsApp com a mensagem pronta e a pessoa escolhe o contato lá dentro. */
+export function whatsappShareLink(message: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+}
+
 /** No iOS o texto vai depois de "&"; no Android e no web, depois de "?". */
 export function smsLink(phoneWithCountry: string, message: string, os: string): string {
   const separator = os === 'ios' ? '&' : '?';

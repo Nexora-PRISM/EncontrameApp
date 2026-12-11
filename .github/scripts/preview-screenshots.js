@@ -93,6 +93,7 @@ async function run(scheme) {
       ['/trajeto/1', '29-trajeto-quem-acompanha'],
       ['/trajeto/1/alerta', '30-trajeto-sinal-de-alerta'],
       ['/trajeto/contatos', '31-trajeto-contatos'],
+      ['/acompanhar/demoAcompanharTrajetoExemplo2026', '31b-acompanhar-link'],
       ['/trajeto/convite/DEMQ2TRAJETX', '32-trajeto-convite'],
       ['/equipe/trajetos', '33-equipe-trajetos'],
     ]) {

@@ -19,7 +19,22 @@ export const tripKeys = {
   watching: ['trips', 'watching'] as const,
   detail: (id: string) => ['trips', 'detail', id] as const,
   staff: (closed: boolean) => ['trips', 'staff', closed ? 'closed' : 'open'] as const,
+  publicLink: (token: string) => ['trips', 'public-link', token] as const,
 };
+
+/**
+ * Página pública do link de acompanhamento (sem conta). Atualiza a cada 30 s, como o resto do trajeto.
+ * Link inválido, encerrado ou desativado vira erro 404: a tela diz que o acompanhamento terminou.
+ */
+export function usePublicTripQuery(token: string | null) {
+  return useQuery({
+    queryKey: tripKeys.publicLink(token ?? ''),
+    queryFn: () => getTripsRepository().getPublic(token as string),
+    enabled: env.tripSharingEnabled && token != null,
+    refetchInterval: (query) => (query.state.status === 'error' ? false : TRIP_POLL_MS),
+    retry: false,
+  });
+}
 
 /** Desligado (EXPO_PUBLIC_ENABLE_TRIP_SHARING) ou sem conta, nada é consultado. */
 export function useTripContactsQuery(enabled: boolean) {
@@ -97,6 +112,8 @@ export function useTripActions() {
     }),
     arrived: useMutation({ mutationFn: (id: string) => repo().arrived(id), onSuccess: store }),
     cancel: useMutation({ mutationFn: (id: string) => repo().cancel(id), onSuccess: store }),
+    createLink: useMutation({ mutationFn: (id: string) => repo().createLink(id), onSuccess: refresh }),
+    revokeLink: useMutation({ mutationFn: (id: string) => repo().revokeLink(id), onSuccess: refresh }),
     raiseAlert: useMutation({
       mutationFn: ({ id, payload }: { id: string; payload: TripAlertPayload }) => repo().raiseAlert(id, payload),
       onSuccess: refresh,
