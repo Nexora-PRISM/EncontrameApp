@@ -81,7 +81,7 @@ export function AdminComercialSection({ controller: c }: Props) {
 
       <JustificationField justification={c.justification} />
 
-      <ChoiceChips label={t('Seções do painel')} options={c.tabs.map((tab) => ({ value: tab, label: t(TAB_LABEL[tab]) }))} selected={[c.tab]} onToggle={c.setTab} />
+      <ChoiceChips label={t('Seções do painel')} options={c.tabs.map((tab) => ({ value: tab, label: t(TAB_LABEL[tab]) }))} selected={[c.tab]} onToggle={c.setTab} inline />
 
       {c.tab === 'empresas' ? (
         <LoadState loading={q.companies.isLoading} error={q.companies.isError} empty={(q.companies.data ?? []).length === 0} errorText={t('Não foi possível carregar.')} emptyText={t('Nenhuma empresa para analisar.')} onRetry={() => void q.companies.refetch()}>
@@ -89,7 +89,6 @@ export function AdminComercialSection({ controller: c }: Props) {
             <View key={company.id} style={shared.card}>
               <View style={shared.row}>
                 <Text style={[shared.title, styles.flex]}>{company.tradeName}</Text>
-                {company.demo ? <DemoBadge /> : null}
               </View>
               <StatusPill label={t(COMPANY_STATUS_LABEL[company.status])} tone={company.status === 'verificado' ? 'ok' : company.status === 'aguardando_verificacao' ? 'wait' : 'neutral'} />
               <Text style={shared.small}>

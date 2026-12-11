@@ -49,6 +49,7 @@ export function CampanhaWizardSection({ controller: c }: Props) {
   return (
     <LoadState loading={c.loading} error={c.error} empty={false} errorText={t('Não foi possível carregar o portal.')} emptyText="" onRetry={c.retry}>
       {!c.canCreate ? (
+        <View style={shared.gap}>
         <Text style={shared.muted}>
           {!c.company
             ? t('Cadastre a empresa primeiro.')
@@ -56,6 +57,8 @@ export function CampanhaWizardSection({ controller: c }: Props) {
               ? t('Campanhas ficam disponíveis depois que a empresa é verificada.')
               : t('O plano da empresa não inclui campanhas.')}
         </Text>
+        <BrandButton label={t('Voltar ao portal')} variant="outline" onPress={c.finish} />
+        </View>
       ) : (
         <View style={shared.gap}>
           <View style={styles.progress} accessibilityLabel={t('Etapa {n} de {total}', { n: c.step + 1, total: c.steps.length })}>

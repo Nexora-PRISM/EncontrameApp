@@ -49,11 +49,11 @@ export function BenefitCard({
             {benefit.company.tradeName}
           </Text>
         </Pressable>
-        {benefit.demo ? <DemoBadge /> : null}
       </View>
       <View style={shared.wrap}>
         <StatusPill label={t(BENEFIT_KIND_LABEL[benefit.kind])} tone="neutral" />
         <StatusPill label={t(BENEFIT_STATUS_LABEL[benefit.status])} tone={benefit.status === 'ativo' ? 'ok' : 'stop'} />
+        {benefit.demo ? <DemoBadge /> : null}
       </View>
       <Text style={shared.title}>{benefit.title}</Text>
       <Text style={shared.small}>
@@ -122,6 +122,7 @@ export function BeneficiosSection({ controller: c }: Props) {
         options={c.kindOptions.map((kind) => ({ value: kind, label: t(BENEFIT_KIND_LABEL[kind]) }))}
         selected={c.kinds}
         onToggle={c.toggleKind}
+        inline
       />
       <LoadState
         loading={c.loading}

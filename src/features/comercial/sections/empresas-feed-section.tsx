@@ -18,6 +18,8 @@ type Props = { controller: EmpresasController };
 
 /** Impressão: metade do anúncio na tela por pelo menos 1 segundo. */
 const VIEWABILITY = { itemVisiblePercentThreshold: 50, minimumViewTime: 1000 };
+/** Coluna estreita no computador, como num feed (a imagem quadrada não ocupa a tela inteira). */
+const FEED_WIDTH = 600;
 
 export function EmpresasFeedSection({ controller: c }: Props) {
   const t = useT();
@@ -30,12 +32,18 @@ export function EmpresasFeedSection({ controller: c }: Props) {
   ];
 
   const header = (
-    <ContentShell style={styles.header}>
+    <ContentShell style={styles.header} maxWidth={FEED_WIDTH}>
       <ScreenHeader
         title={t('Empresas')}
         onBack={c.goBack}
         accessory={
-          <Pressable onPress={c.go.activity} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('Configurações e atividades')}>
+          <Pressable
+            onPress={c.go.activity}
+            hitSlop={10}
+            accessibilityRole="button"
+            accessibilityLabel={t('Configurações e atividades')}
+            style={styles.headerMenu}
+          >
             <MaterialCommunityIcons name="menu" size={26} color={brand.textDark} />
           </Pressable>
         }
@@ -96,7 +104,7 @@ export function EmpresasFeedSection({ controller: c }: Props) {
         keyExtractor={(ad) => ad.id}
         ListHeaderComponent={header}
         renderItem={({ item }) => (
-          <ContentShell style={styles.item}>
+          <ContentShell style={styles.item} maxWidth={FEED_WIDTH}>
             <AdPostCard
               ad={item}
               handlers={{
@@ -138,6 +146,7 @@ function makeStyles(brand: BrandColors) {
   return StyleSheet.create({
     list: { paddingBottom: 40 },
     header: { gap: 16, paddingBottom: 8 },
+    headerMenu: { marginLeft: 'auto', padding: 4 },
     intro: { fontSize: 15, lineHeight: 21, color: brand.textMuted },
     shortcuts: { flexDirection: 'row', gap: 8 },
     shortcut: {

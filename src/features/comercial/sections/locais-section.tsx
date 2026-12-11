@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 
 import { BrandButton } from '@/components/brand-button';
 import type { LocaisController } from '@/features/comercial/locais.controller';
-import { CommercialOff, DemoBadge, DemoNotice, LoadState, makeCommercialStyles, SponsoredTag } from '@/features/comercial/sections/comercial-ui';
+import { CommercialOff, DemoNotice, LoadState, makeCommercialStyles, SponsoredTag } from '@/features/comercial/sections/comercial-ui';
 import { COMPANY_CATEGORY_LABEL } from '@/lib/comercial/rotulos';
 import { useBrand } from '@/lib/brand-theme';
 import { useT } from '@/lib/i18n';
@@ -35,7 +35,6 @@ export function LocaisSection({ controller: c }: { controller: LocaisController 
                 color={brand.blue}
               />
               <Text style={[shared.title, { flex: 1 }]}>{place.name}</Text>
-              {place.demo ? <DemoBadge /> : null}
             </View>
             <Text style={shared.small}>
               {place.kind === 'servico_util'
