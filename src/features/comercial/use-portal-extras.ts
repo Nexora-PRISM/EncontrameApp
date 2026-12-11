@@ -23,6 +23,14 @@ function dayIso(value: string, end: boolean): string {
   return date.getDate() === Number(match[1]) ? date.toISOString() : 'invalida';
 }
 
+/** Data de hoje (mais `days` dias) no formato do campo, DD/MM/AAAA, para o formulário já abrir preenchido. */
+function dayText(days: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
+}
+
 /** Documentos de verificação: foto ou imagem de cada documento, até 2 MB. */
 export function useDocumentUpload(company: MyCompany | null) {
   const actions = useBusinessActions();
@@ -70,8 +78,9 @@ export function useCompanyBenefits(company: MyCompany | null) {
   const [kind, setKind] = useState<BenefitKind>('cupom');
   const [title, setTitle] = useState('');
   const [terms, setTerms] = useState('');
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+  // Começa hoje e vale 30 dias; a empresa muda se quiser.
+  const [startDate, setStartDate] = useState(() => dayText(0));
+  const [endDate, setEndDate] = useState(() => dayText(30));
   const [discount, setDiscount] = useState('');
   const [quantity, setQuantity] = useState('');
   const [issues, setIssues] = useState<BenefitIssue[]>([]);
@@ -80,8 +89,8 @@ export function useCompanyBenefits(company: MyCompany | null) {
   const reset = () => {
     setTitle('');
     setTerms('');
-    setStartDate('');
-    setEndDate('');
+    setStartDate(dayText(0));
+    setEndDate(dayText(30));
     setDiscount('');
     setQuantity('');
     setIssues([]);
