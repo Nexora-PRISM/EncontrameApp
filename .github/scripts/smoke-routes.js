@@ -163,8 +163,6 @@ async function check(page, errors, label, route, expect) {
     // Nossos apoiadores: telas e cadastro pelo Painel da equipe, até aparecer na página pública.
     for (const route of SUPPORTER_ROUTES) await check(page, errors, route.path, route.path, route.expect);
 
-    // Ecossistema comercial (atualização futura): telas abrem com os dados de demonstração.
-    for (const route of COMMERCIAL_ROUTES) await check(page, errors, route.path, route.path, route.expect);
     const acceptDialog = (dialog) => void dialog.accept().catch(() => undefined);
     page.on('dialog', acceptDialog);
     try {
@@ -194,6 +192,10 @@ async function check(page, errors, label, route, expect) {
     } catch (error) {
       results.push({ label: 'apoiadores (cadastro)', ok: false, detail: error.message });
     }
+
+    // Ecossistema comercial (atualização futura): telas abrem com os dados de demonstração.
+    // Fica depois do cadastro de apoiadores, que começa na tela /equipe/apoiadores aberta logo antes.
+    for (const route of COMMERCIAL_ROUTES) await check(page, errors, route.path, route.path, route.expect);
 
     // Ficha de identificação: criar (só no navegador), mostrar para a polícia e abrir o cadastro já preenchido.
     try {
