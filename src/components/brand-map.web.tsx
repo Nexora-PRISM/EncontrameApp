@@ -41,8 +41,14 @@ export type MapPin = {
   accentColor?: string;
   /** Pulso suave na borda — pessoa com status de busca ativa. */
   pulse?: boolean;
-  /** `note`: aviso de segurança da comunidade (marcador âmbar com ícone, sem foto). */
-  variant?: 'person' | 'note';
+  /**
+   * `note`: aviso de segurança da comunidade (marcador âmbar com ícone, sem foto).
+   * `place`: local de empresa ou serviço (círculo azul com ícone; nunca usar em casos nem avisos).
+   * `cluster`: grupo de marcadores próximos (círculo com o número `count`).
+   */
+  variant?: 'person' | 'note' | 'place' | 'cluster';
+  /** Quantidade no marcador `cluster`. */
+  count?: number;
   /** Ícone do marcador `note` (no web o marcador usa sempre o "!"). */
   icon?: keyof typeof MaterialCommunityIcons.glyphMap;
   onPress?: () => void;
@@ -77,6 +83,8 @@ type Props = {
   showLocationFab?: boolean;
   /** Imagem de satélite com nomes de ruas (Google "hybrid"). */
   satellite?: boolean;
+  /** Relevo (Google "terrain"). Opcional; o satélite tem prioridade. */
+  terrain?: boolean;
   style?: ViewStyle;
 };
 
@@ -115,7 +123,25 @@ function notePinSvg(fill: string, ring: string, mark: string) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect x="6" y="6" width="20" height="20" rx="5" transform="rotate(45 16 16)" fill="${fill}" stroke="${ring}" stroke-width="2.5"/><path d="M16 10.5v7" stroke="${mark}" stroke-width="2.8" stroke-linecap="round"/><circle cx="16" cy="21.5" r="1.7" fill="${mark}"/></svg>`;
 }
 
+/** Local de empresa ou serviço: círculo com uma lojinha (nunca o losango dos avisos). */
+function placePinSvg(fill: string, ring: string, mark: string) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13.5" fill="${fill}" stroke="${ring}" stroke-width="2.5"/><path d="M9.5 12.5l1.6-3.5h9.8l1.6 3.5v1.2a2.2 2.2 0 0 1-4.3 0 2.2 2.2 0 0 1-4.4 0 2.2 2.2 0 0 1-4.3 0z" fill="${mark}"/><path d="M10.6 16.2v6.3h10.8v-6.3" fill="none" stroke="${mark}" stroke-width="1.8"/><rect x="14.2" y="18.4" width="3.6" height="4.1" fill="${mark}"/></svg>`;
+}
+
+/** Grupo de marcadores próximos: círculo com o número. */
+function clusterPinSvg(count: number, fill: string, ring: string, text: string) {
+  const size = count >= 10 ? 44 : 36;
+  const half = size / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${half}" cy="${half}" r="${half - 2}" fill="${fill}" stroke="${ring}" stroke-width="3"/><text x="${half}" y="${half + 5}" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="${text}">${count}</text></svg>`;
+}
+
 function pinIcon(pin: MapPin, brand: BrandColors, emphasized = false) {
+  if (pin.variant === 'place') {
+    return placePinSvg(pin.accentColor ?? brand.blue, emphasized ? brand.orange : brand.onPrimary, brand.onPrimary);
+  }
+  if (pin.variant === 'cluster') {
+    return clusterPinSvg(pin.count ?? 0, brand.navy, brand.onPrimary, brand.onPrimary);
+  }
   if (pin.variant === 'note') {
     return notePinSvg(
       pin.accentColor ?? brand.safetyNote,
@@ -132,7 +158,11 @@ function pinIcon(pin: MapPin, brand: BrandColors, emphasized = false) {
 }
 
 function pinIconSize(pin: MapPin, emphasized: boolean) {
-  if (pin.variant === 'note') {
+  if (pin.variant === 'cluster') {
+    const size = (pin.count ?? 0) >= 10 ? 44 : 36;
+    return { width: size, height: size, anchorX: size / 2, anchorY: size / 2 };
+  }
+  if (pin.variant === 'note' || pin.variant === 'place') {
     const size = emphasized ? 42 : 32;
     return { width: size, height: size, anchorX: size / 2, anchorY: size / 2 };
   }
@@ -318,6 +348,7 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
     mapPadding,
     showLocationFab = true,
     satellite = false,
+    terrain = false,
     style,
   },
   ref,
@@ -329,6 +360,7 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
   const mapStyle = useMemo(() => brandMapStyle(brand, colorScheme), [brand, colorScheme]);
   const mapStyleRef = useRef(mapStyle);
   const satelliteRef = useRef(satellite);
+  const terrainRef = useRef(terrain);
   const apiKey = env.googleMapsWebApiKey;
   const isPreview = Boolean(onPress);
   const [host, setHost] = useState<HTMLElement | null>(null);
@@ -376,12 +408,13 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
   useEffect(() => {
     mapStyleRef.current = mapStyle;
     satelliteRef.current = satellite;
+    terrainRef.current = terrain;
     // No satélite o estilo da marca não se aplica (o Google ignora); volta ao sair.
     mapRef.current?.setOptions({
       styles: satellite ? [] : mapStyle,
-      mapTypeId: satellite ? 'hybrid' : 'roadmap',
+      mapTypeId: satellite ? 'hybrid' : terrain ? 'terrain' : 'roadmap',
     });
-  }, [mapStyle, satellite]);
+  }, [mapStyle, satellite, terrain]);
 
   useEffect(() => {
     mapPaddingRef.current = mapPadding;
@@ -413,7 +446,7 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
           streetViewControl: false,
           fullscreenControl: false,
           styles: satelliteRef.current ? [] : mapStyleRef.current,
-          mapTypeId: satelliteRef.current ? 'hybrid' : 'roadmap',
+          mapTypeId: satelliteRef.current ? 'hybrid' : terrainRef.current ? 'terrain' : 'roadmap',
           padding: mapPaddingRef.current,
         });
 

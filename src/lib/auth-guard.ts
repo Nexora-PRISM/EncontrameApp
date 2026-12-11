@@ -27,6 +27,10 @@ const PROTECTED_PREFIXES = [
   // impacto e parceiros continuam abertos, sem conta.
   '/empresas/painel',
   '/configuracoes-e-atividades',
+  // Atualização futura (Encontra-me NEXT): avisos da conta e painel da família. Hub, mapa inteligente, assistente
+  // e transparência continuam abertos, sem conta.
+  '/central-alertas',
+  '/meus-casos',
 ] as const;
 
 /** Destinos internos permitidos após o login (protegidas + início). */

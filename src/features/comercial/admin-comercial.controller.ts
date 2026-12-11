@@ -14,10 +14,10 @@ import { env } from '@/lib/env';
 import { tr } from '@/lib/i18n';
 import { useSafeBack } from '@/lib/safe-back';
 import { useCommercialAdminActions, useCommercialAdminQueries, useCommercialAdminRoleQuery } from '@/services/comercial/comercial.service';
-import type { AdminCampaign, AdminCompany, AdminReport, PartnerContract } from '@/services/comercial/comercial.types';
+import type { AdminBenefit, AdminCampaign, AdminCompany, AdminReport, PartnerContract } from '@/services/comercial/comercial.types';
 import { useIsStaffQuery } from '@/services/team/team.service';
 
-export const ADMIN_TABS = ['empresas', 'campanhas', 'denuncias', 'planos', 'parceiros', 'financeiro', 'historico'] as const;
+export const ADMIN_TABS = ['empresas', 'campanhas', 'beneficios', 'denuncias', 'planos', 'parceiros', 'financeiro', 'historico'] as const;
 export type AdminTab = (typeof ADMIN_TABS)[number];
 
 type StaffCompanyAction = Exclude<CompanyAction, 'enviar_para_verificacao'>;
@@ -74,6 +74,7 @@ export function useAdminComercialController() {
       actions.decideCompany.isPending ||
       actions.decideCampaign.isPending ||
       actions.decideReport.isPending ||
+      actions.decideBenefit.isPending ||
       actions.savePlan.isPending ||
       actions.setActivation.isPending,
 
@@ -114,6 +115,18 @@ export function useAdminComercialController() {
       if (!(await confirm(tr('Confirmar a decisão sobre "{title}"?', { title: campaign.title })))) return;
       actions.decideCampaign
         .mutateAsync({ id: campaign.id, action, reason })
+        .then(() => justification.clear())
+        .catch(commercialFail);
+    },
+
+    // benefícios criados pelas empresas
+    canDecideBenefits: allowed('admin.beneficios.decidir'),
+    decideBenefit: async (benefit: AdminBenefit, decision: 'aprovar' | 'reprovar') => {
+      const reason = reasonFor(decision === 'reprovar');
+      if (reason == null) return;
+      if (!(await confirm(tr('Confirmar a decisão sobre "{title}"?', { title: benefit.title })))) return;
+      actions.decideBenefit
+        .mutateAsync({ id: benefit.id, decision, reason })
         .then(() => justification.clear())
         .catch(commercialFail);
     },

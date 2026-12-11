@@ -23,11 +23,13 @@ export type CommercialAction =
   | 'campanha.editar'
   | 'campanha.enviar'
   | 'campanha.pausar'
+  | 'beneficio.criar'
   | 'estatisticas.ver'
   | 'faturamento.ver'
   | 'admin.acessar'
   | 'admin.empresas.decidir'
   | 'admin.campanhas.decidir'
+  | 'admin.beneficios.decidir'
   | 'admin.financeiro.ver'
   | 'admin.planos.configurar'
   | 'admin.parceiros.gerir'
@@ -44,21 +46,23 @@ const ADVERTISER_ACTIONS: Record<'anunciante_dono' | 'anunciante_editor' | 'anun
     'campanha.editar',
     'campanha.enviar',
     'campanha.pausar',
+    'beneficio.criar',
     'estatisticas.ver',
     'faturamento.ver',
   ],
-  anunciante_editor: ['empresa.ver', 'campanha.criar', 'campanha.editar', 'campanha.enviar', 'estatisticas.ver'],
+  anunciante_editor: ['empresa.ver', 'campanha.criar', 'campanha.editar', 'campanha.enviar', 'beneficio.criar', 'estatisticas.ver'],
   anunciante_leitor: ['empresa.ver', 'estatisticas.ver'],
 };
 
 const STAFF_ACTIONS: Record<'equipe_comercial' | 'equipe_moderacao' | 'equipe_financeiro' | 'admin_nexora', CommercialAction[]> = {
   equipe_comercial: ['admin.acessar', 'admin.empresas.decidir', 'admin.parceiros.gerir', 'estatisticas.ver'],
-  equipe_moderacao: ['admin.acessar', 'admin.campanhas.decidir', 'admin.denuncias.decidir', 'admin.empresas.decidir'],
+  equipe_moderacao: ['admin.acessar', 'admin.campanhas.decidir', 'admin.beneficios.decidir', 'admin.denuncias.decidir', 'admin.empresas.decidir'],
   equipe_financeiro: ['admin.acessar', 'admin.financeiro.ver', 'faturamento.ver'],
   admin_nexora: [
     'admin.acessar',
     'admin.empresas.decidir',
     'admin.campanhas.decidir',
+    'admin.beneficios.decidir',
     'admin.financeiro.ver',
     'admin.planos.configurar',
     'admin.parceiros.gerir',
@@ -88,6 +92,22 @@ export function can(actor: Actor, action: CommercialAction, targetCompanyId: str
 }
 
 // ---------------------------------------------------------------- auditoria
+
+/** Papéis que o responsável pode dar a quem convida (ninguém vira dono por convite). */
+export const INVITABLE_ROLES = ['anunciante_editor', 'anunciante_leitor'] as const;
+export type InvitableRole = (typeof INVITABLE_ROLES)[number];
+export type InviteIssue = 'email_invalid' | 'role_invalid' | 'duplicate' | 'limit_reached';
+
+/** Convite para a equipe da empresa. `teamSize` conta o dono e quem já foi convidado; `limit` vem do plano. */
+export function validateInvite(email: string, role: string, existingEmails: readonly string[], teamSize: number, limit: number): InviteIssue[] {
+  const issues: InviteIssue[] = [];
+  const clean = email.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean)) issues.push('email_invalid');
+  if (!(INVITABLE_ROLES as readonly string[]).includes(role)) issues.push('role_invalid');
+  if (existingEmails.some((item) => item.trim().toLowerCase() === clean)) issues.push('duplicate');
+  if (teamSize >= limit) issues.push('limit_reached');
+  return issues;
+}
 
 export type AuditEntry = { at: string; actorId: string; actorRole: CommercialRole; action: string; target: string; reason: string | null };
 

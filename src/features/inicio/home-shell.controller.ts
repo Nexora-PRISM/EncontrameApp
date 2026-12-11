@@ -1,8 +1,10 @@
+import * as Linking from 'expo-linking';
 import { type Href, usePathname, useRouter } from 'expo-router';
 import { useMemo } from 'react';
 import { Platform } from 'react-native';
 
 import { updateHomeState, useHomeSharedState } from '@/features/inicio/home-shared-state';
+import { AppInfo } from '@/lib/app-info';
 import { useBrandTheme } from '@/lib/brand-theme';
 import { useI18n } from '@/lib/i18n';
 import type { CategoryFilter } from '@/lib/person-category';
@@ -128,8 +130,15 @@ export function useHomeShellController() {
     goToIdSheets: () => goTo(() => router.push('/ficha' as Href)),
     /** Nossos apoiadores (EXPO_PUBLIC_ENABLE_SUPPORTERS). */
     goToSupporters: () => goTo(() => router.push('/apoiadores' as Href)),
+    /** Instagram da Nexora Prism (rodapé do menu). Se o app não abrir o link, nada quebra. */
+    openInstagram: () => {
+      void Linking.openURL(AppInfo.companyInstagram).catch(() => undefined);
+    },
+    instagramHandle: AppInfo.companyInstagramHandle,
     /** Atualização futura: Empresas e benefícios (EXPO_PUBLIC_ENABLE_COMMERCIAL, desligado em produção). */
     goToBusinesses: () => goTo(() => router.push('/empresas' as Href)),
+    /** Atualização futura: demonstrações do Encontra-me NEXT (EXPO_PUBLIC_ENABLE_NEXT, desligado em produção). */
+    goToNext: () => goTo(() => router.push('/novidades-next' as Href)),
     /** Evolução: Encontra-me Vision (rede de câmeras participantes). */
     goToVision: () => goTo(() => router.push('/vision' as Href)),
     /** Evolução: pista confidencial (Central de Inteligência, ambiente público). */

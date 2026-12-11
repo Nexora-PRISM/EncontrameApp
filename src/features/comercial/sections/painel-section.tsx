@@ -3,13 +3,14 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { BrandButton } from '@/components/brand-button';
 import { BrandField } from '@/components/brand-field';
-import { SettingsGroup, SettingsRow, SettingsSegmented } from '@/components/settings-list';
+import { SettingsGroup, SettingsRow } from '@/components/settings-list';
 import { type BrandColors, Radius } from '@/constants/brand';
 import type { PainelController, PainelTab } from '@/features/comercial/painel.controller';
 import { ChoiceChips, CommercialOff, CompanyAvatar, DemoNotice, LoadState, makeCommercialStyles, StatusPill } from '@/features/comercial/sections/comercial-ui';
+import { BenefitsTab, DocumentsCard, TeamCard } from '@/features/comercial/sections/painel-extras-section';
 import { PLAN_FEATURES } from '@/lib/comercial/assinaturas';
 import type { CampaignStatus } from '@/lib/comercial/campanhas';
-import { COMPANY_DOCUMENTS, type CompanyStatus } from '@/lib/comercial/empresas';
+import type { CompanyStatus } from '@/lib/comercial/empresas';
 import { formatBRL } from '@/lib/comercial/financeiro';
 import {
   AD_FORMAT_LABEL,
@@ -18,7 +19,6 @@ import {
   CAMPAIGN_STATUS_LABEL,
   COMMERCIAL_ROLE_LABEL,
   COMPANY_CATEGORY_LABEL,
-  COMPANY_DOCUMENT_LABEL,
   COMPANY_FIELD_ERROR_LABEL,
   COMPANY_STATUS_LABEL,
   PLAN_FEATURE_LABEL,
@@ -72,6 +72,7 @@ const TABS: { value: PainelTab; label: string }[] = [
   { value: 'resumo', label: msg('Resumo') },
   { value: 'empresa', label: msg('Empresa') },
   { value: 'campanhas', label: msg('Campanhas') },
+  { value: 'beneficios', label: msg('Benefícios') },
   { value: 'plano', label: msg('Plano') },
 ];
 
@@ -87,7 +88,7 @@ export function PainelSection({ controller: c }: Props) {
       <View style={shared.gap}>
         {c.demo ? <DemoNotice text={t('Portal de demonstração: nada é enviado, cobrado ou publicado de verdade.')} /> : null}
         {c.company ? (
-          <SettingsSegmented label={t('Seções do portal')} options={TABS.map((tab) => ({ value: tab.value, label: t(tab.label) }))} value={c.tab} onChange={c.setTab} />
+          <ChoiceChips label={t('Seções do portal')} options={TABS.map((tab) => ({ value: tab.value, label: t(tab.label) }))} selected={[c.tab]} onToggle={c.setTab} inline />
         ) : (
           <Text style={shared.muted}>{t('Cadastre sua empresa para anunciar no Encontra-me. A equipe confere cada cadastro antes de qualquer publicação.')}</Text>
         )}
@@ -122,6 +123,7 @@ export function PainelSection({ controller: c }: Props) {
 
         {!c.company || c.tab === 'empresa' ? <CompanyForm c={c} shared={shared} styles={styles} /> : null}
         {c.company && c.tab === 'campanhas' ? <Campaigns c={c} shared={shared} styles={styles} /> : null}
+        {c.company && c.tab === 'beneficios' ? <BenefitsTab benefits={c.benefits} /> : null}
         {c.company && c.tab === 'plano' ? <Plan c={c} shared={shared} /> : null}
       </View>
     </LoadState>
@@ -206,11 +208,7 @@ function CompanyForm({ c, shared, styles }: { c: PainelController; shared: Share
         <Text style={shared.small}>{t('PNG, JPG ou WebP, até 300 KB. Use só a marca da sua própria empresa.')}</Text>
       </View>
 
-      <SettingsGroup title={t('Documentos de verificação')} footer={t('O envio de documentos depende da API do portal e ainda não está disponível.')}>
-        {COMPANY_DOCUMENTS.map((kind) => (
-          <SettingsRow key={kind} icon="file-document-outline" label={t(COMPANY_DOCUMENT_LABEL[kind])} unavailable />
-        ))}
-      </SettingsGroup>
+      <DocumentsCard documents={c.documents} />
 
       <BrandButton label={t('Salvar cadastro')} onPress={() => void c.save()} loading={c.saving} disabled={!c.editable} />
       {c.canSubmit ? (
@@ -335,9 +333,7 @@ function Plan({ c, shared }: { c: PainelController; shared: Shared }) {
         <SettingsRow icon="receipt" label={t('Faturas')} unavailable />
         <SettingsRow icon="cash-multiple" label={t('Pix, cartão e boleto')} unavailable />
       </SettingsGroup>
-      <SettingsGroup title={t('Equipe da empresa')}>
-        <SettingsRow icon="account-multiple-outline" label={t('Convidar pessoas da empresa')} unavailable />
-      </SettingsGroup>
+      <TeamCard team={c.team} />
     </View>
   );
 }

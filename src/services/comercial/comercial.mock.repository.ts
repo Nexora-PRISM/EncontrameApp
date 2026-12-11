@@ -7,7 +7,7 @@
  * métricas válidas e histórico das decisões. Os dados vivem só na memória deste aparelho e somem ao fechar o app.
  */
 import { DEFAULT_PLAN_CONFIG, planAllows, validatePlanConfig, type PlanConfig } from '@/lib/comercial/assinaturas';
-import { benefitStatus, hiddenByReports, type Benefit } from '@/lib/comercial/beneficios';
+import { benefitListed as benefitListedRule, benefitStatus, hiddenByReports, validateBenefit, type Benefit, type BenefitReview } from '@/lib/comercial/beneficios';
 import {
   CAMPAIGN_ACTION_ACTOR,
   CAMPAIGN_ACTIONS_WITH_REASON,
@@ -20,42 +20,49 @@ import {
 import {
   COMPANY_ACTIONS_WITH_REASON,
   COMPANY_DOCUMENTS,
+  DOCUMENT_MAX_BYTES,
   companyCanPublish,
   companyFormComplete,
   isFreeEmail,
+  missingDocuments,
   nextCompanyStatus,
   type CompanyAction,
   type CompanyCategory,
+  type CompanyDocument,
   type CompanyForm,
   type CompanyStatus,
 } from '@/lib/comercial/empresas';
 import { visibleCommercialPlaces } from '@/lib/comercial/mapa';
 import { aggregateAdEvents, regionBreakdown, type AdEvent } from '@/lib/comercial/metricas';
-import { auditEntryValid, can, type Actor, type CommercialAction, type CommercialRole } from '@/lib/comercial/permissoes';
+import { auditEntryValid, can, validateInvite, type Actor, type CommercialAction, type CommercialRole } from '@/lib/comercial/permissoes';
 import { adContentIssues, adDraftCanBeSubmitted, type AdDraft } from '@/lib/comercial/publicidade';
 import { validateTargeting, type Targeting } from '@/lib/comercial/seguranca';
 import { msg } from '@/lib/i18n-msg';
 import type { ComercialRepository } from '@/services/comercial/comercial.repository';
 import type {
   AdMediaItem,
+  AdminBenefit,
   AdminCampaign,
   AdminCompany,
   AdminReport,
   AdPreferences,
   AuditItem,
   BenefitItem,
+  BenefitPayload,
   CampaignItem,
   CampaignPayload,
   CommercialPlaceItem,
   CompanyPage,
   CompanySummary,
   ImpactCampaign,
+  MyBenefit,
   MyCompany,
   PartnerContract,
   PlanConfigs,
   PollDraft,
   ReportPayload,
   SponsoredAd,
+  TeamMember,
 } from '@/services/comercial/comercial.types';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -321,9 +328,17 @@ function tick(now = new Date()) {
 
 // ---------------------------------------------------------------- benefícios, denúncias, impacto, mapa
 
-type MockBenefit = Benefit & { id: string; companyId: string; savedBy: Set<string> };
+type MockBenefit = Benefit & {
+  id: string;
+  companyId: string;
+  savedBy: Set<string>;
+  /** Benefícios de exemplo já vêm aprovados; os criados no portal passam pela equipe. */
+  review?: BenefitReview;
+  reviewReason?: string | null;
+  createdAt?: string;
+};
 
-const benefits: MockBenefit[] = [
+let benefits: MockBenefit[] = [
   {
     id: 'b1',
     companyId: 'c1',
@@ -432,13 +447,28 @@ const toBenefit = (item: MockBenefit, now: Date): BenefitItem => ({
   demo: true,
 });
 
+const toMyBenefit = (item: MockBenefit, now: Date): MyBenefit => ({
+  ...toBenefit(item, now),
+  review: item.review ?? 'aprovado',
+  reviewReason: item.reviewReason ?? null,
+  removed: item.removed,
+});
+
+/** A equipe sempre começa com a pessoa logada como responsável. */
+function ensureOwner(): TeamMember[] {
+  if (teamMembers.length === 0) {
+    teamMembers = [{ id: 'm0', email: 'voce@empresa-demonstracao.com.br', role: 'anunciante_dono', status: 'ativo', you: true }];
+  }
+  return clone(teamMembers);
+}
+
 const benefitListed = (item: MockBenefit, now: Date) => {
   const owner = companies.find((c) => c.id === item.companyId);
   return (
     owner != null &&
     companyCanPublish(owner.status) &&
     activation.active &&
-    benefitStatus(item, now) === 'ativo' &&
+    benefitListedRule(item, item.review ?? 'aprovado', now) &&
     !hiddenByReports(reportsFor('beneficio', item.id))
   );
 };
@@ -568,6 +598,12 @@ function record(action: string, target: string, reason: string | null, role: Com
 
 const ADVERTISER = (): Actor => ({ role: 'anunciante_dono', companyId: myCompanyId });
 
+/** Documentos enviados pela empresa da demonstração (só na memória). */
+let sentDocuments: CompanyDocument[] = [];
+/** Equipe da empresa da demonstração: a pessoa logada é a dona. */
+let teamMembers: TeamMember[] = [];
+let teamSeq = 1;
+
 function requireAdvertiser(action: CommercialAction) {
   if (!myCompanyId) fail(msg('Cadastre a empresa primeiro.'));
   if (!can(ADVERTISER(), action, myCompanyId)) fail(msg('Seu papel na empresa não permite esta ação.'));
@@ -578,7 +614,7 @@ const toMyCompany = (item: MockCompany): MyCompany => ({
   status: item.status,
   statusReason: item.statusReason,
   form: { ...item.form },
-  documents: COMPANY_DOCUMENTS.map((kind) => ({ kind, sent: false })),
+  documents: COMPANY_DOCUMENTS.map((kind) => ({ kind, sent: sentDocuments.includes(kind) })),
   plan: myPlan,
   planConfig: clone(plans[myPlan]),
   role: 'anunciante_dono',
@@ -821,6 +857,7 @@ export const comercialMockRepository: ComercialRepository = {
     requireAdvertiser('empresa.enviar_verificacao');
     const item = findCompany(myCompanyId as string);
     if (!companyFormComplete(item.form)) fail(msg('Complete o cadastro (todos os campos obrigatórios e o logotipo) antes de enviar.'));
+    if (missingDocuments(sentDocuments).length > 0) fail(msg('Envie o cartão CNPJ e o documento do responsável antes de enviar.'));
     const next = nextCompanyStatus(item.status, 'enviar_para_verificacao') ?? fail(msg('Este cadastro não pode ser enviado agora.'));
     item.status = next;
     item.statusReason = null;
@@ -878,6 +915,91 @@ export const comercialMockRepository: ComercialRepository = {
     item.status = next;
     item.statusReason = null;
     return toCampaign(item);
+  },
+
+  async uploadDocument(kind, dataUrl) {
+    await wait();
+    requireAdvertiser('empresa.editar');
+    if (!(COMPANY_DOCUMENTS as readonly string[]).includes(kind)) fail(msg('Documento inválido.'));
+    const base64 = dataUrl.split(',')[1] ?? '';
+    if (!dataUrl.startsWith('data:image/') || base64.length === 0) fail(msg('Envie uma imagem do documento.'));
+    if (Math.floor((base64.length * 3) / 4) > DOCUMENT_MAX_BYTES) fail(msg('O documento deve ter no máximo 2 MB.'));
+    // A demonstração só marca como enviado; a imagem não é guardada.
+    if (!sentDocuments.includes(kind)) sentDocuments = [...sentDocuments, kind];
+    return toMyCompany(findCompany(myCompanyId as string));
+  },
+
+  async myBenefits() {
+    await wait();
+    if (!myCompanyId) return [];
+    const now = new Date();
+    return benefits.filter((b) => b.companyId === myCompanyId).map((b) => toMyBenefit(b, now)).reverse();
+  },
+
+  async createBenefit(payload: BenefitPayload) {
+    await wait();
+    requireAdvertiser('beneficio.criar');
+    const owner = findCompany(myCompanyId as string);
+    if (!companyCanPublish(owner.status)) fail(msg('A empresa precisa estar verificada para criar benefícios.'));
+    if (!planAllows(plans[myPlan], 'promocoes')) fail(msg('O plano da empresa não inclui promoções e benefícios.'));
+    const draft: Benefit = { ...payload, title: payload.title.trim(), terms: payload.terms.trim(), used: 0, removed: false };
+    if (validateBenefit(draft).length > 0) fail(msg('Confira os dados do benefício.'));
+    if (adContentIssues(`${draft.title}\n${draft.terms}`).some((issue) => issue !== 'needs_proof')) {
+      fail(msg('Anúncios não podem usar desaparecimentos, alertas ou casos.'));
+    }
+    const item: MockBenefit = {
+      ...draft,
+      id: `b-${Date.now().toString(36)}`,
+      companyId: owner.id,
+      savedBy: new Set(),
+      review: 'em_analise',
+      reviewReason: null,
+      createdAt: new Date().toISOString(),
+    };
+    benefits = [...benefits, item];
+    return toMyBenefit(item, new Date());
+  },
+
+  async removeBenefit(id) {
+    await wait();
+    requireAdvertiser('beneficio.criar');
+    const item = benefits.find((b) => b.id === id && b.companyId === myCompanyId) ?? fail(msg('Benefício não encontrado.'));
+    item.removed = true;
+    return toMyBenefit(item, new Date());
+  },
+
+  async team() {
+    await wait();
+    requireAdvertiser('empresa.ver');
+    return ensureOwner();
+  },
+
+  async inviteMember(payload) {
+    await wait();
+    requireAdvertiser('empresa.gerir_equipe');
+    const members = ensureOwner();
+    const issues = validateInvite(
+      payload.email,
+      payload.role,
+      members.map((m) => m.email),
+      members.length,
+      plans[myPlan].limits.teamMembers,
+    );
+    if (issues.includes('limit_reached')) fail(msg('O plano da empresa chegou ao limite de pessoas na equipe.'));
+    if (issues.includes('duplicate')) fail(msg('Esta pessoa já está na equipe.'));
+    if (issues.length > 0) fail(msg('Confira o e-mail e o papel.'));
+    // Na demonstração nenhum e-mail é enviado: o convite só aparece na lista.
+    teamMembers = [...members, { id: `m${teamSeq++}`, email: payload.email.trim().toLowerCase(), role: payload.role, status: 'convidado', you: false }];
+    return clone(teamMembers);
+  },
+
+  async removeMember(id) {
+    await wait();
+    requireAdvertiser('empresa.gerir_equipe');
+    const member = ensureOwner().find((m) => m.id === id) ?? fail(msg('Pessoa não encontrada.'));
+    if (member.you) fail(msg('O responsável não pode sair da própria equipe.'));
+    teamMembers = teamMembers.filter((m) => m.id !== id);
+    return clone(teamMembers);
   },
 
   async campaignStats(id) {
@@ -971,6 +1093,40 @@ export const comercialMockRepository: ComercialRepository = {
     tick();
     const result = (await this.adminCampaigns()).find((c) => c.id === id);
     return result ?? fail(msg('Campanha não encontrada.'));
+  },
+
+  async adminBenefits() {
+    await wait();
+    requireStaff('admin.acessar');
+    return benefits
+      .filter((b) => b.review != null)
+      .map(
+        (b): AdminBenefit => ({
+          id: b.id,
+          companyName: findCompany(b.companyId).form.tradeName,
+          title: b.title,
+          terms: b.terms,
+          kind: b.kind,
+          review: b.review ?? 'aprovado',
+          startsAt: b.startsAt,
+          endsAt: b.endsAt,
+          demo: true,
+        }),
+      )
+      .sort((a, b) => Number(b.review === 'em_analise') - Number(a.review === 'em_analise'));
+  },
+
+  async decideBenefit(id, decision, reason) {
+    await wait();
+    requireStaff('admin.beneficios.decidir');
+    const item = benefits.find((b) => b.id === id) ?? fail(msg('Benefício não encontrado.'));
+    if (item.review !== 'em_analise') fail(msg('Este benefício já foi analisado.'));
+    if (decision === 'reprovar' && reason.trim().length < 10) fail(msg('Escreva a justificativa (pelo menos 10 letras).'));
+    record(`beneficio.${decision}`, item.title, reason.trim() || null);
+    item.review = decision === 'aprovar' ? 'aprovado' : 'reprovado';
+    item.reviewReason = reason.trim() || null;
+    const result = (await this.adminBenefits()).find((b) => b.id === id);
+    return result ?? fail(msg('Benefício não encontrado.'));
   },
 
   async adminReports() {

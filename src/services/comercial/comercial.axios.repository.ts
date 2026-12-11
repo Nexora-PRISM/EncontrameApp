@@ -57,6 +57,13 @@ export const comercialAxiosRepository: ComercialRepository = {
   createCampaign: (payload) => post('/Business/campaign', payload),
   campaignAction: (campaignId, action) => post(`/Business/campaign/${id(campaignId)}/${action}`),
   campaignStats: (campaignId) => get(`/Business/campaign/${id(campaignId)}/stats`),
+  uploadDocument: (kind, dataUrl) => post(`/Business/me/document/${id(kind)}`, { dataUrl }),
+  myBenefits: () => get('/Business/benefit'),
+  createBenefit: (payload) => post('/Business/benefit', payload),
+  removeBenefit: (benefitId) => post(`/Business/benefit/${id(benefitId)}/remove`),
+  team: () => get('/Business/team'),
+  inviteMember: (payload) => post('/Business/team', payload),
+  removeMember: async (memberId) => real((await api.delete(`/Business/team/${id(memberId)}`)).data),
 
   // painel da Nexora Prism
   adminRole: async () => (await get<{ role: Awaited<ReturnType<ComercialRepository['adminRole']>> }>('/CommercialAdmin/role')).role,
@@ -64,6 +71,8 @@ export const comercialAxiosRepository: ComercialRepository = {
   decideCompany: (companyId, action, reason) => post(`/CommercialAdmin/company/${id(companyId)}/decision`, { action, reason }),
   adminCampaigns: () => get('/CommercialAdmin/campaign'),
   decideCampaign: (campaignId, action, reason) => post(`/CommercialAdmin/campaign/${id(campaignId)}/decision`, { action, reason }),
+  adminBenefits: () => get('/CommercialAdmin/benefit'),
+  decideBenefit: (benefitId, decision, reason) => post(`/CommercialAdmin/benefit/${id(benefitId)}/decision`, { decision, reason }),
   adminReports: () => get('/CommercialAdmin/report'),
   decideReport: (reportId, decision, reason) => post(`/CommercialAdmin/report/${id(reportId)}/decision`, { decision, reason }),
   planConfigs: () => get('/CommercialAdmin/plan'),

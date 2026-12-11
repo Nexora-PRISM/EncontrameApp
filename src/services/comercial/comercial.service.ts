@@ -2,11 +2,18 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { PlanConfig } from '@/lib/comercial/assinaturas';
 import type { CampaignAction } from '@/lib/comercial/campanhas';
-import type { CompanyAction, CompanyForm } from '@/lib/comercial/empresas';
+import type { CompanyAction, CompanyDocument, CompanyForm } from '@/lib/comercial/empresas';
 import { env } from '@/lib/env';
 import { useSessionUser } from '@/lib/use-session-user';
 import { getComercialRepository } from '@/services/comercial/comercial.repository';
-import type { AdPreferences, CampaignPayload, ReportPayload, TrackEventPayload } from '@/services/comercial/comercial.types';
+import type {
+  AdPreferences,
+  BenefitPayload,
+  CampaignPayload,
+  InvitePayload,
+  ReportPayload,
+  TrackEventPayload,
+} from '@/services/comercial/comercial.types';
 
 /** Tudo do ecossistema comercial fica sob esta chave (uma mudança atualiza feed, perfil, painel e atividade). */
 export const comercialKeys = {
@@ -117,6 +124,24 @@ export function useCampaignStatsQuery(id: string | null) {
   });
 }
 
+export function useMyBenefitsQuery(enabled: boolean) {
+  const user = useSessionUser()?.id;
+  return useQuery({
+    queryKey: ['comercial', 'business', user ?? 'anon', 'benefits'],
+    queryFn: () => getComercialRepository().myBenefits(),
+    enabled: on && enabled && user != null,
+  });
+}
+
+export function useTeamQuery(enabled: boolean) {
+  const user = useSessionUser()?.id;
+  return useQuery({
+    queryKey: ['comercial', 'business', user ?? 'anon', 'team'],
+    queryFn: () => getComercialRepository().team(),
+    enabled: on && enabled && user != null,
+  });
+}
+
 export function useBusinessActions() {
   const queryClient = useQueryClient();
   const refresh = () => queryClient.invalidateQueries({ queryKey: comercialKeys.all });
@@ -125,6 +150,14 @@ export function useBusinessActions() {
     saveCompany: useMutation({ mutationFn: (form: CompanyForm) => repo().saveCompany(form), onSuccess: refresh }),
     submitCompany: useMutation({ mutationFn: () => repo().submitCompany(), onSuccess: refresh }),
     createCampaign: useMutation({ mutationFn: (payload: CampaignPayload) => repo().createCampaign(payload), onSuccess: refresh }),
+    uploadDocument: useMutation({
+      mutationFn: ({ kind, dataUrl }: { kind: CompanyDocument; dataUrl: string }) => repo().uploadDocument(kind, dataUrl),
+      onSuccess: refresh,
+    }),
+    createBenefit: useMutation({ mutationFn: (payload: BenefitPayload) => repo().createBenefit(payload), onSuccess: refresh }),
+    removeBenefit: useMutation({ mutationFn: (id: string) => repo().removeBenefit(id), onSuccess: refresh }),
+    inviteMember: useMutation({ mutationFn: (payload: InvitePayload) => repo().inviteMember(payload), onSuccess: refresh }),
+    removeMember: useMutation({ mutationFn: (id: string) => repo().removeMember(id), onSuccess: refresh }),
     campaignAction: useMutation({
       mutationFn: ({ id, action }: { id: string; action: Extract<CampaignAction, 'enviar' | 'pausar' | 'retomar' | 'encerrar'> }) =>
         repo().campaignAction(id, action),
@@ -146,6 +179,7 @@ export function useCommercialAdminQueries(enabled: boolean, tab: string) {
   return {
     companies: useQuery({ queryKey: comercialKeys.admin('companies'), queryFn: () => repo().adminCompanies(), enabled: when('empresas') }),
     campaigns: useQuery({ queryKey: comercialKeys.admin('campaigns'), queryFn: () => repo().adminCampaigns(), enabled: when('campanhas') }),
+    benefits: useQuery({ queryKey: comercialKeys.admin('benefits'), queryFn: () => repo().adminBenefits(), enabled: when('beneficios') }),
     reports: useQuery({ queryKey: comercialKeys.admin('reports'), queryFn: () => repo().adminReports(), enabled: when('denuncias') }),
     plans: useQuery({ queryKey: comercialKeys.admin('plans'), queryFn: () => repo().planConfigs(), enabled: when('planos') }),
     partners: useQuery({ queryKey: comercialKeys.admin('partners'), queryFn: () => repo().partnerContracts(), enabled: when('parceiros') }),
@@ -175,6 +209,11 @@ export function useCommercialAdminActions() {
         action: Extract<CampaignAction, 'aprovar' | 'pedir_alteracoes' | 'reprovar' | 'suspender'>;
         reason: string;
       }) => repo().decideCampaign(id, action, reason),
+      onSuccess: refresh,
+    }),
+    decideBenefit: useMutation({
+      mutationFn: ({ id, decision, reason }: { id: string; decision: 'aprovar' | 'reprovar'; reason: string }) =>
+        repo().decideBenefit(id, decision, reason),
       onSuccess: refresh,
     }),
     decideReport: useMutation({

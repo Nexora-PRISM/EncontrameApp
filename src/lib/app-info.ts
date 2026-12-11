@@ -13,6 +13,9 @@ export const AppInfo = {
   mission:
     msg('Mobilização social para encontrar pessoas desaparecidas, com prioridade para a proteção de crianças e mulheres — e aberta a toda a sociedade.'),
   companySite: 'https://nexoraprism.com.br',
+  /** Instagram oficial da Nexora Prism (só em "Sobre" e no rodapé do menu, nunca nas telas de segurança). */
+  companyInstagram: 'https://www.instagram.com/nexoraprism_/',
+  companyInstagramHandle: '@nexoraprism_',
   supportEmail: 'contato@nexoraprism.com.br',
   /** Página HTML pública (Play Store e link dentro do app). */
   privacyPolicyUrl: 'https://encontrame.nexoraprism.com.br/privacidade',

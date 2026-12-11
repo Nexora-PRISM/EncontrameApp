@@ -88,6 +88,16 @@ export type CompanyCategory = (typeof COMPANY_CATEGORIES)[number];
 export const COMPANY_DOCUMENTS = ['cartao_cnpj', 'contrato_social', 'documento_responsavel', 'comprovante_endereco'] as const;
 export type CompanyDocument = (typeof COMPANY_DOCUMENTS)[number];
 
+/** Sem estes dois, o cadastro não vai para a verificação (os outros ajudam, mas são opcionais). */
+export const REQUIRED_DOCUMENTS: readonly CompanyDocument[] = ['cartao_cnpj', 'documento_responsavel'];
+
+/** Tamanho máximo de cada documento enviado (imagem ou foto do documento). */
+export const DOCUMENT_MAX_BYTES = 2 * 1024 * 1024;
+
+export function missingDocuments(sent: readonly CompanyDocument[]): CompanyDocument[] {
+  return REQUIRED_DOCUMENTS.filter((doc) => !sent.includes(doc));
+}
+
 
 export type CompanyForm = {
   tradeName: string;

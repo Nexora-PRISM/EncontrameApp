@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { useShortDate } from '@/features/comercial/beneficios.controller';
 import { commercialFail } from '@/features/comercial/use-ad-actions';
+import { useCompanyBenefits, useCompanyTeam, useDocumentUpload } from '@/features/comercial/use-portal-extras';
 import { type CampaignAction, nextCampaignStatus } from '@/lib/comercial/campanhas';
 import { COMPANY_CATEGORIES, companyFormComplete, formatCnpj, isFreeEmail, validateCompanyForm, type CompanyForm } from '@/lib/comercial/empresas';
 import { can, type CommercialAction } from '@/lib/comercial/permissoes';
@@ -18,7 +19,7 @@ import { useSessionUser } from '@/lib/use-session-user';
 import { useBusinessActions, useCampaignStatsQuery, useMyCampaignsQuery, useMyCompanyQuery } from '@/services/comercial/comercial.service';
 import type { CampaignItem } from '@/services/comercial/comercial.types';
 
-export type PainelTab = 'resumo' | 'empresa' | 'campanhas' | 'plano';
+export type PainelTab = 'resumo' | 'empresa' | 'campanhas' | 'beneficios' | 'plano';
 
 const EMPTY_FORM: CompanyForm = {
   tradeName: '',
@@ -48,7 +49,7 @@ const ACTION_PERMISSION: Record<CompanyCampaignAction, CommercialAction> = {
 
 /**
  * "/empresas/painel": portal da empresa (exige conta). Cadastro com CNPJ, envio para verificação, campanhas,
- * estatísticas somadas e plano. Pagamentos e documentos dependem da API e aparecem como "Em breve".
+ * estatísticas somadas, benefícios, equipe e plano. Pagamentos dependem de provedor e aparecem como "Em breve".
  */
 export function usePainelController() {
   const router = useRouter();
@@ -65,6 +66,9 @@ export function usePainelController() {
   const [showErrors, setShowErrors] = useState(false);
   const [statsFor, setStatsFor] = useState<string | null>(null);
   const statsQuery = useCampaignStatsQuery(statsFor);
+  const documents = useDocumentUpload(company);
+  const benefits = useCompanyBenefits(company);
+  const team = useCompanyTeam(company);
 
   const base = draft ?? company?.form ?? EMPTY_FORM;
   const logoType = picker.photoBase64 ? logoTypeFromBase64(picker.photoBase64) : null;
@@ -100,6 +104,9 @@ export function usePainelController() {
     company,
     tab,
     setTab,
+    documents,
+    benefits,
+    team,
     formatDate,
 
     // cadastro
@@ -126,6 +133,10 @@ export function usePainelController() {
       if (!companyFormComplete(form)) {
         setShowErrors(true);
         showAlert(tr('Cadastro incompleto'), tr('Complete os campos obrigatórios e envie o logotipo.'));
+        return;
+      }
+      if (documents.missing.length > 0) {
+        showAlert(tr('Faltam documentos'), tr('Envie o cartão CNPJ e o documento do responsável antes de enviar.'));
         return;
       }
       const ok = await confirmAction({

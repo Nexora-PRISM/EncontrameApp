@@ -1,5 +1,6 @@
 import * as Linking from 'expo-linking';
 import { type Href, useRouter } from 'expo-router';
+import { useState } from 'react';
 
 import { showAlert } from '@/lib/dialog';
 import { env } from '@/lib/env';
@@ -10,13 +11,16 @@ import { useCommercialPlacesQuery } from '@/services/comercial/comercial.service
 import type { CommercialPlaceItem } from '@/services/comercial/comercial.types';
 
 /**
- * "/empresas/locais": empresas verificadas e serviços úteis da região, em lista leve (sem GPS contínuo).
+ * "/empresas/locais": empresas verificadas e serviços úteis da região, em lista leve ou num mapa só de empresas
+ * (marcador próprio de loja, sem GPS contínuo).
  * Não usa o mapa de alertas: a camada comercial nunca aparece junto dos casos.
  */
 export function useLocaisController() {
   const router = useRouter();
   const goBack = useSafeBack('/empresas' as Href);
   const query = useCommercialPlacesQuery();
+  const [view, setView] = useState<'lista' | 'mapa'>('lista');
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const places = query.data ?? [];
   // Patrocinados primeiro (no máximo 6, regra do servidor), depois serviços úteis e o resto por nome.
   const sorted = [...places].sort(
@@ -32,6 +36,11 @@ export function useLocaisController() {
       void query.refetch();
     },
     places: sorted,
+    /** Lista (padrão, mais leve) ou mapa só de empresas, separado do mapa de alertas. */
+    view,
+    setView,
+    selected: sorted.find((place) => place.id === selectedId) ?? null,
+    select: (id: string | null) => setSelectedId(id),
     demo: places.some((place) => place.demo),
     openCompany: (place: CommercialPlaceItem) => {
       if (place.companyId) router.push(`/empresas/${encodeURIComponent(place.companyId)}` as Href);

@@ -82,6 +82,10 @@ describe('demonstração comercial (mock)', () => {
     await assert.rejects(repo.createCampaign({}), ComercialDemoError, 'sem empresa não cria campanha');
     const saved = await repo.saveCompany(form);
     assert.equal(saved.status, 'incompleto');
+    await assert.rejects(repo.submitCompany(), ComercialDemoError, 'sem documentos não envia');
+    await assert.rejects(repo.uploadDocument('cartao_cnpj', 'data:text/plain;base64,AAAA'), ComercialDemoError, 'só imagem');
+    await repo.uploadDocument('cartao_cnpj', LOGO);
+    await repo.uploadDocument('documento_responsavel', LOGO);
     const sent = await repo.submitCompany();
     assert.equal(sent.status, 'aguardando_verificacao');
     await assert.rejects(repo.saveCompany(form), ComercialDemoError, 'em análise não edita');
@@ -173,5 +177,41 @@ describe('demonstração comercial (mock)', () => {
     assert.equal(plans.pro.monthlyPriceCents, null);
     await assert.rejects(repo.savePlanConfig({ ...plans.pro, monthlyPriceCents: -1 }), ComercialDemoError);
     assert.deepEqual(await repo.finance(), { connected: false, reason: 'payment_not_configured' });
+  });
+
+  test('benefício criado pela empresa só aparece depois da equipe aprovar', async () => {
+    const payload = {
+      kind: 'cupom',
+      title: 'Cupom de teste',
+      terms: 'Regras do cupom de teste, válidas só na demonstração.',
+      startsAt: day(-1),
+      endsAt: day(10),
+      discountPercent: null,
+      quantity: null,
+    };
+    await assert.rejects(repo.createBenefit({ ...payload, terms: 'curta' }), ComercialDemoError);
+    const created = await repo.createBenefit(payload);
+    assert.equal(created.review, 'em_analise');
+    assert.equal((await repo.benefits()).some((b) => b.id === created.id), false);
+    await assert.rejects(repo.decideBenefit(created.id, 'reprovar', 'não'), ComercialDemoError);
+    await repo.decideBenefit(created.id, 'aprovar', '');
+    assert.equal((await repo.benefits()).some((b) => b.id === created.id), true);
+    await repo.removeBenefit(created.id);
+    assert.equal((await repo.benefits()).some((b) => b.id === created.id), false);
+  });
+
+  test('equipe da empresa: convite dentro do limite do plano e sem repetir', async () => {
+    const team = await repo.team();
+    assert.equal(team.length, 1);
+    assert.equal(team[0].you, true);
+    const invited = await repo.inviteMember({ email: 'editor@empresa-teste.com.br', role: 'anunciante_editor' });
+    assert.equal(invited.length, 2);
+    assert.equal(invited[1].status, 'convidado');
+    await assert.rejects(repo.inviteMember({ email: 'EDITOR@empresa-teste.com.br', role: 'anunciante_leitor' }), ComercialDemoError);
+    await assert.rejects(repo.inviteMember({ email: 'dono@empresa-teste.com.br', role: 'anunciante_dono' }), ComercialDemoError);
+    await repo.inviteMember({ email: 'leitor@empresa-teste.com.br', role: 'anunciante_leitor' });
+    await assert.rejects(repo.inviteMember({ email: 'quarta@empresa-teste.com.br', role: 'anunciante_leitor' }), ComercialDemoError, 'Pro: até 3');
+    await assert.rejects(repo.removeMember('m0'), ComercialDemoError, 'responsável não sai');
+    assert.equal((await repo.removeMember(invited[1].id)).length, 2);
   });
 });

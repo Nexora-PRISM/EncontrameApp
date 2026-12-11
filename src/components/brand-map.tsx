@@ -31,8 +31,14 @@ export type MapPin = {
   accentColor?: string;
   /** Pulso suave na borda — pessoa com status de busca ativa. */
   pulse?: boolean;
-  /** `note`: aviso de segurança da comunidade (marcador âmbar com ícone, sem foto). */
-  variant?: 'person' | 'note';
+  /**
+   * `note`: aviso de segurança da comunidade (marcador âmbar com ícone, sem foto).
+   * `place`: local de empresa ou serviço (círculo azul com ícone; nunca usar em casos nem avisos).
+   * `cluster`: grupo de marcadores próximos (círculo com o número `count`).
+   */
+  variant?: 'person' | 'note' | 'place' | 'cluster';
+  /** Quantidade no marcador `cluster`. */
+  count?: number;
   /** Ícone do marcador `note` (no web o marcador usa sempre o "!"). */
   icon?: keyof typeof MaterialCommunityIcons.glyphMap;
   onPress?: () => void;
@@ -67,6 +73,8 @@ type Props = {
   showLocationFab?: boolean;
   /** Imagem de satélite com nomes de ruas (Google "hybrid"). */
   satellite?: boolean;
+  /** Relevo (Google "terrain"). Opcional; o satélite tem prioridade. */
+  terrain?: boolean;
   style?: ViewStyle;
 };
 
@@ -126,6 +134,7 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
     mapPadding,
     showLocationFab = true,
     satellite = false,
+    terrain = false,
     style,
   },
   ref,
@@ -172,7 +181,7 @@ export const BrandMap = forwardRef<BrandMapHandle, Props>(function BrandMap(
         ref={mapRef}
         style={[styles.mapView, rounded && styles.roundedMap]}
         customMapStyle={satellite ? undefined : mapStyle}
-        mapType={satellite ? 'hybrid' : 'standard'}
+        mapType={satellite ? 'hybrid' : terrain ? 'terrain' : 'standard'}
         initialRegion={region}
         userInterfaceStyle={colorScheme}
         onPress={(event) => {
@@ -349,7 +358,15 @@ function PersonPinMarker({
       }}
     >
       <View style={styles.pin}>
-        {pin.variant === 'note' ? (
+        {pin.variant === 'place' ? (
+          <View style={[styles.placeBadge, { backgroundColor: pin.accentColor ?? brand.blue }]}>
+            <MaterialCommunityIcons name={pin.icon ?? 'storefront-outline'} size={emphasized ? 20 : 16} color={brand.onPrimary} />
+          </View>
+        ) : pin.variant === 'cluster' ? (
+          <View style={[styles.clusterBadge, (pin.count ?? 0) >= 10 && styles.clusterBadgeLg]}>
+            <Text style={styles.clusterText}>{pin.count ?? 0}</Text>
+          </View>
+        ) : pin.variant === 'note' ? (
           <View
             style={[
               emphasized ? styles.noteBadgeLg : styles.noteBadge,
@@ -483,6 +500,36 @@ function makeStyles(brand: BrandColors) {
     },
     noteIcon: {
       transform: [{ rotate: '-45deg' }],
+    },
+    placeBadge: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 2.5,
+      borderColor: brand.onPrimary,
+    },
+    clusterBadge: {
+      minWidth: 36,
+      height: 36,
+      borderRadius: 18,
+      paddingHorizontal: 6,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: brand.navy,
+      borderWidth: 3,
+      borderColor: brand.onPrimary,
+    },
+    clusterBadgeLg: {
+      minWidth: 44,
+      height: 44,
+      borderRadius: 22,
+    },
+    clusterText: {
+      fontSize: 14,
+      fontWeight: '800',
+      color: brand.onPrimary,
     },
     pinPhoto: {
       width: 36,

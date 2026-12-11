@@ -274,6 +274,17 @@ export function InicioMenuDrawerSection({ controller }: InicioMenuDrawerSectionP
               },
             ]
           : []),
+        ...(env.nextEnabled
+          ? [
+              {
+                key: 'next',
+                label: t('Novidades em teste'),
+                icon: 'flask-outline' as const,
+                color: brand.categoryChild,
+                onPress: controller.goToNext,
+              },
+            ]
+          : []),
       ],
     },
     {
@@ -397,6 +408,15 @@ export function InicioMenuDrawerSection({ controller }: InicioMenuDrawerSectionP
             <MenuItemRow item={accountItem} brand={brand} styles={styles} />
             {/* Assinatura no rodapé, como o "from Meta". */}
             <NexoraSignature size="sm" style={styles.signature} />
+            <Pressable
+              onPress={controller.openInstagram}
+              accessibilityRole="link"
+              accessibilityLabel={t('Instagram da Nexora Prism')}
+              style={({ pressed }) => [styles.instagram, pressed && { opacity: 0.7 }]}
+            >
+              <MaterialCommunityIcons name="instagram" size={16} color={brand.label} />
+              <Text style={styles.instagramText}>{controller.instagramHandle}</Text>
+            </Pressable>
           </View>
         </Animated.View>
       </View>
@@ -480,6 +500,19 @@ function makeStyles(brand: BrandColors, drawerWidth: number) {
     },
     signature: {
       paddingTop: 10,
+    },
+    instagram: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 6,
+      paddingTop: 6,
+      alignSelf: 'center',
+    },
+    instagramText: {
+      fontSize: 13,
+      fontWeight: '600',
+      color: brand.label,
     },
     themeTitleRow: {
       flexDirection: 'row',

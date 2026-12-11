@@ -53,6 +53,12 @@ export function SobreInfoSection({ controller }: Props) {
           description={info.companySite.replace('https://', '')}
           onPress={controller.openSite}
         />
+        <SettingsRow
+          icon="instagram"
+          label={t('Instagram da Nexora Prism')}
+          description={info.companyInstagramHandle}
+          onPress={controller.openInstagram}
+        />
       </SettingsGroup>
 
       <SettingsGroup

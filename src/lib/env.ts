@@ -133,6 +133,13 @@ export const env = {
    */
   commercialEnabled: commercialAreaEnabled(process.env.EXPO_PUBLIC_ENABLE_COMMERCIAL, __DEV__),
   /**
+   * Demonstrações do Encontra-me NEXT (central de alertas, painel da família, transparência, assistente de
+   * orientação e mapa inteligente). Ligado em desenvolvimento; em produção só com EXPO_PUBLIC_ENABLE_NEXT=true,
+   * depois de existir a API (docs/evolucao/next/).
+   */
+  nextEnabled:
+    process.env.EXPO_PUBLIC_ENABLE_NEXT === 'true' || (__DEV__ && process.env.EXPO_PUBLIC_ENABLE_NEXT !== 'false'),
+  /**
    * Endereço público do app web (ex.: https://encontrame.nexoraprism.com.br), sem barra no fim.
    * Quando preenchido, o texto de divulgação de um caso inclui o link da página dele.
    */

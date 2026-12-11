@@ -11,6 +11,7 @@ import { JustificationField } from '@/features/equipe/sections/justification-fie
 import { formatBRL } from '@/lib/comercial/financeiro';
 import {
   AD_DRAFT_ISSUE_LABEL,
+  BENEFIT_KIND_LABEL,
   AD_FORMAT_LABEL,
   BUSINESS_PLAN_LABEL,
   CAMPAIGN_STATUS_LABEL,
@@ -29,6 +30,7 @@ import { msg } from '@/lib/i18n-msg';
 const TAB_LABEL: Record<AdminTab, string> = {
   empresas: msg('Empresas'),
   campanhas: msg('Campanhas'),
+  beneficios: msg('Benefícios'),
   denuncias: msg('Denúncias'),
   planos: msg('Planos'),
   parceiros: msg('Parceiros'),
@@ -128,6 +130,32 @@ export function AdminComercialSection({ controller: c }: Props) {
                   <BrandButton key={action} label={t(DECISION_LABEL[action] ?? action)} variant="outline" onPress={() => void c.decideCampaign(campaign, action)} disabled={c.busy} />
                 ))}
               </View>
+            </View>
+          ))}
+        </LoadState>
+      ) : null}
+
+      {c.tab === 'beneficios' ? (
+        <LoadState loading={q.benefits.isLoading} error={q.benefits.isError} empty={(q.benefits.data ?? []).length === 0} errorText={t('Não foi possível carregar.')} emptyText={t('Nenhum benefício enviado pelas empresas.')} onRetry={() => void q.benefits.refetch()}>
+          {(q.benefits.data ?? []).map((benefit) => (
+            <View key={benefit.id} style={shared.card}>
+              <View style={shared.row}>
+                <Text style={[shared.title, styles.flex]}>{benefit.title}</Text>
+                <StatusPill
+                  label={benefit.review === 'em_analise' ? t('Em análise') : benefit.review === 'aprovado' ? t('Aprovado') : t('Reprovado')}
+                  tone={benefit.review === 'em_analise' ? 'wait' : benefit.review === 'aprovado' ? 'ok' : 'stop'}
+                />
+              </View>
+              <Text style={shared.small}>
+                {benefit.companyName} · {t(BENEFIT_KIND_LABEL[benefit.kind])} · {c.formatDate(benefit.startsAt)}–{c.formatDate(benefit.endsAt)}
+              </Text>
+              <Text style={shared.body}>{benefit.terms}</Text>
+              {benefit.review === 'em_analise' && c.canDecideBenefits ? (
+                <View style={shared.wrap}>
+                  <BrandButton label={t('Aprovar')} variant="outline" onPress={() => void c.decideBenefit(benefit, 'aprovar')} disabled={c.busy} />
+                  <BrandButton label={t('Reprovar')} variant="outline" onPress={() => void c.decideBenefit(benefit, 'reprovar')} disabled={c.busy} />
+                </View>
+              ) : null}
             </View>
           ))}
         </LoadState>

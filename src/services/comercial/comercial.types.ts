@@ -1,10 +1,10 @@
 import type { BusinessPlan, PlanConfig } from '@/lib/comercial/assinaturas';
-import type { BenefitKind, BenefitStatus, ReportReason } from '@/lib/comercial/beneficios';
+import type { BenefitKind, BenefitReview, BenefitStatus, ReportReason } from '@/lib/comercial/beneficios';
 import type { CampaignObjective, CampaignSchedule, CampaignStatus } from '@/lib/comercial/campanhas';
 import type { CompanyCategory, CompanyDocument, CompanyForm, CompanyStatus } from '@/lib/comercial/empresas';
 import type { CommercialPlaceKind } from '@/lib/comercial/mapa';
 import type { PartnerModality, PartnerStatus } from '@/lib/comercial/patrocinadores';
-import type { AuditEntry, CommercialRole } from '@/lib/comercial/permissoes';
+import type { AuditEntry, CommercialRole, InvitableRole } from '@/lib/comercial/permissoes';
 import type { AdContentIssue, AdCta, AdDraft, AdFormat } from '@/lib/comercial/publicidade';
 import type { DeclaredInterest, Targeting } from '@/lib/comercial/seguranca';
 import type { AdEventKind } from '@/lib/comercial/metricas';
@@ -178,7 +178,42 @@ export type CampaignStats = Demo & {
   regions: { region: string; reach: number | 'menos_de_10' }[];
 };
 
+/** Benefício da própria empresa, com a análise da equipe. */
+export type MyBenefit = BenefitItem & { review: BenefitReview; reviewReason: string | null; removed: boolean };
+
+export type BenefitPayload = {
+  kind: BenefitKind;
+  title: string;
+  terms: string;
+  startsAt: string;
+  endsAt: string;
+  discountPercent: number | null;
+  quantity: number | null;
+};
+
+/** Pessoa da equipe da empresa. Só nome e e-mail que a própria empresa informou. */
+export type TeamMember = {
+  id: string;
+  email: string;
+  role: CommercialRole;
+  status: 'ativo' | 'convidado';
+  you: boolean;
+};
+
+export type InvitePayload = { email: string; role: InvitableRole };
+
 // ---------------------------------------------------------------- painel da Nexora Prism
+
+export type AdminBenefit = Demo & {
+  id: string;
+  companyName: string;
+  title: string;
+  terms: string;
+  kind: BenefitKind;
+  review: BenefitReview;
+  startsAt: string;
+  endsAt: string;
+};
 
 export type AdminCompany = Demo & {
   id: string;

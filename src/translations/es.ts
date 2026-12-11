@@ -3826,8 +3826,6 @@ export const es: Readonly<Record<string, string>> = {
     'PNG, JPG o WebP, hasta 300 KB. Usa solo la marca de tu propia empresa.',
   'Documentos de verificação':
     'Documentos de verificación',
-  'O envio de documentos depende da API do portal e ainda não está disponível.':
-    'El envío de documentos depende de la API del portal y todavía no está disponible.',
   'Salvar cadastro':
     'Guardar registro',
   'Enviar para verificação':
@@ -3892,8 +3890,6 @@ export const es: Readonly<Record<string, string>> = {
     'Pix, tarjeta y boleto',
   'Equipe da empresa':
     'Equipo de la empresa',
-  'Convidar pessoas da empresa':
-    'Invitar personas de la empresa',
   'Opções do anúncio':
     'Opciones del anuncio',
   'Por que estou vendo este anúncio?':
@@ -4306,4 +4302,510 @@ export const es: Readonly<Record<string, string>> = {
     'Empresa suspendida por el equipo.',
   'Denúncia não encontrada.':
     'Denuncia no encontrada.',
+  'Faltam documentos':
+    'Faltan documentos',
+  'Envie o cartão CNPJ e o documento do responsável antes de enviar.':
+    'Envía la tarjeta CNPJ y el documento del responsable antes de enviar.',
+  'Nenhum benefício enviado pelas empresas.':
+    'Ningún beneficio enviado por las empresas.',
+  'Aprovado':
+    'Aprobado',
+  'Ver como':
+    'Ver como',
+  'Lista':
+    'Lista',
+  'Mapa':
+    'Mapa',
+  'Toque num marcador para ver o local.':
+    'Toca un marcador para ver el lugar.',
+  'Escreva o título do benefício.':
+    'Escribe el título del beneficio.',
+  'Escreva as regras (pelo menos 20 letras).':
+    'Escribe las reglas (al menos 20 caracteres).',
+  'Use datas válidas: o fim precisa ser depois do início.':
+    'Usa fechas válidas: el fin debe ser después del inicio.',
+  'O benefício pode durar até 180 dias.':
+    'El beneficio puede durar hasta 180 días.',
+  'Desconto entre 1% e 100%.':
+    'Descuento entre 1% y 100%.',
+  'A quantidade precisa ser um número inteiro.':
+    'La cantidad debe ser un número entero.',
+  'Confira o e-mail.':
+    'Revisa el correo.',
+  'Escolha o papel.':
+    'Elige el rol.',
+  'Esta pessoa já está na equipe.':
+    'Esta persona ya está en el equipo.',
+  'O plano da empresa chegou ao limite de pessoas na equipe.':
+    'El plan de la empresa llegó al límite de personas en el equipo.',
+  'Obrigatório':
+    'Obligatorio',
+  'Opcional':
+    'Opcional',
+  'Enviado':
+    'Enviado',
+  'Foto ou imagem do documento, até 2 MB. Só a equipe da Nexora Prism vê.':
+    'Foto o imagen del documento, hasta 2 MB. Solo el equipo de Nexora Prism lo ve.',
+  'Salve o cadastro para enviar os documentos.':
+    'Guarda el registro para enviar los documentos.',
+  'Novo benefício':
+    'Nuevo beneficio',
+  'Tipo de benefício':
+    'Tipo de beneficio',
+  'Regras e como usar':
+    'Reglas y cómo usarlo',
+  'Desconto (%)':
+    'Descuento (%)',
+  'Quantidade (opcional)':
+    'Cantidad (opcional)',
+  'Nada aparece para as pessoas antes da aprovação da equipe.':
+    'Nada aparece para las personas antes de la aprobación del equipo.',
+  'Benefícios ficam disponíveis depois que a empresa é verificada.':
+    'Los beneficios están disponibles después de que la empresa es verificada.',
+  'O plano da empresa não inclui promoções e benefícios.':
+    'El plan de la empresa no incluye promociones ni beneficios.',
+  'Nenhum benefício criado ainda.':
+    'Aún no se creó ningún beneficio.',
+  'Retirar':
+    'Retirar',
+  '{count} de {limit} pessoas no plano.':
+    '{count} de {limit} personas en el plan.',
+  'Não foi possível carregar a equipe.':
+    'No se pudo cargar el equipo.',
+  'Você':
+    'Tú',
+  'Convite pendente':
+    'Invitación pendiente',
+  'Tirar da equipe':
+    'Quitar del equipo',
+  'E-mail da pessoa':
+    'Correo de la persona',
+  'Papel':
+    'Rol',
+  'Convidar':
+    'Invitar',
+  'Editor cria e envia campanhas e benefícios. Somente leitura vê resultados. Só o responsável mexe no cadastro e na equipe.':
+    'El editor crea y envía campañas y beneficios. Solo lectura ve resultados. Solo el responsable cambia el registro y el equipo.',
+  'Benefício enviado':
+    'Beneficio enviado',
+  'A equipe confere antes de aparecer para as pessoas.':
+    'El equipo lo revisa antes de mostrarlo a las personas.',
+  'Retirar este benefício?':
+    '¿Retirar este beneficio?',
+  'Ele sai da lista de benefícios e não volta.':
+    'Sale de la lista de beneficios y no vuelve.',
+  'Convite registrado só na demonstração':
+    'Invitación registrada solo en la demostración',
+  'Nenhum e-mail foi enviado.':
+    'No se envió ningún correo.',
+  'Convite enviado':
+    'Invitación enviada',
+  'A pessoa recebe o convite por e-mail e entra na equipe ao aceitar.':
+    'La persona recibe la invitación por correo y entra al equipo al aceptar.',
+  'Tirar {email} da equipe?':
+    '¿Quitar a {email} del equipo?',
+  'Novidades em teste':
+    'Novedades en prueba',
+  'Instagram da Nexora Prism':
+    'Instagram de Nexora Prism',
+  'Oi! Explico como usar o Encontra-me e abro a tela certa para você. Em perigo agora, ligue 190.':
+    '¡Hola! Explico cómo usar Encontra-me y abro la pantalla correcta para ti. ¿En peligro ahora? Llama al 190.',
+  'Preferências salvas':
+    'Preferencias guardadas',
+  'Nesta demonstração, elas ficam só nesta tela e não mudam as notificações do aparelho.':
+    'En esta demostración quedan solo en esta pantalla y no cambian las notificaciones del dispositivo.',
+  'Pedido registrado na demonstração':
+    'Pedido registrado en la demostración',
+  'Protocolo fictício {protocol}. Nada foi enviado à equipe; na versão real, a equipe responde por aqui.':
+    'Protocolo ficticio {protocol}. No se envió nada al equipo; en la versión real, el equipo responde por aquí.',
+  'Demonstração de uma atualização futura. Os dados são fictícios e nada é enviado a ninguém.':
+    'Demostración de una actualización futura. Los datos son ficticios y no se envía nada a nadie.',
+  'Desaparecimentos perto de você':
+    'Desapariciones cerca de ti',
+  'Casos que você acompanha':
+    'Casos que sigues',
+  'Resumo do dia':
+    'Resumen del día',
+  'Na hora':
+    'En el momento',
+  'Resumo diário':
+    'Resumen diario',
+  'Som':
+    'Sonido',
+  'Vibrar':
+    'Vibrar',
+  'Silencioso':
+    'Silencio',
+  'Divulgação pausada':
+    'Difusión pausada',
+  'Confirmado pela equipe':
+    'Confirmado por el equipo',
+  'Descartado':
+    'Descartado',
+  'Corrigir uma informação':
+    'Corregir una información',
+  'A pessoa foi encontrada':
+    'La persona fue encontrada',
+  'Pausar a divulgação':
+    'Pausar la difusión',
+  'Atendido':
+    'Atendido',
+  'Recusado':
+    'Rechazado',
+  'Alertas':
+    'Alertas',
+  'Divulgação':
+    'Difusión',
+  'Campanhas sociais':
+    'Campañas sociales',
+  'Padrão':
+    'Estándar',
+  'Satélite':
+    'Satélite',
+  'Relevo':
+    'Relieve',
+  'Encontrados':
+    'Encontrados',
+  'Como comunicar um desaparecimento?':
+    '¿Cómo comunicar una desaparición?',
+  'Vi alguém parecido com um caso':
+    'Vi a alguien parecido a un caso',
+  'Como divulgar um caso?':
+    '¿Cómo difundir un caso?',
+  'Revisar a descrição':
+    'Revisar la descripción',
+  'Como receber avisos perto de mim?':
+    '¿Cómo recibir avisos cerca de mí?',
+  'Meus dados ficam seguros?':
+    '¿Mis datos están seguros?',
+  'Central de alertas':
+    'Centro de alertas',
+  'Histórico dos avisos e o que, onde e como você quer receber.':
+    'Historial de avisos y qué, dónde y cómo quieres recibirlos.',
+  'Painel da família':
+    'Panel de la familia',
+  'Para quem cadastrou um caso: avistamentos, atualizações e pedidos à equipe.':
+    'Para quien registró un caso: avistamientos, actualizaciones y pedidos al equipo.',
+  'Mapa inteligente':
+    'Mapa inteligente',
+  'Relevo, filtro por situação e agrupamento dos pins próximos.':
+    'Relieve, filtro por situación y agrupación de pines cercanos.',
+  'Assistente de orientação':
+    'Asistente de orientación',
+  'Respostas prontas que levam à tela certa. Não é IA.':
+    'Respuestas listas que llevan a la pantalla correcta. No es IA.',
+  'Transparência':
+    'Transparencia',
+  'Números do app, sempre dizendo se são medidos ou estimados.':
+    'Números de la app, siempre diciendo si son medidos o estimados.',
+  'agora':
+    'ahora',
+  'há {count} min':
+    'hace {count} min',
+  'há {count} h':
+    'hace {count} h',
+  'ontem':
+    'ayer',
+  'há {count} dias':
+    'hace {count} días',
+  'Demonstração: respostas prontas, sem inteligência artificial. Entende perguntas em português e nada da conversa é guardado.':
+    'Demostración: respuestas listas, sin inteligencia artificial. Entiende preguntas en portugués y no se guarda nada de la conversación.',
+  'Isso eu não faço':
+    'Eso no lo hago',
+  'Escreva sua pergunta':
+    'Escribe tu pregunta',
+  'Sua pergunta':
+    'Tu pregunta',
+  'Seções da central':
+    'Secciones del centro',
+  'Avisos ({count})':
+    'Avisos ({count})',
+  'Preferências':
+    'Preferencias',
+  'Não foi possível carregar os avisos.':
+    'No se pudieron cargar los avisos.',
+  'Nenhum aviso por enquanto.':
+    'Ningún aviso por ahora.',
+  'Desaparecimentos aparecem primeiro.':
+    'Las desapariciones aparecen primero.',
+  'Marcar todos como lidos':
+    'Marcar todos como leídos',
+  'Abre o caso':
+    'Abre el caso',
+  '+{count} igual':
+    '+{count} igual',
+  'Não lido':
+    'No leído',
+  'Não foi possível carregar as preferências.':
+    'No se pudieron cargar las preferencias.',
+  'Onde':
+    'Dónde',
+  'Região dos avisos':
+    'Región de los avisos',
+  'Onde eu estiver':
+    'Donde yo esté',
+  'Cidade e bairro':
+    'Ciudad y barrio',
+  'Bairro (opcional)':
+    'Barrio (opcional)',
+  'Distância':
+    'Distancia',
+  'O quê':
+    'Qué',
+  'Escolha pelo menos um tipo de aviso.':
+    'Elige al menos un tipo de aviso.',
+  'Nunca há publicidade entre os avisos.':
+    'Nunca hay publicidad entre los avisos.',
+  'Quando e como':
+    'Cuándo y cómo',
+  'Desaparecimentos chegam sempre na hora e, no silencioso, ainda vibram.':
+    'Las desapariciones llegan siempre en el momento y, en silencio, igual vibran.',
+  'Frequência':
+    'Frecuencia',
+  'Salvar preferências':
+    'Guardar preferencias',
+  'Demonstração de uma atualização futura, numa área fixa de exemplo. O mapa do Início continua igual.':
+    'Demostración de una actualización futura, en un área fija de ejemplo. El mapa de Inicio sigue igual.',
+  'Situação':
+    'Situación',
+  'Não foi possível carregar o mapa.':
+    'No se pudo cargar el mapa.',
+  'Nenhum caso com essa situação nesta área.':
+    'Ningún caso con esa situación en esta área.',
+  '{count} casos no mapa · {groups} grupos (toque num grupo para separar)':
+    '{count} casos en el mapa · {groups} grupos (toca un grupo para separarlo)',
+  '{count} casos no mapa':
+    '{count} casos en el mapa',
+  'Camadas':
+    'Capas',
+  'Tipo de mapa':
+    'Tipo de mapa',
+  'Agrupar pins próximos':
+    'Agrupar pines cercanos',
+  'Junta casos muito perto um do outro num círculo com o número.':
+    'Junta casos muy cerca uno del otro en un círculo con el número.',
+  'Regiões com mais casos':
+    'Regiones con más casos',
+  'Só a contagem por bairro; nenhum endereço.':
+    'Solo el conteo por barrio; ninguna dirección.',
+  'Casos que você cadastrou ou pelos quais é responsável.':
+    'Casos que registraste o de los que eres responsable.',
+  'Não foi possível carregar seus casos.':
+    'No se pudieron cargar tus casos.',
+  'Você ainda não cadastrou nenhum caso.':
+    'Aún no registraste ningún caso.',
+  'desde {date}':
+    'desde {date}',
+  'Não foi possível abrir o caso.':
+    'No se pudo abrir el caso.',
+  'Caso não encontrado.':
+    'Caso no encontrado.',
+  'Cartaz':
+    'Cartel',
+  'Relatos':
+    'Relatos',
+  'Confirmados':
+    'Confirmados',
+  'Avistamentos':
+    'Avistamientos',
+  'Quem relatou e o local exato não aparecem aqui. A descrição aparece depois que a equipe confirma.':
+    'Quién relató y el lugar exacto no aparecen aquí. La descripción aparece después de que el equipo la confirma.',
+  'Pedidos à equipe':
+    'Pedidos al equipo',
+  'O que você precisa?':
+    '¿Qué necesitas?',
+  'Pedido em análise':
+    'Pedido en análisis',
+  'Indisponível':
+    'No disponible',
+  'Conte para a equipe':
+    'Cuéntale al equipo',
+  'Conte em pelo menos 10 caracteres.':
+    'Escribe al menos 10 caracteres.',
+  'O caso só é encerrado depois que a equipe confirma com você.':
+    'El caso solo se cierra después de que el equipo lo confirma contigo.',
+  'Enviar pedido':
+    'Enviar pedido',
+  'O que está sendo preparado para as próximas versões. Toque para experimentar.':
+    'Lo que se está preparando para las próximas versiones. Toca para probar.',
+  'Pede login':
+    'Pide iniciar sesión',
+  'Buscar pessoas desaparecidas, receber alertas e pedir ajuda continuam gratuitos.':
+    'Buscar personas desaparecidas, recibir alertas y pedir ayuda siguen siendo gratuitos.',
+  'menos de {count}':
+    'menos de {count}',
+  'Não foi possível carregar os números.':
+    'No se pudieron cargar los números.',
+  'Ainda não há números publicados.':
+    'Aún no hay números publicados.',
+  'atualizado em {date}':
+    'actualizado el {date}',
+  'Medido':
+    'Medido',
+  'Estimado':
+    'Estimado',
+  'Fonte: {source}':
+    'Fuente: {source}',
+  'Como estimamos: {method}':
+    'Cómo estimamos: {method}',
+  'Como os números são publicados':
+    'Cómo se publican los números',
+  '• Todo número diz se foi medido ou estimado, e de onde vem.':
+    '• Todo número dice si fue medido o estimado, y de dónde viene.',
+  '• Estimativa sem método explicado não é publicada.':
+    '• Una estimación sin método explicado no se publica.',
+  '• Abaixo de 10, aparece "menos de 10", para ninguém ser identificado.':
+    '• Por debajo de 10, aparece "menos de 10", para que nadie sea identificado.',
+  '• Nenhum número traz nome, foto ou local de uma pessoa.':
+    '• Ningún número incluye nombre, foto o lugar de una persona.',
+  'Procure {handle} no Instagram.':
+    'Busca {handle} en Instagram.',
+  'Painel do caso':
+    'Panel del caso',
+  'Meus casos':
+    'Mis casos',
+  'Encontra-me NEXT':
+    'Encontra-me NEXT',
+  'Documento inválido.':
+    'Documento inválido.',
+  'Envie uma imagem do documento.':
+    'Envía una imagen del documento.',
+  'O documento deve ter no máximo 2 MB.':
+    'El documento debe tener como máximo 2 MB.',
+  'A empresa precisa estar verificada para criar benefícios.':
+    'La empresa debe estar verificada para crear beneficios.',
+  'Confira os dados do benefício.':
+    'Revisa los datos del beneficio.',
+  'Confira o e-mail e o papel.':
+    'Revisa el correo y el rol.',
+  'Pessoa não encontrada.':
+    'Persona no encontrada.',
+  'O responsável não pode sair da própria equipe.':
+    'El responsable no puede salir de su propio equipo.',
+  'Este benefício já foi analisado.':
+    'Este beneficio ya fue analizado.',
+  'Novo caso perto de você':
+    'Nuevo caso cerca de ti',
+  'Novo caso na sua região':
+    'Nuevo caso en tu región',
+  'Atualização num caso que você acompanha':
+    'Actualización en un caso que sigues',
+  'Novo avistamento num caso que você acompanha':
+    'Nuevo avistamiento en un caso que sigues',
+  'Novo aviso de segurança perto de você':
+    'Nuevo aviso de seguridad cerca de ti',
+  'Toque para ver o caso e ajudar a divulgar.':
+    'Toca para ver el caso y ayudar a difundirlo.',
+  'Um caso novo foi aprovado pela equipe na sua região.':
+    'El equipo aprobó un caso nuevo en tu región.',
+  'A situação do caso mudou. Toque para ver.':
+    'La situación del caso cambió. Toca para ver.',
+  'A equipe confirmou um novo avistamento.':
+    'El equipo confirmó un nuevo avistamiento.',
+  'Um aviso sobre o lugar foi confirmado por moradores.':
+    'Vecinos confirmaron un aviso sobre el lugar.',
+  'Casos novos e atualizações da sua região nas últimas 24 horas.':
+    'Casos nuevos y actualizaciones de tu región en las últimas 24 horas.',
+  'Caso cadastrado e enviado para a equipe.':
+    'Caso registrado y enviado al equipo.',
+  'Caso aprovado e publicado.':
+    'Caso aprobado y publicado.',
+  'Avistamento confirmado pela equipe.':
+    'Avistamiento confirmado por el equipo.',
+  'Novo relato recebido, em análise.':
+    'Nuevo relato recibido, en análisis.',
+  'Alertas publicados':
+    'Alertas publicadas',
+  'Cadastros aprovados pela equipe':
+    'Registros aprobados por el equipo',
+  'Casos encerrados como "Encontrado"':
+    'Casos cerrados como "Encontrado"',
+  'Avistamentos recebidos':
+    'Avistamientos recibidos',
+  'Relatos enviados pelo app':
+    'Relatos enviados por la app',
+  'Avistamentos em análise agora':
+    'Avistamientos en análisis ahora',
+  'Alcance das divulgações':
+    'Alcance de las difusiones',
+  'Compartilhamentos feitos pelo app':
+    'Compartidos hechos por la app',
+  'Compartilhamentos multiplicados pela média de visualizações por link':
+    'Compartidos multiplicados por el promedio de visualizaciones por enlace',
+  'Empresas apoiadoras autorizadas':
+    'Empresas patrocinadoras autorizadas',
+  'Contratos e autorizações de marca':
+    'Contratos y autorizaciones de marca',
+  'Campanhas sociais realizadas':
+    'Campañas sociales realizadas',
+  'Registro da equipe':
+    'Registro del equipo',
+  'Pessoas alcançadas nas ruas':
+    'Personas alcanzadas en las calles',
+  'Cartazes':
+    'Carteles',
+  'Se você está em perigo agora, ligue 190 (Polícia). Violência contra a mulher: 180. O botão abaixo abre o "Pedir ajuda".':
+    'Si estás en peligro ahora, llama al 190 (Policía). Violencia contra la mujer: 180. El botón de abajo abre "Pedir ayuda".',
+  'Para comunicar um desaparecimento, use "Cadastrar". Tenha em mãos uma foto recente, a roupa que a pessoa usava, onde e quando foi vista pela última vez. Para menores de 18, o boletim de ocorrência é obrigatório. Avise também a polícia: o app não avisa as autoridades sozinho.':
+    'Para comunicar una desaparición, usa "Registrar". Ten a mano una foto reciente, la ropa que la persona llevaba, dónde y cuándo fue vista por última vez. Para menores de 18, la denuncia policial es obligatoria. Avisa también a la policía: la app no avisa a las autoridades por sí sola.',
+  'Abra o caso no mapa ou na busca e toque em "Vi essa pessoa por perto". Conte onde, quando e como a pessoa estava. Não se aproxime se houver risco: ligue 190.':
+    'Abre el caso en el mapa o en la búsqueda y toca "Vi a esta persona cerca". Cuenta dónde, cuándo y cómo estaba la persona. No te acerques si hay riesgo: llama al 190.',
+  'O Encontra-me mostra casos de pessoas desaparecidas aprovados pela equipe, recebe avistamentos e ajuda a divulgar. A Central de Ajuda tem as respostas completas.':
+    'Encontra-me muestra casos de personas desaparecidas aprobados por el equipo, recibe avistamientos y ayuda a difundir. El Centro de Ayuda tiene las respuestas completas.',
+  'Na página do caso, use "Divulgar este caso" ou o cartaz com QR Code. O link sempre mostra a situação atual do caso.':
+    'En la página del caso, usa "Difundir este caso" o el cartel con código QR. El enlace siempre muestra la situación actual del caso.',
+  'Na Central de alertas você escolhe a região, os tipos de aviso, a frequência e o som. Avisos de desaparecimento vêm sempre primeiro.':
+    'En el Centro de alertas eliges la región, los tipos de aviso, la frecuencia y el sonido. Los avisos de desaparición siempre vienen primero.',
+  'O uso do app não é anônimo, e dados podem ser entregues às autoridades com ordem judicial. Seus dados não são vendidos. As regras completas estão em "Regras de uso e privacidade".':
+    'El uso de la app no es anónimo, y los datos pueden entregarse a las autoridades con orden judicial. Tus datos no se venden. Las reglas completas están en "Reglas de uso y privacidad".',
+  'Cole aqui a descrição da pessoa que eu aponto o que costuma ajudar a reconhecer: roupa, altura, cabelo, sinais, local e horário.':
+    'Pega aquí la descripción de la persona y te señalo lo que suele ayudar a reconocerla: ropa, altura, cabello, señas, lugar y horario.',
+  'Abrir "Pedir ajuda"':
+    'Abrir "Pedir ayuda"',
+  'Abrir "Cadastrar"':
+    'Abrir "Registrar"',
+  'Ir para o mapa':
+    'Ir al mapa',
+  'Abrir a Central de Ajuda':
+    'Abrir el Centro de Ayuda',
+  'Ver regras e privacidade':
+    'Ver reglas y privacidad',
+  'Abrir Configurações':
+    'Abrir Configuración',
+  'Abrir a Central de alertas':
+    'Abrir el Centro de alertas',
+  'Abrir Meus casos':
+    'Abrir Mis casos',
+  'Não consigo confirmar se uma pessoa é quem está desaparecida, nem comparar rostos. Se você acha que viu alguém, envie um avistamento: a equipe e as autoridades analisam.':
+    'No puedo confirmar si una persona es la desaparecida, ni comparar rostros. Si crees que viste a alguien, envía un avistamiento: el equipo y las autoridades lo analizan.',
+  'Eu não encerro alertas. Quem cadastrou pode pedir o encerramento em "Meus casos", e a equipe confirma antes.':
+    'No cierro alertas. Quien registró el caso puede pedir el cierre en "Mis casos", y el equipo lo confirma antes.',
+  'Não posso apontar culpados. Se você tem uma informação sobre o caso, procure a polícia (190) ou envie um avistamento.':
+    'No puedo señalar culpables. Si tienes información sobre el caso, busca a la policía (190) o envía un avistamiento.',
+  'Não compartilho dados pessoais de famílias nem de quem relatou. Para falar sobre um caso, use o próprio caso no app.':
+    'No comparto datos personales de familias ni de quien relató. Para hablar de un caso, usa el propio caso en la app.',
+  'roupa':
+    'ropa',
+  'altura':
+    'altura',
+  'cabelo':
+    'cabello',
+  'sinais (tatuagem, cicatriz, óculos)':
+    'señas (tatuaje, cicatriz, anteojos)',
+  'local':
+    'lugar',
+  'horário':
+    'horario',
+  'Confira as preferências.':
+    'Revisa las preferencias.',
+  'Confira o pedido.':
+    'Revisa el pedido.',
+  'Últimos 30 dias (exemplo)':
+    'Últimos 30 días (ejemplo)',
+  'A descrição está completa. Confira também se a foto é recente e nítida.':
+    'La descripción está completa. Revisa también que la foto sea reciente y nítida.',
+  'Pode ajudar incluir:':
+    'Puede ayudar incluir:',
+  'Ainda não sei responder isso. Posso ajudar a comunicar um desaparecimento, enviar um avistamento, divulgar um caso, ajustar avisos ou revisar uma descrição.':
+    'Aún no sé responder eso. Puedo ayudar a comunicar una desaparición, enviar un avistamiento, difundir un caso, ajustar avisos o revisar una descripción.',
 };

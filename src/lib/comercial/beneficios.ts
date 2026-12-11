@@ -52,6 +52,12 @@ export function validateBenefit(benefit: Benefit): BenefitIssue[] {
   return issues;
 }
 
+/** Benefício criado pela empresa passa pela equipe antes de aparecer (como os anúncios). */
+export type BenefitReview = 'em_analise' | 'aprovado' | 'reprovado';
+
+/** Aparece para as pessoas só aprovado pela equipe e dentro do período. */
+export const benefitListed = (benefit: Benefit, review: BenefitReview, now: Date) => review === 'aprovado' && benefitVisible(benefit, now);
+
 export const REPORT_REASONS = ['falso', 'expirado', 'enganoso', 'inadequado', 'golpe', 'outro'] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
 

@@ -105,6 +105,13 @@ async function run(scheme) {
       ['/configuracoes-e-atividades', '46-configuracoes-e-atividades'],
       ['/empresas/painel', '47-portal-empresa'],
       ['/equipe/comercial', '48-equipe-comercial'],
+      // Encontra-me NEXT (demonstração, EXPO_PUBLIC_ENABLE_NEXT).
+      ['/novidades-next', '49-next'],
+      ['/central-alertas', '50-central-alertas'],
+      ['/meus-casos/g1', '51-painel-familia'],
+      ['/mapa-inteligente', '52-mapa-inteligente'],
+      ['/assistente', '53-assistente'],
+      ['/transparencia', '54-transparencia'],
     ]) {
       await page.goto(`${base}${route}`, { waitUntil: 'domcontentloaded' });
       await shot(page, `${scheme}-${name}`, 2000);

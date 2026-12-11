@@ -1,17 +1,19 @@
 import type { PlanConfig } from '@/lib/comercial/assinaturas';
 import type { CampaignAction } from '@/lib/comercial/campanhas';
-import type { CompanyAction, CompanyForm } from '@/lib/comercial/empresas';
+import type { CompanyAction, CompanyDocument, CompanyForm } from '@/lib/comercial/empresas';
 import type { CommercialRole } from '@/lib/comercial/permissoes';
 import { env } from '@/lib/env';
 import { comercialAxiosRepository } from '@/services/comercial/comercial.axios.repository';
 import { comercialMockRepository } from '@/services/comercial/comercial.mock.repository';
 import type {
+  AdminBenefit,
   AdminCampaign,
   AdminCompany,
   AdminReport,
   AdPreferences,
   AuditItem,
   BenefitItem,
+  BenefitPayload,
   CampaignItem,
   CampaignPayload,
   CampaignStats,
@@ -22,11 +24,14 @@ import type {
   CompanyPage,
   FinanceSummary,
   ImpactCampaign,
+  InvitePayload,
+  MyBenefit,
   MyCompany,
   PartnerContract,
   PlanConfigs,
   ReportPayload,
   SponsoredAd,
+  TeamMember,
   TrackEventPayload,
 } from '@/services/comercial/comercial.types';
 
@@ -56,6 +61,14 @@ export interface ComercialRepository {
   createCampaign(payload: CampaignPayload): Promise<CampaignItem>;
   campaignAction(id: string, action: Extract<CampaignAction, 'enviar' | 'pausar' | 'retomar' | 'encerrar'>): Promise<CampaignItem>;
   campaignStats(id: string): Promise<CampaignStats>;
+  /** Documento de verificação como data URL (imagem, até 2 MB). */
+  uploadDocument(kind: CompanyDocument, dataUrl: string): Promise<MyCompany>;
+  myBenefits(): Promise<MyBenefit[]>;
+  createBenefit(payload: BenefitPayload): Promise<MyBenefit>;
+  removeBenefit(id: string): Promise<MyBenefit>;
+  team(): Promise<TeamMember[]>;
+  inviteMember(payload: InvitePayload): Promise<TeamMember[]>;
+  removeMember(id: string): Promise<TeamMember[]>;
   // painel da Nexora Prism
   /** Papel desta conta no painel comercial (null = sem acesso). A API confere de novo em cada ação. */
   adminRole(): Promise<CommercialRole | null>;
@@ -63,6 +76,8 @@ export interface ComercialRepository {
   decideCompany(id: string, action: Exclude<CompanyAction, 'enviar_para_verificacao'>, reason: string): Promise<AdminCompany>;
   adminCampaigns(): Promise<AdminCampaign[]>;
   decideCampaign(id: string, action: Extract<CampaignAction, 'aprovar' | 'pedir_alteracoes' | 'reprovar' | 'suspender'>, reason: string): Promise<AdminCampaign>;
+  adminBenefits(): Promise<AdminBenefit[]>;
+  decideBenefit(id: string, decision: 'aprovar' | 'reprovar', reason: string): Promise<AdminBenefit>;
   adminReports(): Promise<AdminReport[]>;
   decideReport(id: string, decision: 'mantido' | 'retirado', reason: string): Promise<AdminReport>;
   planConfigs(): Promise<PlanConfigs>;

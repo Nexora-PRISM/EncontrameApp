@@ -53,6 +53,17 @@ const COMMERCIAL_ROUTES = [
   { path: '/equipe/comercial', expect: 'Ativação comercial' },
 ];
 
+/** Encontra-me NEXT (demonstração, EXPO_PUBLIC_ENABLE_NEXT). Central e painel da família pedem conta. */
+const NEXT_ROUTES = [
+  { path: '/novidades-next', expect: 'Assistente de orientação' },
+  { path: '/central-alertas', expect: 'Novo caso perto de você' },
+  { path: '/meus-casos', expect: 'Fulana de Souza (exemplo)' },
+  { path: '/meus-casos/g1', expect: 'Pedidos à equipe' },
+  { path: '/mapa-inteligente', expect: 'Agrupar pins próximos' },
+  { path: '/assistente', expect: 'Explico como usar o Encontra-me' },
+  { path: '/transparencia', expect: 'Alertas publicados' },
+];
+
 /** Central de Inteligência: rotas abertas. */
 const CENTRAL_PUBLIC_ROUTES = [
   { path: '/pista-confidencial?caso=p2', expect: 'O que você sabe' },
@@ -196,6 +207,7 @@ async function check(page, errors, label, route, expect) {
     // Ecossistema comercial (atualização futura): telas abrem com os dados de demonstração.
     // Fica depois do cadastro de apoiadores, que começa na tela /equipe/apoiadores aberta logo antes.
     for (const route of COMMERCIAL_ROUTES) await check(page, errors, route.path, route.path, route.expect);
+    for (const route of NEXT_ROUTES) await check(page, errors, route.path, route.path, route.expect);
 
     // Ficha de identificação: criar (só no navegador), mostrar para a polícia e abrir o cadastro já preenchido.
     try {

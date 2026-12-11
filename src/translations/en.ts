@@ -3807,8 +3807,6 @@ export const en: Readonly<Record<string, string>> = {
     'PNG, JPG or WebP, up to 300 KB. Use only your own business\'s brand.',
   'Documentos de verificação':
     'Verification documents',
-  'O envio de documentos depende da API do portal e ainda não está disponível.':
-    'Document upload depends on the portal API and is not available yet.',
   'Salvar cadastro':
     'Save registration',
   'Enviar para verificação':
@@ -3873,8 +3871,6 @@ export const en: Readonly<Record<string, string>> = {
     'Pix, card and boleto',
   'Equipe da empresa':
     'Business team',
-  'Convidar pessoas da empresa':
-    'Invite people from the business',
   'Opções do anúncio':
     'Ad options',
   'Por que estou vendo este anúncio?':
@@ -4287,4 +4283,510 @@ export const en: Readonly<Record<string, string>> = {
     'Business suspended by the team.',
   'Denúncia não encontrada.':
     'Report not found.',
+  'Faltam documentos':
+    'Documents missing',
+  'Envie o cartão CNPJ e o documento do responsável antes de enviar.':
+    'Upload the CNPJ card and the ID of the person in charge before submitting.',
+  'Nenhum benefício enviado pelas empresas.':
+    'No benefits submitted by companies.',
+  'Aprovado':
+    'Approved',
+  'Ver como':
+    'View as',
+  'Lista':
+    'List',
+  'Mapa':
+    'Map',
+  'Toque num marcador para ver o local.':
+    'Tap a marker to see the place.',
+  'Escreva o título do benefício.':
+    'Write the benefit title.',
+  'Escreva as regras (pelo menos 20 letras).':
+    'Write the rules (at least 20 characters).',
+  'Use datas válidas: o fim precisa ser depois do início.':
+    'Use valid dates: the end must be after the start.',
+  'O benefício pode durar até 180 dias.':
+    'A benefit can last up to 180 days.',
+  'Desconto entre 1% e 100%.':
+    'Discount between 1% and 100%.',
+  'A quantidade precisa ser um número inteiro.':
+    'The quantity must be a whole number.',
+  'Confira o e-mail.':
+    'Check the email.',
+  'Escolha o papel.':
+    'Choose the role.',
+  'Esta pessoa já está na equipe.':
+    'This person is already on the team.',
+  'O plano da empresa chegou ao limite de pessoas na equipe.':
+    'The company plan has reached its team size limit.',
+  'Obrigatório':
+    'Required',
+  'Opcional':
+    'Optional',
+  'Enviado':
+    'Sent',
+  'Foto ou imagem do documento, até 2 MB. Só a equipe da Nexora Prism vê.':
+    'Photo or image of the document, up to 2 MB. Only the Nexora Prism team sees it.',
+  'Salve o cadastro para enviar os documentos.':
+    'Save the registration to upload the documents.',
+  'Novo benefício':
+    'New benefit',
+  'Tipo de benefício':
+    'Benefit type',
+  'Regras e como usar':
+    'Rules and how to use it',
+  'Desconto (%)':
+    'Discount (%)',
+  'Quantidade (opcional)':
+    'Quantity (optional)',
+  'Nada aparece para as pessoas antes da aprovação da equipe.':
+    'Nothing is shown to people before the team approves it.',
+  'Benefícios ficam disponíveis depois que a empresa é verificada.':
+    'Benefits become available after the company is verified.',
+  'O plano da empresa não inclui promoções e benefícios.':
+    'The company plan does not include promotions and benefits.',
+  'Nenhum benefício criado ainda.':
+    'No benefits created yet.',
+  'Retirar':
+    'Remove',
+  '{count} de {limit} pessoas no plano.':
+    '{count} of {limit} people on the plan.',
+  'Não foi possível carregar a equipe.':
+    'Couldn\'t load the team.',
+  'Você':
+    'You',
+  'Convite pendente':
+    'Invite pending',
+  'Tirar da equipe':
+    'Remove from team',
+  'E-mail da pessoa':
+    'Person\'s email',
+  'Papel':
+    'Role',
+  'Convidar':
+    'Invite',
+  'Editor cria e envia campanhas e benefícios. Somente leitura vê resultados. Só o responsável mexe no cadastro e na equipe.':
+    'Editors create and submit campaigns and benefits. Read-only members see results. Only the person in charge changes the registration and the team.',
+  'Benefício enviado':
+    'Benefit submitted',
+  'A equipe confere antes de aparecer para as pessoas.':
+    'The team reviews it before it is shown to people.',
+  'Retirar este benefício?':
+    'Remove this benefit?',
+  'Ele sai da lista de benefícios e não volta.':
+    'It leaves the benefits list and does not come back.',
+  'Convite registrado só na demonstração':
+    'Invite recorded in the demo only',
+  'Nenhum e-mail foi enviado.':
+    'No email was sent.',
+  'Convite enviado':
+    'Invite sent',
+  'A pessoa recebe o convite por e-mail e entra na equipe ao aceitar.':
+    'The person gets the invite by email and joins the team after accepting.',
+  'Tirar {email} da equipe?':
+    'Remove {email} from the team?',
+  'Novidades em teste':
+    'New features in testing',
+  'Instagram da Nexora Prism':
+    'Nexora Prism on Instagram',
+  'Oi! Explico como usar o Encontra-me e abro a tela certa para você. Em perigo agora, ligue 190.':
+    'Hi! I explain how to use Encontra-me and open the right screen for you. In danger right now? Call 190.',
+  'Preferências salvas':
+    'Preferences saved',
+  'Nesta demonstração, elas ficam só nesta tela e não mudam as notificações do aparelho.':
+    'In this demo they stay on this screen only and do not change the device notifications.',
+  'Pedido registrado na demonstração':
+    'Request recorded in the demo',
+  'Protocolo fictício {protocol}. Nada foi enviado à equipe; na versão real, a equipe responde por aqui.':
+    'Fictitious reference {protocol}. Nothing was sent to the team; in the real version, the team replies here.',
+  'Demonstração de uma atualização futura. Os dados são fictícios e nada é enviado a ninguém.':
+    'Demo of a future update. The data is fictitious and nothing is sent to anyone.',
+  'Desaparecimentos perto de você':
+    'Disappearances near you',
+  'Casos que você acompanha':
+    'Cases you follow',
+  'Resumo do dia':
+    'Daily summary',
+  'Na hora':
+    'Right away',
+  'Resumo diário':
+    'Daily summary',
+  'Som':
+    'Sound',
+  'Vibrar':
+    'Vibrate',
+  'Silencioso':
+    'Silent',
+  'Divulgação pausada':
+    'Sharing paused',
+  'Confirmado pela equipe':
+    'Confirmed by the team',
+  'Descartado':
+    'Dismissed',
+  'Corrigir uma informação':
+    'Correct some information',
+  'A pessoa foi encontrada':
+    'The person was found',
+  'Pausar a divulgação':
+    'Pause sharing',
+  'Atendido':
+    'Done',
+  'Recusado':
+    'Declined',
+  'Alertas':
+    'Alerts',
+  'Divulgação':
+    'Sharing',
+  'Campanhas sociais':
+    'Social campaigns',
+  'Padrão':
+    'Default',
+  'Satélite':
+    'Satellite',
+  'Relevo':
+    'Terrain',
+  'Encontrados':
+    'Found',
+  'Como comunicar um desaparecimento?':
+    'How do I report a disappearance?',
+  'Vi alguém parecido com um caso':
+    'I saw someone who looks like a case',
+  'Como divulgar um caso?':
+    'How do I share a case?',
+  'Revisar a descrição':
+    'Review the description',
+  'Como receber avisos perto de mim?':
+    'How do I get notices near me?',
+  'Meus dados ficam seguros?':
+    'Is my data safe?',
+  'Central de alertas':
+    'Alert center',
+  'Histórico dos avisos e o que, onde e como você quer receber.':
+    'History of notices and what, where and how you want to receive them.',
+  'Painel da família':
+    'Family dashboard',
+  'Para quem cadastrou um caso: avistamentos, atualizações e pedidos à equipe.':
+    'For whoever registered a case: sightings, updates and requests to the team.',
+  'Mapa inteligente':
+    'Smart map',
+  'Relevo, filtro por situação e agrupamento dos pins próximos.':
+    'Terrain, status filter and grouping of nearby pins.',
+  'Assistente de orientação':
+    'Guidance assistant',
+  'Respostas prontas que levam à tela certa. Não é IA.':
+    'Ready-made answers that take you to the right screen. Not AI.',
+  'Transparência':
+    'Transparency',
+  'Números do app, sempre dizendo se são medidos ou estimados.':
+    'App numbers, always saying whether they are measured or estimated.',
+  'agora':
+    'now',
+  'há {count} min':
+    '{count} min ago',
+  'há {count} h':
+    '{count} h ago',
+  'ontem':
+    'yesterday',
+  'há {count} dias':
+    '{count} days ago',
+  'Demonstração: respostas prontas, sem inteligência artificial. Entende perguntas em português e nada da conversa é guardado.':
+    'Demo: ready-made answers, no artificial intelligence. It understands questions in Portuguese and nothing from the chat is stored.',
+  'Isso eu não faço':
+    'I don\'t do that',
+  'Escreva sua pergunta':
+    'Write your question',
+  'Sua pergunta':
+    'Your question',
+  'Seções da central':
+    'Center sections',
+  'Avisos ({count})':
+    'Notices ({count})',
+  'Preferências':
+    'Preferences',
+  'Não foi possível carregar os avisos.':
+    'Couldn\'t load the notices.',
+  'Nenhum aviso por enquanto.':
+    'No notices yet.',
+  'Desaparecimentos aparecem primeiro.':
+    'Disappearances come first.',
+  'Marcar todos como lidos':
+    'Mark all as read',
+  'Abre o caso':
+    'Opens the case',
+  '+{count} igual':
+    '+{count} similar',
+  'Não lido':
+    'Unread',
+  'Não foi possível carregar as preferências.':
+    'Couldn\'t load the preferences.',
+  'Onde':
+    'Where',
+  'Região dos avisos':
+    'Notice area',
+  'Onde eu estiver':
+    'Wherever I am',
+  'Cidade e bairro':
+    'City and neighborhood',
+  'Bairro (opcional)':
+    'Neighborhood (optional)',
+  'Distância':
+    'Distance',
+  'O quê':
+    'What',
+  'Escolha pelo menos um tipo de aviso.':
+    'Choose at least one type of notice.',
+  'Nunca há publicidade entre os avisos.':
+    'There is never advertising among the notices.',
+  'Quando e como':
+    'When and how',
+  'Desaparecimentos chegam sempre na hora e, no silencioso, ainda vibram.':
+    'Disappearances always arrive right away and, on silent, still vibrate.',
+  'Frequência':
+    'Frequency',
+  'Salvar preferências':
+    'Save preferences',
+  'Demonstração de uma atualização futura, numa área fixa de exemplo. O mapa do Início continua igual.':
+    'Demo of a future update, in a fixed sample area. The Home map stays the same.',
+  'Situação':
+    'Status',
+  'Não foi possível carregar o mapa.':
+    'Couldn\'t load the map.',
+  'Nenhum caso com essa situação nesta área.':
+    'No cases with this status in this area.',
+  '{count} casos no mapa · {groups} grupos (toque num grupo para separar)':
+    '{count} cases on the map · {groups} groups (tap a group to split it)',
+  '{count} casos no mapa':
+    '{count} cases on the map',
+  'Camadas':
+    'Layers',
+  'Tipo de mapa':
+    'Map type',
+  'Agrupar pins próximos':
+    'Group nearby pins',
+  'Junta casos muito perto um do outro num círculo com o número.':
+    'Joins cases very close to each other in a circle with the number.',
+  'Regiões com mais casos':
+    'Areas with the most cases',
+  'Só a contagem por bairro; nenhum endereço.':
+    'Only the count per neighborhood; no addresses.',
+  'Casos que você cadastrou ou pelos quais é responsável.':
+    'Cases you registered or are responsible for.',
+  'Não foi possível carregar seus casos.':
+    'Couldn\'t load your cases.',
+  'Você ainda não cadastrou nenhum caso.':
+    'You haven\'t registered any cases yet.',
+  'desde {date}':
+    'since {date}',
+  'Não foi possível abrir o caso.':
+    'Couldn\'t open the case.',
+  'Caso não encontrado.':
+    'Case not found.',
+  'Cartaz':
+    'Poster',
+  'Relatos':
+    'Reports',
+  'Confirmados':
+    'Confirmed',
+  'Avistamentos':
+    'Sightings',
+  'Quem relatou e o local exato não aparecem aqui. A descrição aparece depois que a equipe confirma.':
+    'Who reported and the exact place do not appear here. The description appears after the team confirms it.',
+  'Pedidos à equipe':
+    'Requests to the team',
+  'O que você precisa?':
+    'What do you need?',
+  'Pedido em análise':
+    'Request under review',
+  'Indisponível':
+    'Unavailable',
+  'Conte para a equipe':
+    'Tell the team',
+  'Conte em pelo menos 10 caracteres.':
+    'Write at least 10 characters.',
+  'O caso só é encerrado depois que a equipe confirma com você.':
+    'The case is only closed after the team confirms it with you.',
+  'Enviar pedido':
+    'Send request',
+  'O que está sendo preparado para as próximas versões. Toque para experimentar.':
+    'What is being prepared for the next versions. Tap to try it.',
+  'Pede login':
+    'Requires sign-in',
+  'Buscar pessoas desaparecidas, receber alertas e pedir ajuda continuam gratuitos.':
+    'Searching for missing people, getting alerts and asking for help remain free.',
+  'menos de {count}':
+    'fewer than {count}',
+  'Não foi possível carregar os números.':
+    'Couldn\'t load the numbers.',
+  'Ainda não há números publicados.':
+    'No numbers published yet.',
+  'atualizado em {date}':
+    'updated on {date}',
+  'Medido':
+    'Measured',
+  'Estimado':
+    'Estimated',
+  'Fonte: {source}':
+    'Source: {source}',
+  'Como estimamos: {method}':
+    'How we estimate: {method}',
+  'Como os números são publicados':
+    'How the numbers are published',
+  '• Todo número diz se foi medido ou estimado, e de onde vem.':
+    '• Every number says whether it was measured or estimated, and where it comes from.',
+  '• Estimativa sem método explicado não é publicada.':
+    '• An estimate without an explained method is not published.',
+  '• Abaixo de 10, aparece "menos de 10", para ninguém ser identificado.':
+    '• Below 10, it shows "fewer than 10", so no one can be identified.',
+  '• Nenhum número traz nome, foto ou local de uma pessoa.':
+    '• No number carries a person\'s name, photo or location.',
+  'Procure {handle} no Instagram.':
+    'Look for {handle} on Instagram.',
+  'Painel do caso':
+    'Case dashboard',
+  'Meus casos':
+    'My cases',
+  'Encontra-me NEXT':
+    'Encontra-me NEXT',
+  'Documento inválido.':
+    'Invalid document.',
+  'Envie uma imagem do documento.':
+    'Upload an image of the document.',
+  'O documento deve ter no máximo 2 MB.':
+    'The document must be 2 MB at most.',
+  'A empresa precisa estar verificada para criar benefícios.':
+    'The company must be verified to create benefits.',
+  'Confira os dados do benefício.':
+    'Check the benefit details.',
+  'Confira o e-mail e o papel.':
+    'Check the email and the role.',
+  'Pessoa não encontrada.':
+    'Person not found.',
+  'O responsável não pode sair da própria equipe.':
+    'The person in charge cannot leave their own team.',
+  'Este benefício já foi analisado.':
+    'This benefit has already been reviewed.',
+  'Novo caso perto de você':
+    'New case near you',
+  'Novo caso na sua região':
+    'New case in your area',
+  'Atualização num caso que você acompanha':
+    'Update on a case you follow',
+  'Novo avistamento num caso que você acompanha':
+    'New sighting on a case you follow',
+  'Novo aviso de segurança perto de você':
+    'New safety notice near you',
+  'Toque para ver o caso e ajudar a divulgar.':
+    'Tap to see the case and help share it.',
+  'Um caso novo foi aprovado pela equipe na sua região.':
+    'A new case was approved by the team in your area.',
+  'A situação do caso mudou. Toque para ver.':
+    'The case status changed. Tap to see.',
+  'A equipe confirmou um novo avistamento.':
+    'The team confirmed a new sighting.',
+  'Um aviso sobre o lugar foi confirmado por moradores.':
+    'A notice about the place was confirmed by residents.',
+  'Casos novos e atualizações da sua região nas últimas 24 horas.':
+    'New cases and updates in your area in the last 24 hours.',
+  'Caso cadastrado e enviado para a equipe.':
+    'Case registered and sent to the team.',
+  'Caso aprovado e publicado.':
+    'Case approved and published.',
+  'Avistamento confirmado pela equipe.':
+    'Sighting confirmed by the team.',
+  'Novo relato recebido, em análise.':
+    'New report received, under review.',
+  'Alertas publicados':
+    'Alerts published',
+  'Cadastros aprovados pela equipe':
+    'Registrations approved by the team',
+  'Casos encerrados como "Encontrado"':
+    'Cases closed as "Found"',
+  'Avistamentos recebidos':
+    'Sightings received',
+  'Relatos enviados pelo app':
+    'Reports sent through the app',
+  'Avistamentos em análise agora':
+    'Sightings under review now',
+  'Alcance das divulgações':
+    'Reach of shares',
+  'Compartilhamentos feitos pelo app':
+    'Shares made through the app',
+  'Compartilhamentos multiplicados pela média de visualizações por link':
+    'Shares multiplied by the average views per link',
+  'Empresas apoiadoras autorizadas':
+    'Authorized supporting companies',
+  'Contratos e autorizações de marca':
+    'Contracts and brand authorizations',
+  'Campanhas sociais realizadas':
+    'Social campaigns held',
+  'Registro da equipe':
+    'Team records',
+  'Pessoas alcançadas nas ruas':
+    'People reached in the streets',
+  'Cartazes':
+    'Posters',
+  'Se você está em perigo agora, ligue 190 (Polícia). Violência contra a mulher: 180. O botão abaixo abre o "Pedir ajuda".':
+    'If you are in danger now, call 190 (Police). Violence against women: 180. The button below opens "Get help".',
+  'Para comunicar um desaparecimento, use "Cadastrar". Tenha em mãos uma foto recente, a roupa que a pessoa usava, onde e quando foi vista pela última vez. Para menores de 18, o boletim de ocorrência é obrigatório. Avise também a polícia: o app não avisa as autoridades sozinho.':
+    'To report a disappearance, use "Register". Have a recent photo, the clothes the person was wearing, and where and when they were last seen. For people under 18, a police report is required. Also tell the police: the app does not notify the authorities by itself.',
+  'Abra o caso no mapa ou na busca e toque em "Vi essa pessoa por perto". Conte onde, quando e como a pessoa estava. Não se aproxime se houver risco: ligue 190.':
+    'Open the case on the map or in search and tap "I saw this person nearby". Say where, when and how the person looked. Don\'t approach if there is risk: call 190.',
+  'O Encontra-me mostra casos de pessoas desaparecidas aprovados pela equipe, recebe avistamentos e ajuda a divulgar. A Central de Ajuda tem as respostas completas.':
+    'Encontra-me shows missing-person cases approved by the team, receives sightings and helps share them. The Help Center has the full answers.',
+  'Na página do caso, use "Divulgar este caso" ou o cartaz com QR Code. O link sempre mostra a situação atual do caso.':
+    'On the case page, use "Share this case" or the poster with a QR Code. The link always shows the current status of the case.',
+  'Na Central de alertas você escolhe a região, os tipos de aviso, a frequência e o som. Avisos de desaparecimento vêm sempre primeiro.':
+    'In the Alert center you choose the area, the types of notice, the frequency and the sound. Disappearance notices always come first.',
+  'O uso do app não é anônimo, e dados podem ser entregues às autoridades com ordem judicial. Seus dados não são vendidos. As regras completas estão em "Regras de uso e privacidade".':
+    'Using the app is not anonymous, and data may be handed to the authorities with a court order. Your data is not sold. The full rules are in "Terms of use and privacy".',
+  'Cole aqui a descrição da pessoa que eu aponto o que costuma ajudar a reconhecer: roupa, altura, cabelo, sinais, local e horário.':
+    'Paste the person\'s description here and I\'ll point out what usually helps recognize them: clothes, height, hair, marks, place and time.',
+  'Abrir "Pedir ajuda"':
+    'Open "Get help"',
+  'Abrir "Cadastrar"':
+    'Open "Register"',
+  'Ir para o mapa':
+    'Go to the map',
+  'Abrir a Central de Ajuda':
+    'Open the Help Center',
+  'Ver regras e privacidade':
+    'See terms and privacy',
+  'Abrir Configurações':
+    'Open Settings',
+  'Abrir a Central de alertas':
+    'Open the Alert center',
+  'Abrir Meus casos':
+    'Open My cases',
+  'Não consigo confirmar se uma pessoa é quem está desaparecida, nem comparar rostos. Se você acha que viu alguém, envie um avistamento: a equipe e as autoridades analisam.':
+    'I can\'t confirm whether someone is the missing person, nor compare faces. If you think you saw someone, send a sighting: the team and the authorities review it.',
+  'Eu não encerro alertas. Quem cadastrou pode pedir o encerramento em "Meus casos", e a equipe confirma antes.':
+    'I don\'t close alerts. Whoever registered the case can request closing it in "My cases", and the team confirms first.',
+  'Não posso apontar culpados. Se você tem uma informação sobre o caso, procure a polícia (190) ou envie um avistamento.':
+    'I can\'t point to anyone as guilty. If you have information about the case, contact the police (190) or send a sighting.',
+  'Não compartilho dados pessoais de famílias nem de quem relatou. Para falar sobre um caso, use o próprio caso no app.':
+    'I don\'t share personal data of families or of people who reported. To talk about a case, use the case itself in the app.',
+  'roupa':
+    'clothes',
+  'altura':
+    'height',
+  'cabelo':
+    'hair',
+  'sinais (tatuagem, cicatriz, óculos)':
+    'marks (tattoo, scar, glasses)',
+  'local':
+    'place',
+  'horário':
+    'time',
+  'Confira as preferências.':
+    'Check the preferences.',
+  'Confira o pedido.':
+    'Check the request.',
+  'Últimos 30 dias (exemplo)':
+    'Last 30 days (sample)',
+  'A descrição está completa. Confira também se a foto é recente e nítida.':
+    'The description is complete. Also check that the photo is recent and sharp.',
+  'Pode ajudar incluir:':
+    'It may help to include:',
+  'Ainda não sei responder isso. Posso ajudar a comunicar um desaparecimento, enviar um avistamento, divulgar um caso, ajustar avisos ou revisar uma descrição.':
+    'I don\'t know how to answer that yet. I can help report a disappearance, send a sighting, share a case, adjust notices or review a description.',
 };
