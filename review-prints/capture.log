@@ -22,12 +22,15 @@ print: light-412-19-portal-salvo
 print: light-412-20-documentos-antes
 [light-412] aviso: Faltam documentos | Envie o cartão CNPJ e o documento do responsável antes de enviar.
 print: light-412-21-documentos-enviados
-[light-412] aviso: Faltam documentos | Envie o cartão CNPJ e o documento do responsável antes de enviar.
+[light-412] aviso: Enviar para verificação? | A equipe confere CNPJ, responsável e dados de contato. Enquanto isso, o cadastro não pode ser editado.
 [light-412] aviso: Convite registrado só na demonstração | Nenhum e-mail foi enviado.
 print: light-412-22-equipe
 print: light-412-23-beneficios-bloqueado
 print: light-412-24-admin
-passo "admin: aprovar empresa e ver benefícios" parou: locator.click: Timeout 30000ms exceeded.
+[light-412] aviso: Confirmar a decisão sobre Empresa Exemplo (DEMONSTRAÇÃO)?
+print: light-412-25-admin-aprovado
+print: light-412-26-beneficio-em-analise
+print: light-412-27-admin-beneficios
 print: dark-412-01-next-hub
 print: dark-412-02-central-avisos
 print: dark-412-03-central-preferencias
@@ -52,12 +55,15 @@ print: dark-412-19-portal-salvo
 print: dark-412-20-documentos-antes
 [dark-412] aviso: Faltam documentos | Envie o cartão CNPJ e o documento do responsável antes de enviar.
 print: dark-412-21-documentos-enviados
-[dark-412] aviso: Faltam documentos | Envie o cartão CNPJ e o documento do responsável antes de enviar.
+[dark-412] aviso: Enviar para verificação? | A equipe confere CNPJ, responsável e dados de contato. Enquanto isso, o cadastro não pode ser editado.
 [dark-412] aviso: Convite registrado só na demonstração | Nenhum e-mail foi enviado.
 print: dark-412-22-equipe
 print: dark-412-23-beneficios-bloqueado
 print: dark-412-24-admin
-passo "admin: aprovar empresa e ver benefícios" parou: locator.click: Timeout 30000ms exceeded.
+[dark-412] aviso: Confirmar a decisão sobre Empresa Exemplo (DEMONSTRAÇÃO)?
+print: dark-412-25-admin-aprovado
+print: dark-412-26-beneficio-em-analise
+print: dark-412-27-admin-beneficios
 print: light-1280-01-next-hub
 print: light-1280-02-central-avisos
 print: light-1280-05-meus-casos
