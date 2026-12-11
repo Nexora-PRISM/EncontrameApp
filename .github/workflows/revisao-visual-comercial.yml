@@ -1,0 +1,51 @@
+# Branch só de revisão: prints do ecossistema comercial (modo demonstração, dados fictícios), guardados em
+# review-prints/. Não publica nada e não vai para a main.
+name: Revisão visual do comercial (prints)
+
+on:
+  push:
+    branches: ['evolucao-comercial-prints']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: revisao-visual-comercial
+  cancel-in-progress: true
+
+jobs:
+  prints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+      - run: npm ci
+      - name: Build web de demonstração
+        run: npx expo export --platform web --output-dir dist-demo --clear
+        env:
+          EXPO_PUBLIC_USE_MOCKS: 'true'
+          EXPO_PUBLIC_ENABLE_COMMERCIAL: 'true'
+          EXPO_PUBLIC_ENABLE_SUPPORTERS: 'true'
+          EXPO_PUBLIC_WEB_URL: 'https://encontrame.nexoraprism.com.br'
+      - name: Prints
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.49.1 serve@14.2.4
+          npx playwright install --with-deps chromium
+          npx serve dist-demo -s -l 4173 > /tmp/serve.log 2>&1 &
+          sleep 3
+          rm -rf review-prints
+          node .github/scripts/capture-comercial.js http://localhost:4173 review-prints 2>&1 | tee capture.log
+      - name: Guardar na branch
+        if: always()
+        run: |
+          mkdir -p review-prints
+          cp capture.log review-prints/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -f review-prints
+          git commit -m "chore(revisao): prints do comercial [skip ci]" || echo "nada novo"
+          git push
