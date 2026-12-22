@@ -57,7 +57,7 @@ export function SobreInfoSection({ controller }: Props) {
 
       <SettingsGroup
         title={t('Documentos')}
-        footer={t('A política de privacidade está publicada. Os termos de uso completos ainda estão em revisão jurídica.')}
+        footer={t('A política de privacidade e os termos de uso estão publicados.')}
       >
         <SettingsRow
           icon="clipboard-check-outline"
@@ -65,7 +65,12 @@ export function SobreInfoSection({ controller }: Props) {
           description={t('Resumo das regras da comunidade e do uso dos seus dados.')}
           onPress={controller.goToRules}
         />
-        <SettingsRow icon="file-document-outline" label={t('Termos de uso')} unavailable />
+        <SettingsRow
+          icon="file-document-outline"
+          label={t('Termos de uso')}
+          description={t('Texto completo, publicado no site.')}
+          onPress={controller.openTermsOfService}
+        />
         <SettingsRow
           icon="shield-account-outline"
           label={t('Política de privacidade')}

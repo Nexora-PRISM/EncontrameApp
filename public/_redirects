@@ -1,0 +1,4 @@
+# Cloudflare Pages: a pasta public/ vai para dist/ no expo export.
+# /privacidade/ e /termos/ já saem pelo index.html de cada pasta.
+/declaracao-comerciante  /termos/  301
+/declaracao-comerciante/ /termos/  301

@@ -3,7 +3,7 @@ import { msg } from '@/lib/i18n-msg';
 /**
  * Regras de uso e resumo de privacidade exibidos no app (/regras).
  * Regra: só afirmar o que o app faz de verdade. A política completa está em
- * `public/privacidade/index.html`. Os Termos de Uso completos ainda não foram publicados.
+ * `public/privacidade/index.html`. Os Termos de Uso estão em `public/termos/index.html`.
  */
 export type RulesSection = {
   id: string;
@@ -56,4 +56,4 @@ export const RULES_SECTIONS: RulesSection[] = [
 ];
 
 export const RULES_LEGAL_NOTE =
-  msg('A Política de Privacidade completa está publicada. Os Termos de Uso completos ainda estão em revisão jurídica.');
+  msg('A Política de Privacidade e os Termos de Uso estão publicados no site.');

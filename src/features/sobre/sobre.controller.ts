@@ -25,6 +25,8 @@ export function useSobreController() {
     openSite: () => open(AppInfo.companySite, t('Acesse {site}.', { site: AppInfo.companySite })),
     openPrivacyPolicy: () =>
       open(AppInfo.privacyPolicyUrl, t('Acesse {site}.', { site: AppInfo.privacyPolicyUrl })),
+    openTermsOfService: () =>
+      open(AppInfo.termsOfServiceUrl, t('Acesse {site}.', { site: AppInfo.termsOfServiceUrl })),
     goToRules: () => router.push('/regras' as Href),
   };
 }

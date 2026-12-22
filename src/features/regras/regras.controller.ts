@@ -23,6 +23,11 @@ export function useRegrasController() {
         showAlert(t('Não foi possível abrir'), t('Acesse {site}.', { site: AppInfo.privacyPolicyUrl })),
       );
     },
+    openTermsOfService: () => {
+      void Linking.openURL(AppInfo.termsOfServiceUrl).catch(() =>
+        showAlert(t('Não foi possível abrir'), t('Acesse {site}.', { site: AppInfo.termsOfServiceUrl })),
+      );
+    },
     goToPrivacyContact: () =>
       router.push({ pathname: '/ajuda', params: { assunto: 'privacidade' } } as Href),
   };

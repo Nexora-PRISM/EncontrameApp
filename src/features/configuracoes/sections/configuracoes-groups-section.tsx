@@ -299,6 +299,12 @@ export function ConfiguracoesGroupsSection({ controller: c }: Props) {
         />
         <SettingsRow
           icon="file-document-outline"
+          label={t('Termos de uso')}
+          description={t('Texto completo, publicado no site.')}
+          onPress={c.openTermsOfService}
+        />
+        <SettingsRow
+          icon="shield-account-outline"
           label={t('Política de privacidade')}
           description={t('Texto completo, publicado no site.')}
           onPress={c.openPrivacyPolicy}

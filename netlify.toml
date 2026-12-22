@@ -15,6 +15,31 @@
   status = 200
   force = true
 
+# Termos de uso e declaração de comerciante (Play Console). Mesmo motivo da política.
+[[redirects]]
+  from = "/termos"
+  to = "/termos/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/termos/"
+  to = "/termos/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/declaracao-comerciante"
+  to = "/termos/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/declaracao-comerciante/"
+  to = "/termos/index.html"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

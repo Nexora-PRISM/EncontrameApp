@@ -35,8 +35,13 @@ export function RegrasContentSection({ controller }: Props) {
 
       <Text style={styles.note}>{t(controller.legalNote)}</Text>
       <BrandButton
-        label={t('Ler a política de privacidade')}
+        label={t('Ler os termos de uso')}
         variant="blue"
+        onPress={controller.openTermsOfService}
+      />
+      <BrandButton
+        label={t('Ler a política de privacidade')}
+        variant="outline"
         onPress={controller.openPrivacyPolicy}
       />
       <BrandButton

@@ -17,6 +17,8 @@ export const AppInfo = {
   childSafetyContact: 'Gabriel Henrique',
   /** Página HTML pública (Play Store e link dentro do app). */
   privacyPolicyUrl: 'https://encontrame.nexoraprism.com.br/privacidade',
+  /** Termos de uso e declaração de comerciante (Play Console e link dentro do app). */
+  termsOfServiceUrl: 'https://encontrame.nexoraprism.com.br/termos',
 } as const;
 
 /** Versão do app definida em app.json (`expo.version`). */

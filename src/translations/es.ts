@@ -223,8 +223,8 @@ export const es: Readonly<Record<string, string>> = {
     'En la pantalla de entrada, elige crear cuenta. Se piden nombre, CPF (documento brasileño), correo electrónico, celular y CEP (código postal), la aceptación de las reglas de uso y, después, una contraseña. También es posible empezar con tu cuenta de Google. Tu CPF no aparece para otras personas en la app.',
   'cadastro registrar criar conta google': 'registro registrar crear cuenta google',
   'Quais são as regras de uso?': '¿Cuáles son las reglas de uso?',
-  'Estão em Configurações > Regras de uso e privacidade. Em resumo: cadastre só casos reais, com vínculo ou autorização da família; não use o app para expor ou perseguir ninguém; e saiba que o uso não é anônimo — seus dados de cadastro identificam sua conta e podem ser usados para apurar abusos. A Política de Privacidade completa está publicada no site e em Sobre. Os Termos de Uso completos ainda estão em revisão jurídica.':
-    'Están en Configuración > Reglas de uso y privacidad. En resumen: registra solo casos reales, con vínculo o autorización de la familia; no uses la app para exponer o perseguir a nadie; y ten en cuenta que el uso no es anónimo — tus datos de registro identifican tu cuenta y pueden usarse para investigar abusos. La Política de Privacidad completa está publicada en el sitio y en Acerca de. Los Términos de Uso completos siguen en revisión jurídica.',
+  'Estão em Configurações > Regras de uso e privacidade. Em resumo: cadastre só casos reais, com vínculo ou autorização da família; não use o app para expor ou perseguir ninguém; e saiba que o uso não é anônimo — seus dados de cadastro identificam sua conta e podem ser usados para apurar abusos. A Política de Privacidade e os Termos de Uso completos estão publicados no site e em Sobre.':
+    'Están en Configuración > Reglas de uso y privacidad. En resumen: registra solo casos reales, con vínculo o autorización de la familia; no uses la app para exponer o perseguir a nadie; y ten en cuenta que el uso no es anónimo — tus datos de registro identifican tu cuenta y pueden usarse para investigar abusos. La Política de Privacidad y los Términos de Uso completos están publicados en el sitio y en Acerca de.',
   'regras termos uso política privacidade responsabilidade':
     'reglas términos uso política privacidad responsabilidad',
   'Esqueci minha senha. E agora?': 'Olvidé mi contraseña. ¿Y ahora?',
@@ -1005,8 +1005,9 @@ export const es: Readonly<Record<string, string>> = {
     'Huella o rostro: los verifica el propio celular. La app no recibe tu biometría.',
   'Você pode pedir acesso, correção ou exclusão dos seus dados (LGPD) pela Central de Ajuda.':
     'Puedes pedir acceso, corrección o eliminación de tus datos (LGPD) en el Centro de Ayuda.',
-  'A Política de Privacidade completa está publicada. Os Termos de Uso completos ainda estão em revisão jurídica.':
-    'La Política de Privacidad completa está publicada. Los Términos de Uso completos siguen en revisión jurídica.',
+  'A Política de Privacidade e os Termos de Uso estão publicados no site.':
+    'La Política de Privacidad y los Términos de Uso están publicados en el sitio.',
+  'Ler os termos de uso': 'Leer los términos de uso',
   'Ler a política de privacidade': 'Leer la política de privacidad',
   // features/regras/sections/regras-content-section.tsx
   'Dúvidas sobre seus dados': 'Dudas sobre tus datos',
@@ -1040,8 +1041,8 @@ export const es: Readonly<Record<string, string>> = {
   'Contato': 'Contacto',
   'Site da Nexora Prism': 'Sitio de Nexora Prism',
   'Documentos': 'Documentos',
-  'A política de privacidade está publicada. Os termos de uso completos ainda estão em revisão jurídica.':
-    'La política de privacidad está publicada. Los términos de uso completos siguen en revisión jurídica.',
+  'A política de privacidade e os termos de uso estão publicados.':
+    'La política de privacidad y los términos de uso están publicados.',
   'Texto completo, publicado no site.': 'Texto completo, publicado en el sitio.',
   'Resumo das regras da comunidade e do uso dos seus dados.':
     'Resumen de las reglas de la comunidad y del uso de tus datos.',

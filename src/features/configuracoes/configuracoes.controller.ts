@@ -291,6 +291,11 @@ export function useConfiguracoesController() {
         showAlert(t('Não foi possível abrir'), t('Acesse {site}.', { site: AppInfo.privacyPolicyUrl })),
       );
     },
+    openTermsOfService: () => {
+      void Linking.openURL(AppInfo.termsOfServiceUrl).catch(() =>
+        showAlert(t('Não foi possível abrir'), t('Acesse {site}.', { site: AppInfo.termsOfServiceUrl })),
+      );
+    },
     goToSofiaTheme: () => router.push('/sofia-theme' as Href),
   };
 }
