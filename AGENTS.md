@@ -77,6 +77,8 @@ src/
     settings-list.tsx          # SettingsGroup / SettingsRow / SettingsSegmented / SettingsChoiceList (configurações, perfil, sobre)
     brand-mark.tsx             # logo (pino): em fundo claro usa encontrame-mark-light.png (contorno e centro marinho); no escuro, o original
     document-title.tsx         # título da aba no web ("<página> — Encontra-me"), renderizado no _layout
+    ad-native-card.tsx         # card de anúncio (carrossel e chat); `.native` AdMob, `.web` AdSense
+    ad-register-banner.tsx     # banner horizontal no fim do cadastro de pessoa
   constants/
     brand.ts                   # Paletas light/dark + Radius — hex só aqui; UI usa useBrand()
   lib/
@@ -85,6 +87,11 @@ src/
     i18n-msg.ts                # msg(): marca textos de listas/constantes para tradução
     person-category.ts         # faixas de idade (crianças e adolescentes, adultos, idosos): filtros, rótulos, cores
     splash-state.ts            # se a abertura já saiu (o passo a passo só abre depois)
+    ad-rules.ts                # onde o anúncio entra: carrossel, chat, bloqueio em acolhimento (testado)
+    ads-config.ts              # IDs de bloco AdMob/AdSense (teste em dev)
+    ads-runtime.ts             # consentimento, SDK e preferências de anúncio
+    ads-native-module.ts       # AdMob só no nativo (`.native`); no site devolve vazio
+    use-ads-bootstrap.ts       # boot no _layout: consentimento depois da abertura
     page-titles.ts             # título da aba por rota (1º segmento da URL); rota nova entra aqui, nunca com dados da pessoa
     safety-notes.ts            # avisos de segurança: tipos, horários, validade, bloqueio de dados pessoais, denúncia
     safety-note-rules.ts       # avisos: confirmado/não confirmado/divergente, duplicados, validade (testado)
@@ -239,6 +246,13 @@ Fluxo: **section → controller → service (React Query) → repository (mock |
  (`POST`/`DELETE /Notification/device`, `GET`/`POST`/`DELETE /MissingPerson/{id}/follow`) e só aparecem com
  `EXPO_PUBLIC_ENABLE_PUSH_NOTIFICATIONS`; sem ela, "Em breve" e botão oculto. Push remoto exige build nativo
  (não funciona no Expo Go do Android nem no web) e `google-services.json` (Firebase) no Android.
+- **Anúncios** (`lib/ad-rules.ts`, `lib/ads-runtime.ts`): AdMob no app e AdSense no site. Sem tela cheia.
+  Aparecem só nestes lugares, sempre com o rótulo "Anúncio": cards no meio de "Alertas recentes"
+  (no site em tela larga, na lista "Pessoas próximas"; o primeiro item continua sendo pessoa; no máximo 2),
+  banner horizontal no fim do cadastro e cartão na conversa com a Sofia depois de algumas respostas. Acolhimento e emergência no chat não recebem
+  anúncio. Personalizados, com consentimento. Nome, foto, telefone e o texto da Sofia não vão para
+  escolher o anúncio. Flag `EXPO_PUBLIC_ENABLE_ADS` (vazio: ligado em dev com IDs de teste /
+  demonstração, desligado em produção). AdMob exige build nativo; Expo Go mostra só a demonstração.
 - **Premium e pets são demanda futura** (removidos em 17/10/2026). Não recriar telas, menu, ajuda, flags nem
   serviços até os sócios pedirem. O que já vale para quando voltar: busca de pessoas e emergência continuam
   gratuitas; pets desaparecidos entram junto com o Premium; não há cobrança no app sem a loja e a API de
@@ -280,6 +294,10 @@ Precedência: **env da máquina (Windows / Netlify) > `.env.local` > `.env.produ
 - `EXPO_PUBLIC_ENABLE_PUSH_NOTIFICATIONS` — notificações vindas do servidor (casos perto, novos cadastros da região, "Acompanhar"). Vazio: ligado em dev (mock), desligado em produção (opções "Em breve", botão "Acompanhar" oculto).
 - `GOOGLE_SERVICES_JSON` — só build nativo Android (variável de arquivo no EAS); sem ela, usa `google-services.json` da raiz, se existir.
 - `EXPO_PUBLIC_WEB_URL` — endereço público do app web (sem barra no fim); entra no texto de "Divulgar este caso".
+- `EXPO_PUBLIC_ENABLE_ADS` — anúncios AdMob/AdSense. Vazio: ligado em dev, desligado em produção.
+- `EXPO_PUBLIC_ADMOB_ANDROID_APP_ID` / `EXPO_PUBLIC_ADMOB_IOS_APP_ID` — App ID do AdMob (tem `~`).
+- `EXPO_PUBLIC_ADMOB_NATIVE_CAROUSEL` / `EXPO_PUBLIC_ADMOB_NATIVE_CHAT` / `EXPO_PUBLIC_ADMOB_BANNER_REGISTER` — blocos AdMob (têm `/`).
+- `EXPO_PUBLIC_ADSENSE_CLIENT` / `EXPO_PUBLIC_ADSENSE_SLOT_*` — cliente e blocos AdSense do site.
 
 No Netlify: Site configuration → Environment variables (disponíveis no **build**), depois um novo deploy. `netlify.toml` usa `npx expo export --platform web` e publica `dist`.
 

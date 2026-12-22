@@ -7,6 +7,7 @@ import { Platform } from 'react-native';
 
 import { useEmergencyShortcutSettings } from '@/features/configuracoes/use-emergency-shortcut-settings';
 import { useNotificationSettings } from '@/features/configuracoes/use-notification-settings';
+import { showAdsPrivacyOptions } from '@/lib/ads-runtime';
 import { AppInfo, appVersion } from '@/lib/app-info';
 import { resetAppOnboarding } from '@/lib/app-onboarding';
 import {
@@ -32,6 +33,7 @@ import { useSafeBack } from '@/lib/safe-back';
 import { signOut } from '@/lib/sign-out';
 import { clearSession } from '@/lib/session';
 import { loadTrustedContacts } from '@/lib/trusted-contacts';
+import { env } from '@/lib/env';
 import { useSessionUser } from '@/lib/use-session-user';
 import { getAuthRepository } from '@/services/auth/auth.repository';
 import { unregisterPushDevice } from '@/services/notifications/notifications.service';
@@ -297,6 +299,18 @@ export function useConfiguracoesController() {
       );
     },
     goToSofiaTheme: () => router.push('/sofia-theme' as Href),
+    adsEnabled: env.adsEnabled,
+    openAdPreferences: () => {
+      void (async () => {
+        const opened = await showAdsPrivacyOptions();
+        if (!opened) {
+          showAlert(
+            t('Preferências de anúncio'),
+            t('No site, as preferências de anúncio aparecem no aviso do Google, quando ele for exigido. No aplicativo, use um build nativo.'),
+          );
+        }
+      })();
+    },
   };
 }
 

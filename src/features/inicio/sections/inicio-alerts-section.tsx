@@ -13,6 +13,7 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 
+import { AdNativeCard } from '@/components/ad-native-card';
 import { BrandEnter, useEnterOnce } from '@/components/brand-enter';
 import { PhotoRing } from '@/components/photo-ring';
 import { StatusRipple } from '@/components/status-ripple';
@@ -22,7 +23,9 @@ import { Elevation, PageGutter } from '@/constants/theme';
 import { ALERTS_RIPPLE_ROOM, type AlertViewMode } from '@/features/inicio/alerts-sheet';
 import type { InicioController } from '@/features/inicio/inicio.controller';
 import { useHomeChrome } from '@/features/inicio/home-chrome';
+import { insertFeedAds } from '@/lib/ad-rules';
 import { useBrand, useBrandColorScheme } from '@/lib/brand-theme';
+import { env } from '@/lib/env';
 import { useT } from '@/lib/i18n';
 import { hexToRgba } from '@/lib/map-style';
 import {
@@ -78,6 +81,20 @@ export function InicioAlertsSection({
   const { alertPeople, scrollPeople, showPeopleSkeleton, categoryFilter } = controller;
   const claimEnter = useEnterOnce();
   const [listOpen, setListOpen] = useState(false);
+  const carouselFeed = useMemo(
+    () =>
+      env.adsEnabled
+        ? insertFeedAds(alertPeople, (person) => person.id)
+        : alertPeople.map((person) => ({ kind: 'item' as const, id: person.id, item: person })),
+    [alertPeople],
+  );
+  const listFeed = useMemo(
+    () =>
+      env.adsEnabled
+        ? insertFeedAds(scrollPeople, (person) => person.id)
+        : scrollPeople.map((person) => ({ kind: 'item' as const, id: person.id, item: person })),
+    [scrollPeople],
+  );
 
   useAnimatedReaction(
     () => expanded.value > 0.55,
@@ -172,8 +189,8 @@ export function InicioAlertsSection({
         ) : listOpen ? (
           <FlatList
             key={view}
-            data={scrollPeople}
-            keyExtractor={(person) => person.id}
+            data={listFeed}
+            keyExtractor={(entry) => entry.id}
             numColumns={view === 'avatar' ? 4 : 1}
             style={styles.list}
             contentContainerStyle={view === 'avatar' ? styles.gridContent : styles.listContent}
@@ -185,13 +202,30 @@ export function InicioAlertsSection({
                 <ActivityIndicator color={chrome.ink} style={styles.footer} />
               ) : null
             }
-            renderItem={({ item }) =>
+            renderItem={({ item: entry }) =>
               view === 'avatar' ? (
                 <View style={styles.gridCell}>
-                  <AlertAvatar person={item} controller={controller} brand={brand} styles={styles} />
+                  {entry.kind === 'ad' ? (
+                    <AdNativeCard variant="avatar" />
+                  ) : (
+                    <AlertAvatar
+                      person={entry.item}
+                      controller={controller}
+                      brand={brand}
+                      styles={styles}
+                    />
+                  )}
                 </View>
+              ) : entry.kind === 'ad' ? (
+                <AdNativeCard variant="card" wide />
               ) : (
-                <AlertCard person={item} controller={controller} brand={brand} styles={styles} wide />
+                <AlertCard
+                  person={entry.item}
+                  controller={controller}
+                  brand={brand}
+                  styles={styles}
+                  wide
+                />
               )
             }
           />
@@ -203,9 +237,19 @@ export function InicioAlertsSection({
             contentContainerStyle={styles.avatarTrack}
             accessibilityLabel={t('Pessoas desaparecidas. Deslize para o lado para ver mais.')}
           >
-            {alertPeople.map((person) => (
-              <AlertAvatar key={person.id} person={person} controller={controller} brand={brand} styles={styles} />
-            ))}
+            {carouselFeed.map((entry) =>
+              entry.kind === 'ad' ? (
+                <AdNativeCard key={entry.id} variant="avatar" />
+              ) : (
+                <AlertAvatar
+                  key={entry.id}
+                  person={entry.item}
+                  controller={controller}
+                  brand={brand}
+                  styles={styles}
+                />
+              ),
+            )}
           </ScrollView>
         ) : (
           <ScrollView
@@ -218,11 +262,20 @@ export function InicioAlertsSection({
             contentContainerStyle={styles.cardTrack}
             accessibilityLabel={t('Pessoas desaparecidas. Deslize para o lado para ver mais.')}
           >
-            {alertPeople.map((person, index) => (
-              <BrandEnter key={person.id} from="right" index={Math.min(index, 4)} skip={!claimEnter(person.id)}>
-                <AlertCard person={person} controller={controller} brand={brand} styles={styles} />
-              </BrandEnter>
-            ))}
+            {carouselFeed.map((entry, index) =>
+              entry.kind === 'ad' ? (
+                <AdNativeCard key={entry.id} variant="card" />
+              ) : (
+                <BrandEnter
+                  key={entry.id}
+                  from="right"
+                  index={Math.min(index, 4)}
+                  skip={!claimEnter(entry.item.id)}
+                >
+                  <AlertCard person={entry.item} controller={controller} brand={brand} styles={styles} />
+                </BrandEnter>
+              ),
+            )}
           </ScrollView>
         )}
       </Animated.View>

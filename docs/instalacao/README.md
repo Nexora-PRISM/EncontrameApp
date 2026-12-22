@@ -36,6 +36,8 @@ Lista completa e explicada em `.env.example`. Em produção (Netlify) o mínimo 
 | `EXPO_PUBLIC_GOOGLE_MAPS_WEB_API_KEY` | chave da Maps JavaScript API, restrita ao domínio |
 | `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | login com Google |
 | `EXPO_PUBLIC_WEB_URL` | `https://encontrame.nexoraprism.com.br` |
+| `EXPO_PUBLIC_ENABLE_ADS` | `true` só depois de AdMob/AdSense aprovados e IDs reais |
+| `EXPO_PUBLIC_ADSENSE_CLIENT` | `ca-pub-...` do site |
 
 Nunca coloque valores reais em arquivos do Git (`.env.production` fica com as chaves vazias de propósito).
 

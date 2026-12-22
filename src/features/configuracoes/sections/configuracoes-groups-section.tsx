@@ -291,6 +291,14 @@ export function ConfiguracoesGroupsSection({ controller: c }: Props) {
           onPress={c.localPendingCount ? c.deleteLocalPeople : undefined}
           danger={Boolean(c.localPendingCount)}
         />
+        {c.adsEnabled ? (
+          <SettingsRow
+            icon="bullhorn-outline"
+            label={t('Preferências de anúncio')}
+            description={t('Veja ou altere o consentimento para anúncios personalizados.')}
+            onPress={c.openAdPreferences}
+          />
+        ) : null}
         <SettingsRow
           icon="shield-account-outline"
           label={t('Como usamos seus dados')}

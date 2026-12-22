@@ -1,0 +1,2 @@
+# Preencha com o Publisher ID do AdSense e publique de novo.
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

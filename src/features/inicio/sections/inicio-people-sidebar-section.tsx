@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 
+import { AdNativeCard } from '@/components/ad-native-card';
 import { BrandEnter, useEnterOnce } from '@/components/brand-enter';
 import { PersonAlertIcon } from '@/components/person-alert-icon';
 import { StatusRipple } from '@/components/status-ripple';
@@ -16,7 +17,9 @@ import { PersonPhoto } from '@/components/person-photo';
 import { Radius, type BrandColors, type ColorSchemeName } from '@/constants/brand';
 import { Spacing } from '@/constants/theme';
 import type { HomeShellController } from '@/features/inicio/home-shell.controller';
+import { insertFeedAds } from '@/lib/ad-rules';
 import { useBrand, useBrandColorScheme } from '@/lib/brand-theme';
+import { env } from '@/lib/env';
 import { useT } from '@/lib/i18n';
 import { matchesCategory } from '@/lib/person-category';
 import {
@@ -42,6 +45,13 @@ export function InicioPeopleSidebarSection({ controller }: InicioPeopleSidebarSe
     () => controller.people.filter((person) => matchesCategory(person, controller.categoryFilter)),
     [controller.categoryFilter, controller.people],
   );
+  const feed = useMemo(
+    () =>
+      env.adsEnabled
+        ? insertFeedAds(people, (person) => person.id)
+        : people.map((person) => ({ kind: 'item' as const, id: person.id, item: person })),
+    [people],
+  );
   const { showPeopleSkeleton, categoryFilter } = controller;
   const claimEnter = useEnterOnce();
 
@@ -64,18 +74,24 @@ export function InicioPeopleSidebarSection({ controller }: InicioPeopleSidebarSe
         </View>
       ) : (
         <FlatList
-          data={people}
-          keyExtractor={(item) => item.id}
-          renderItem={({ item, index }) => (
-            <SidebarPersonRow
-              person={item}
-              index={index}
-              skip={!claimEnter(item.id)}
-              controller={controller}
-              brand={brand}
-              styles={styles}
-            />
-          )}
+          data={feed}
+          keyExtractor={(entry) => entry.id}
+          renderItem={({ item: entry, index }) =>
+            entry.kind === 'ad' ? (
+              <View style={styles.adRow}>
+                <AdNativeCard variant="card" wide />
+              </View>
+            ) : (
+              <SidebarPersonRow
+                person={entry.item}
+                index={index}
+                skip={!claimEnter(entry.item.id)}
+                controller={controller}
+                brand={brand}
+                styles={styles}
+              />
+            )
+          }
           style={styles.list}
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
@@ -205,6 +221,12 @@ function makeStyles(brand: BrandColors, colorScheme: ColorSchemeName) {
     },
     listContent: {
       paddingBottom: 96,
+    },
+    adRow: {
+      paddingHorizontal: Spacing.three,
+      paddingVertical: 10,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: brand.divider,
     },
     row: {
       flexDirection: 'row',

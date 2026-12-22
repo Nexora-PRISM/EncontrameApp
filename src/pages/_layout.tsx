@@ -21,6 +21,7 @@ import { I18nProvider, useI18n } from '@/lib/i18n';
 import { queryClient } from '@/lib/query-client';
 import { getSessionUser, hydrateSession } from '@/lib/session';
 import { markSplashDone, useSplashDone } from '@/lib/splash-state';
+import { useAdsBootstrap } from '@/lib/use-ads-bootstrap';
 import { useNotificationsBootstrap } from '@/lib/use-notifications-bootstrap';
 
 // Só no popup do OAuth (tem opener). Completa e deixa o app pai fechar a janela
@@ -71,6 +72,9 @@ function RootLayoutInner() {
 
   useNotificationsBootstrap(showStack);
   useBiometricLaunchUnlock(showStack && splashDone);
+  // No aplicativo o formulário de consentimento espera a abertura sair. No site o AdSense
+  // não usa esse formulário nativo, então o pedido de anúncio pode começar assim que o app monta.
+  useAdsBootstrap(showStack && (Platform.OS === 'web' || splashDone));
 
   return (
     <>

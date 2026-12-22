@@ -1,15 +1,60 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Animated, FlatList, StyleSheet, Text, View } from 'react-native';
 
+import { AdNativeCard } from '@/components/ad-native-card';
 import { BrandEnter, useSkipInitialEnter } from '@/components/brand-enter';
 import { ChatTypingDots } from '@/components/chat-typing-dots';
 import { Radius, type BrandColors } from '@/constants/brand';
 import { PageGutter } from '@/constants/theme';
 import type { ChatController } from '@/features/chat/chat.controller';
+import { chatAdCountForReplies, isSensitiveChatTurn } from '@/lib/ad-rules';
 import { useBrand } from '@/lib/brand-theme';
+import { moderateText } from '@/lib/content-moderation';
+import { env } from '@/lib/env';
 import { useT } from '@/lib/i18n';
 import { useScrollListToEnd } from '@/lib/use-scroll-list-to-end';
 import type { ChatMessage } from '@/services/chat/chat.types';
+
+type ChatRow =
+  | { kind: 'message'; id: string; message: ChatMessage }
+  | { kind: 'ad'; id: string };
+
+function buildChatRows(
+  messages: ChatMessage[],
+  streaming: boolean,
+): ChatRow[] {
+  const rows: ChatRow[] = [];
+  let assistantReplies = 0;
+  let adsPlaced = 0;
+  let lastUserText = '';
+  const allowedAds =
+    env.adsEnabled && !streaming ? chatAdCountForReplies(
+      messages.filter((message) => message.role === 'assistant' && message.text.length > 0).length,
+    ) : 0;
+
+  for (const message of messages) {
+    rows.push({ kind: 'message', id: message.id, message });
+    if (message.role === 'user') {
+      lastUserText = message.text;
+      continue;
+    }
+    if (message.text.length === 0) continue;
+    assistantReplies += 1;
+    const shouldPlace =
+      adsPlaced < allowedAds &&
+      assistantReplies >= 3 &&
+      (assistantReplies === 3 || (assistantReplies - 3) % 4 === 0) &&
+      !isSensitiveChatTurn(lastUserText, message.text) &&
+      moderateText(lastUserText, 'report').action !== 'support' &&
+      moderateText(message.text, 'report').action !== 'support';
+    if (shouldPlace) {
+      adsPlaced += 1;
+      rows.push({ kind: 'ad', id: `chat-ad-${adsPlaced}` });
+    }
+  }
+
+  return rows;
+}
 
 interface ChatMessagesSectionProps {
   controller: ChatController;
@@ -24,27 +69,39 @@ export function ChatMessagesSection({ controller }: ChatMessagesSectionProps) {
   const visibleMessages = controller.messages.filter(
     (message) => message.role === 'user' || message.text.length > 0,
   );
-  const { listRef, scrollToEnd, onListLayout, onListScroll } = useScrollListToEnd<ChatMessage>(
+  const rows = useMemo(
+    () => buildChatRows(visibleMessages, controller.streamAnimationActive || controller.sending),
+    [controller.sending, controller.streamAnimationActive, visibleMessages],
+  );
+  const { listRef, scrollToEnd, onListLayout, onListScroll } = useScrollListToEnd<ChatRow>(
     `${lastMessageId ?? ''}:${controller.sending ? '1' : '0'}`,
   );
 
-  const renderItem = ({ item }: { item: ChatMessage }) => {
-    const isUser = item.role === 'user';
+  const renderItem = ({ item }: { item: ChatRow }) => {
+    if (item.kind === 'ad') {
+      return (
+        <View style={styles.adRow}>
+          <AdNativeCard variant="chat" wide />
+        </View>
+      );
+    }
+    const message = item.message;
+    const isUser = message.role === 'user';
     const isStreaming =
-      controller.streamAnimationActive && item.id === controller.streamingAssistantId;
+      controller.streamAnimationActive && message.id === controller.streamingAssistantId;
     return (
       <BrandEnter
         from="up"
-        skip={skipEnter(item.id)}
+        skip={skipEnter(message.id)}
         style={[styles.row, isUser ? styles.rowUser : styles.rowAI]}
       >
         <View style={[styles.bubble, isUser ? styles.bubbleUser : styles.bubbleAI]}>
           <Text style={[styles.text, isUser ? styles.textUser : styles.textAI]}>
-            {item.text}
-            {isStreaming && item.text.length > 0 ? <FadingEllipsis /> : null}
+            {message.text}
+            {isStreaming && message.text.length > 0 ? <FadingEllipsis /> : null}
           </Text>
         </View>
-        <Text style={styles.time}>{item.time}</Text>
+        <Text style={styles.time}>{message.time}</Text>
       </BrandEnter>
     );
   };
@@ -61,7 +118,7 @@ export function ChatMessagesSection({ controller }: ChatMessagesSectionProps) {
   return (
     <FlatList
       ref={listRef}
-      data={visibleMessages}
+      data={rows}
       keyExtractor={(item) => item.id}
       renderItem={renderItem}
       style={styles.list}
@@ -185,6 +242,10 @@ function makeStyles(brand: BrandColors) {
     time: {
       fontSize: 12,
       color: brand.placeholder,
+    },
+    adRow: {
+      width: '100%',
+      marginBottom: 18,
     },
   });
 }

@@ -109,7 +109,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     category: 'inicio',
     question: msg('Como vejo pessoas desaparecidas perto de mim?'),
     answer:
-      msg('Na tela Início, permita o acesso à localização. As fotos de "Alertas recentes" e o mapa mostram casos próximos. Arraste o mapa para baixo para abrir a lista e role para ver mais. Os botões ao lado de "Alertas recentes" trocam entre foto, com o nome embaixo, e cartão. Os botões no alto do mapa filtram por idade: a borda usa a cor do tema e o botão escolhido fica preenchido. O botão de satélite troca a imagem do mapa. Para buscar por nome ou ver a lista completa, toque na lupa no alto da tela ou em "Ver todos": lá dá para filtrar por cidade, estado, bairro, idade e situação. No celular, o botão Filtros fica acima dos atalhos de idade. Na lista, os botões ao lado do total trocam entre os cartões horizontais e fotos quadradas só com o nome embaixo. O número abaixo dos filtros é o total dessa busca.'),
+      msg('Na tela Início, permita o acesso à localização. As fotos de "Alertas recentes" e o mapa mostram casos próximos. Arraste o mapa para baixo para abrir a lista e role para ver mais. Os botões ao lado de "Alertas recentes" trocam entre foto, com o nome embaixo, e cartão. De vez em quando aparece um card marcado como Anúncio: ele não é uma pessoa desaparecida. Os botões no alto do mapa filtram por idade: a borda usa a cor do tema e o botão escolhido fica preenchido. O botão de satélite troca a imagem do mapa. Para buscar por nome ou ver a lista completa, toque na lupa no alto da tela ou em "Ver todos": lá dá para filtrar por cidade, estado, bairro, idade e situação. No celular, o botão Filtros fica acima dos atalhos de idade. Na lista, os botões ao lado do total trocam entre os cartões horizontais e fotos quadradas só com o nome embaixo. O número abaixo dos filtros é o total dessa busca.'),
     keywords: msg('mapa lista perto localização filtro satélite crianças idosos'),
   },
   {
@@ -165,7 +165,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     category: 'alertas',
     question: msg('Como cadastro uma pessoa desaparecida?'),
     answer:
-      msg('Toque em "Cadastrar" na barra inferior, no botão laranja "Cadastrar pessoa" embaixo do mapa no computador, ou abra o menu e escolha "Cadastrar uma pessoa". Preencha o nome completo, a localidade onde a pessoa foi vista pela última vez, a idade e um telefone de contato. No fim do formulário, informe seu vínculo com a pessoa e confirme a declaração de veracidade. Foto, cidade, estado, país e características físicas são opcionais, mas ajudam muito.'),
+      msg('Toque em "Cadastrar" na barra inferior, no botão laranja "Cadastrar pessoa" embaixo do mapa no computador, ou abra o menu e escolha "Cadastrar uma pessoa". Preencha o nome completo, a localidade onde a pessoa foi vista pela última vez, a idade e um telefone de contato. No fim do formulário, informe seu vínculo com a pessoa e confirme a declaração de veracidade. Foto, cidade, estado, país e características físicas são opcionais, mas ajudam muito. Depois do botão de enviar pode aparecer um anúncio horizontal, marcado como Anúncio.'),
     keywords: msg('novo alerta cadastro registrar'),
   },
   {
@@ -345,6 +345,14 @@ export const HELP_ARTICLES: HelpArticle[] = [
     keywords: msg('excluir apagar conta deletar'),
   },
   {
+    id: 'anuncios',
+    category: 'privacidade',
+    question: msg('O app mostra anúncios?'),
+    answer:
+      msg('Sim, em três lugares: cards marcados como Anúncio no meio de "Alertas recentes" (no computador, na lista "Pessoas próximas"), um anúncio horizontal no fim do cadastro de pessoa e um cartão de anúncio na conversa com a Sofia, depois de algumas mensagens. Não há anúncio em tela cheia. Busca de pessoas e emergência continuam gratuitas. Os anúncios podem ser personalizados: o Google pode usar o identificador de publicidade do aparelho, depois do seu consentimento. Nome, foto, telefone e a conversa com a Sofia não são enviados para escolher o anúncio. Para mudar a escolha, use Configurações › Privacidade e localização › Preferências de anúncio.'),
+    keywords: msg('anúncio publicidade ads google personalizado consentimento'),
+  },
+  {
     id: 'localizacao',
     category: 'privacidade',
     question: msg('Quando o app usa minha localização?'),
@@ -397,7 +405,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     category: 'sofia',
     question: msg('Quem é a Sofia?'),
     answer:
-      msg('A Sofia é uma inteligência artificial para conversar e oferecer apoio. Ela não substitui psicólogo, médico ou atendimento de emergência. Em crise, ligue 188 (CVV) ou 192 (SAMU).'),
+      msg('A Sofia é uma inteligência artificial para conversar e oferecer apoio. Ela não substitui psicólogo, médico ou atendimento de emergência. Em crise, ligue 188 (CVV) ou 192 (SAMU). De vez em quando, depois de algumas respostas, aparece um cartão marcado como Anúncio. Ele não é uma fala da Sofia. Em acolhimento ou emergência, o anúncio não entra.'),
     keywords: msg('ia inteligência artificial chat apoio'),
   },
   {

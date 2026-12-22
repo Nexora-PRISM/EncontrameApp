@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AdRegisterBanner } from '@/components/ad-register-banner';
 import { BottomBar } from '@/components/bottom-bar';
 import { ContentShell } from '@/components/content-shell';
 import { ScreenHeader } from '@/components/screen-header';
@@ -74,6 +75,7 @@ export default function CadastrarPessoaPage() {
             <View style={styles.form}>
               <CadastrarPessoaBasicSection controller={controller} />
               <CadastrarPessoaDetailsSection controller={controller} />
+              <AdRegisterBanner />
             </View>
           </ContentShell>
         </ScrollView>
@@ -97,7 +99,7 @@ function makeStyles(brand: BrandColors) {
       flexGrow: 1,
       paddingTop: 8,
       // Folga para o botão flutuante: o último campo sempre consegue subir acima dele.
-      paddingBottom: FLOATING_SIZE + FLOATING_GAP * 3,
+      paddingBottom: FLOATING_SIZE + FLOATING_GAP * 3 + 72,
     },
     form: {
       marginTop: 16,

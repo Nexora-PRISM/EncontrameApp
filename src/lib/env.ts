@@ -45,4 +45,18 @@ export const env = {
    * Quando preenchido, o texto de divulgação de um caso inclui o link da página dele.
    */
   webUrl: (process.env.EXPO_PUBLIC_WEB_URL ?? '').trim().replace(/\/+$/, ''),
+  /**
+   * Anúncios no app e no site. Vazio: ligado em dev (IDs de teste / demonstração),
+   * desligado em produção até existir conta AdMob/AdSense e IDs reais.
+   */
+  adsEnabled:
+    process.env.EXPO_PUBLIC_ENABLE_ADS === 'true' ||
+    (__DEV__ && process.env.EXPO_PUBLIC_ENABLE_ADS !== 'false'),
+  admobNativeCarousel: (process.env.EXPO_PUBLIC_ADMOB_NATIVE_CAROUSEL ?? '').trim(),
+  admobNativeChat: (process.env.EXPO_PUBLIC_ADMOB_NATIVE_CHAT ?? '').trim(),
+  admobBannerRegister: (process.env.EXPO_PUBLIC_ADMOB_BANNER_REGISTER ?? '').trim(),
+  adsenseClient: (process.env.EXPO_PUBLIC_ADSENSE_CLIENT ?? '').trim(),
+  adsenseSlotCarousel: (process.env.EXPO_PUBLIC_ADSENSE_SLOT_CAROUSEL ?? '').trim(),
+  adsenseSlotRegister: (process.env.EXPO_PUBLIC_ADSENSE_SLOT_REGISTER ?? '').trim(),
+  adsenseSlotChat: (process.env.EXPO_PUBLIC_ADSENSE_SLOT_CHAT ?? '').trim(),
 } as const;

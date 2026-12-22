@@ -138,8 +138,8 @@ export const en: Readonly<Record<string, string>> = {
   'idioma língua linguagem inglês espanhol português tradução english español language':
     'language languages english spanish portuguese translation idioma',
   'Como cadastro uma pessoa desaparecida?': 'How do I register a missing person?',
-  'Toque em "Cadastrar" na barra inferior, no botão laranja "Cadastrar pessoa" embaixo do mapa no computador, ou abra o menu e escolha "Cadastrar uma pessoa". Preencha o nome completo, a localidade onde a pessoa foi vista pela última vez, a idade e um telefone de contato. No fim do formulário, informe seu vínculo com a pessoa e confirme a declaração de veracidade. Foto, cidade, estado, país e características físicas são opcionais, mas ajudam muito.':
-    'Tap "Register" on the bottom bar, the orange "Register a person" button under the map on a computer, or open the menu and choose "Register a person". Fill in the full name, the place where the person was last seen, the age and a contact phone number. At the end of the form, state your relationship to the person and confirm the truthfulness statement. Photo, city, state, country and physical features are optional, but they help a lot.',
+  'Toque em "Cadastrar" na barra inferior, no botão laranja "Cadastrar pessoa" embaixo do mapa no computador, ou abra o menu e escolha "Cadastrar uma pessoa". Preencha o nome completo, a localidade onde a pessoa foi vista pela última vez, a idade e um telefone de contato. No fim do formulário, informe seu vínculo com a pessoa e confirme a declaração de veracidade. Foto, cidade, estado, país e características físicas são opcionais, mas ajudam muito. Depois do botão de enviar pode aparecer um anúncio horizontal, marcado como Anúncio.':
+    'Tap "Register" on the bottom bar, the orange "Register a person" button under the map on a computer, or open the menu and choose "Register a person". Fill in the full name, the place where the person was last seen, the age and a contact phone number. At the end of the form, state your relationship to the person and confirm the truthfulness statement. Photo, city, state, country and physical features are optional, but they help a lot. After the submit button, a horizontal ad marked Ad may appear.',
   'novo alerta cadastro registrar': 'new alert registration register report',
   'Como divulgo um caso?': 'How do I share a case?',
   'Abra o caso e toque em "Divulgar este caso". O texto pronto — nome, idade, onde e quando a pessoa foi vista e características — abre no compartilhamento do celular para você mandar por WhatsApp ou redes sociais. Ele não inclui telefone nem endereço.':
@@ -264,8 +264,8 @@ export const en: Readonly<Record<string, string>> = {
     "Avoid publishing your home address, your family's routine and documents. Use a contact phone number you can answer and confirm any information you receive with the police before acting.",
   'segurança exposição endereço': 'safety exposure address',
   'Quem é a Sofia?': 'Who is Sofia?',
-  'A Sofia é uma inteligência artificial para conversar e oferecer apoio. Ela não substitui psicólogo, médico ou atendimento de emergência. Em crise, ligue 188 (CVV) ou 192 (SAMU).':
-    'Sofia is an artificial intelligence for conversation and support. She does not replace a psychologist, a doctor or emergency services. In a crisis, call 188 (CVV) or 192 (SAMU).',
+  'A Sofia é uma inteligência artificial para conversar e oferecer apoio. Ela não substitui psicólogo, médico ou atendimento de emergência. Em crise, ligue 188 (CVV) ou 192 (SAMU). De vez em quando, depois de algumas respostas, aparece um cartão marcado como Anúncio. Ele não é uma fala da Sofia. Em acolhimento ou emergência, o anúncio não entra.':
+    'Sofia is an artificial intelligence for conversation and support. She does not replace a psychologist, a doctor or emergency services. In a crisis, call 188 (CVV) or 192 (SAMU). From time to time, after a few replies, a card marked Ad appears. It is not a message from Sofia. During support or an emergency, the ad does not appear.',
   'ia inteligência artificial chat apoio': 'ai artificial intelligence chat support',
   // features/ajuda/sections/ajuda-contact-section.tsx
   'Ainda precisa de ajuda?': 'Still need help?',
@@ -1199,8 +1199,8 @@ export const en: Readonly<Record<string, string>> = {
   'É um recurso futuro para compartilhar sua segurança com pessoas de confiança, sempre com convite e aceite de cada uma. Ele ainda não está disponível e nunca permitirá acompanhar alguém sem que essa pessoa saiba e concorde.':
     "It is a future feature for sharing your safety with people you trust, always with each person's invitation and consent. It is not available yet and will never allow tracking someone without that person knowing and agreeing.",
   // Rodada 3 — Início novo, passo a passo e filtros por idade
-  'Na tela Início, permita o acesso à localização. As fotos de "Alertas recentes" e o mapa mostram casos próximos. Arraste o mapa para baixo para abrir a lista e role para ver mais. Os botões ao lado de "Alertas recentes" trocam entre foto, com o nome embaixo, e cartão. Os botões no alto do mapa filtram por idade: a borda usa a cor do tema e o botão escolhido fica preenchido. O botão de satélite troca a imagem do mapa. Para buscar por nome ou ver a lista completa, toque na lupa no alto da tela ou em "Ver todos": lá dá para filtrar por cidade, estado, bairro, idade e situação. No celular, o botão Filtros fica acima dos atalhos de idade. Na lista, os botões ao lado do total trocam entre os cartões horizontais e fotos quadradas só com o nome embaixo. O número abaixo dos filtros é o total dessa busca.':
-    'On the Home screen, allow location access. The photos in "Recent alerts" and the map show nearby cases. Drag the map down to open the list and scroll to see more. The buttons next to "Recent alerts" switch between a photo with the name underneath and a card. The buttons at the top of the map filter by age: the border uses the theme color and the chosen button fills in. The satellite button switches the map image. To search by name or see the full list, tap the magnifying glass at the top of the screen or "See all": there you can filter by city, state, neighborhood, age and status. On a phone, the Filters button sits above the age shortcuts. On the list, the buttons next to the total switch between the horizontal cards and square photos with only the name underneath. The number below the filters is the total for that search.',
+  'Na tela Início, permita o acesso à localização. As fotos de "Alertas recentes" e o mapa mostram casos próximos. Arraste o mapa para baixo para abrir a lista e role para ver mais. Os botões ao lado de "Alertas recentes" trocam entre foto, com o nome embaixo, e cartão. De vez em quando aparece um card marcado como Anúncio: ele não é uma pessoa desaparecida. Os botões no alto do mapa filtram por idade: a borda usa a cor do tema e o botão escolhido fica preenchido. O botão de satélite troca a imagem do mapa. Para buscar por nome ou ver a lista completa, toque na lupa no alto da tela ou em "Ver todos": lá dá para filtrar por cidade, estado, bairro, idade e situação. No celular, o botão Filtros fica acima dos atalhos de idade. Na lista, os botões ao lado do total trocam entre os cartões horizontais e fotos quadradas só com o nome embaixo. O número abaixo dos filtros é o total dessa busca.':
+    'On the Home screen, allow location access. The photos in "Recent alerts" and the map show nearby cases. Drag the map down to open the list and scroll to see more. The buttons next to "Recent alerts" switch between a photo with the name underneath and a card. From time to time a card marked Ad appears: it is not a missing person. The buttons at the top of the map filter by age: the border uses the theme color and the chosen button fills in. The satellite button switches the map image. To search by name or see the full list, tap the magnifying glass at the top of the screen or "See all": there you can filter by city, state, neighborhood, age and status. On a phone, the Filters button sits above the age shortcuts. On the list, the buttons next to the total switch between the horizontal cards and square photos with only the name underneath. The number below the filters is the total for that search.',
   'mapa lista perto localização filtro satélite crianças idosos':
     'map list near location filter satellite children older people',
   'Como vejo o passo a passo do app de novo?': 'How do I see the app walkthrough again?',
@@ -1241,8 +1241,8 @@ export const en: Readonly<Record<string, string>> = {
   'Vou te mostrar, em poucos passos, como usar o Encontra-me. Se já conhece, toque em "Pular".':
     'In a few steps, I will show you how to use Encontra-me. If you already know it, tap "Skip".',
   'Veja quem está desaparecido perto de você': 'See who is missing near you',
-  'No alto da tela ficam as pessoas procuradas perto de você. Os dois botões ao lado do título trocam entre foto, com o nome embaixo, e cartão. Arraste o mapa para baixo para ver a lista e role para carregar mais. Toque para abrir o caso.':
-    'The people being searched for near you are at the top of the screen. The two buttons next to the title switch between a photo with the name underneath and a card. Drag the map down to see the list and scroll to load more. Tap to open the case.',
+  'No alto da tela ficam as pessoas procuradas perto de você. Os dois botões ao lado do título trocam entre foto, com o nome embaixo, e cartão. De vez em quando aparece um card marcado como Anúncio: ele não é uma pessoa desaparecida. Arraste o mapa para baixo para ver a lista e role para carregar mais. Toque no caso para abrir.':
+    'The people being searched for near you are at the top of the screen. The two buttons next to the title switch between a photo with the name underneath and a card. From time to time a card marked Ad appears: it is not a missing person. Drag the map down to see the list and scroll to load more. Tap the case to open it.',
   'Use o mapa': 'Use the map',
   'Viu alguém? Avise.': 'Saw someone? Let us know.',
   'Na página da pessoa, toque em "Vi essa pessoa por perto" e marque onde você viu. Isso ajuda a família.':
@@ -1739,4 +1739,22 @@ export const en: Readonly<Record<string, string>> = {
     'Meanwhile, the Apoio group chat stays open to anyone with an account.',
   'Abrir o grupo Apoio':
     'Open the Apoio group',
+  'Anúncio': 'Ad',
+  'Ad': 'Ad',
+  'Anúncio de demonstração': 'Sample ad',
+  'Espaço reservado para anúncio.': 'Space reserved for an ad.',
+  'No aplicativo publicado, este espaço mostra um anúncio do Google.':
+    'In the published app, this space shows a Google ad.',
+  'Preferências de anúncio': 'Ad preferences',
+  'Veja ou altere o consentimento para anúncios personalizados.':
+    'View or change consent for personalized ads.',
+  'No site, as preferências de anúncio aparecem no aviso do Google, quando ele for exigido. No aplicativo, use um build nativo.':
+    'On the website, ad preferences appear in the Google notice when it is required. In the app, use a native build.',
+  'O app mostra anúncios?': 'Does the app show ads?',
+  'Sim, em três lugares: cards marcados como Anúncio no meio de "Alertas recentes" (no computador, na lista "Pessoas próximas"), um anúncio horizontal no fim do cadastro de pessoa e um cartão de anúncio na conversa com a Sofia, depois de algumas mensagens. Não há anúncio em tela cheia. Busca de pessoas e emergência continuam gratuitas. Os anúncios podem ser personalizados: o Google pode usar o identificador de publicidade do aparelho, depois do seu consentimento. Nome, foto, telefone e a conversa com a Sofia não são enviados para escolher o anúncio. Para mudar a escolha, use Configurações › Privacidade e localização › Preferências de anúncio.':
+    'Yes, in three places: cards marked Ad among "Recent alerts" (on the computer, in the "People nearby" list), a horizontal ad at the end of the missing-person form, and an ad card in the conversation with Sofia after a few messages. There are no full-screen ads. People search and emergency features stay free. Ads may be personalized: Google may use the device advertising identifier after your consent. Name, photo, phone and the conversation with Sofia are not sent to choose the ad. To change your choice, use Settings › Privacy and location › Ad preferences.',
+  'anúncio publicidade ads google personalizado consentimento':
+    'ad advertising ads google personalized consent',
+  'Anúncios: cards marcados como Anúncio em Alertas recentes, no fim do cadastro e, às vezes, na conversa com a Sofia. Podem ser personalizados, com o seu consentimento. Casos, fotos e a conversa não são usados para escolher o anúncio.':
+    'Ads: cards marked Ad in Recent alerts, at the end of registration and sometimes in the conversation with Sofia. They may be personalized, with your consent. Cases, photos and the conversation are not used to choose the ad.',
 };

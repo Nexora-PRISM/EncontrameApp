@@ -50,6 +50,7 @@ export const RULES_SECTIONS: RulesSection[] = [
       msg('Localização: usada só com o app aberto, para mostrar casos próximos, marcar avistamentos e, quando você pede, mandar sua localização a um contato.'),
       msg('Contatos de confiança: ficam salvos só neste aparelho e não vão para o servidor.'),
       msg('Digital ou rosto: conferidos pelo próprio celular. O app não recebe sua biometria.'),
+      msg('Anúncios: cards marcados como Anúncio em Alertas recentes, no fim do cadastro e, às vezes, na conversa com a Sofia. Podem ser personalizados, com o seu consentimento. Casos, fotos e a conversa não são usados para escolher o anúncio.'),
       msg('Você pode pedir acesso, correção ou exclusão dos seus dados (LGPD) pela Central de Ajuda.'),
     ],
   },

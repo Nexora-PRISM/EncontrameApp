@@ -34,7 +34,7 @@ export const TUTORIAL_STEPS: readonly TutorialStep[] = [
     illustration: 'alerts',
     title: msg('Veja quem está desaparecido perto de você'),
     message: msg(
-      'No alto da tela ficam as pessoas procuradas perto de você. Os dois botões ao lado do título trocam entre foto, com o nome embaixo, e cartão. Arraste o mapa para baixo para ver a lista e role para carregar mais. Toque para abrir o caso.',
+      'No alto da tela ficam as pessoas procuradas perto de você. Os dois botões ao lado do título trocam entre foto, com o nome embaixo, e cartão. De vez em quando aparece um card marcado como Anúncio: ele não é uma pessoa desaparecida. Arraste o mapa para baixo para ver a lista e role para carregar mais. Toque no caso para abrir.',
     ),
   },
   {
